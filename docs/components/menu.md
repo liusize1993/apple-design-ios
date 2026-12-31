@@ -48,16 +48,6 @@ export default () => (
 | `--ad-fill` | `var(--ad-swatch-fills-1-primary-vibrant)` |
 | `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-font-size` | `13px` |
-| `--ad-mac-menu-border` | `#dbdbdb` |
-| `--ad-mac-menu-border-width` | `0.5px` |
-| `--ad-mac-menu-fill` | `#e6e6e68c` |
-| `--ad-mac-menu-height` | `24px` |
-| `--ad-mac-menu-inset-x` | `12px` |
-| `--ad-mac-menu-inset-y` | `5px` |
-| `--ad-mac-menu-radius` | `12px` |
-| `--ad-mac-menu-width` | `244px` |
-| `--ad-mac-shadow-menu` | `0 8px 48px rgb(0 0 0 / 0.25)` |
 | `--ad-overlay-z` | `组件内定义` |
 | `--ad-red` | `var(--ad-swatch-system-colors-1-red)` |
 | `--ad-vibrant-label-secondary` | `#999999` |

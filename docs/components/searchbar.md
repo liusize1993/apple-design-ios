@@ -50,10 +50,6 @@ export default () => (
 | `--ad-glass-regular-small` | `linear-gradient(rgb(248 248 248 / 0.58), rgb(248 248 248 / 0.58)), linear-gradient(#ffffff40, #ffffff40)` |
 | `--ad-liquid-glass-label-primary` | `#1a1a1a` |
 | `--ad-liquid-glass-label-secondary` | `#727272` |
-| `--ad-mac-field-inset` | `8px` |
-| `--ad-mac-font-size` | `13px` |
-| `--ad-mac-height` | `24px` |
-| `--ad-mac-searchfield-radius` | `100px` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-tertiary-label` | `var(--ad-swatch-labels-3-tertiary-vibrant)` |
 | `--ad-text-body` | `400 17px/22px var(--ad-font)` |

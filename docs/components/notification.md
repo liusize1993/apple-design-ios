@@ -51,8 +51,5 @@ export default () => (
 | `--ad-gray5` | `var(--ad-swatch-grays-gray-5)` |
 | `--ad-host-top-inset` | `组件内定义` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-notification-height` | `77px` |
-| `--ad-mac-notification-radius` | `20px` |
-| `--ad-mac-notification-width` | `344px` |
 | `--ad-on-tint` | `#ffffff` |
 | `--ad-overlay-z` | `组件内定义` |

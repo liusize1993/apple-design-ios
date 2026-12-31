@@ -52,12 +52,6 @@ export default () => (
 | `--ad-host-bottom-inset` | `组件内定义` |
 | `--ad-host-top-inset` | `组件内定义` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-dialog-button-gap` | `8px` |
-| `--ad-mac-dialog-button-height` | `24px` |
-| `--ad-mac-dialog-buttons-padding` | `12px 20px 20px` |
-| `--ad-mac-dialog-radius` | `16px` |
-| `--ad-mac-dialog-top-padding` | `20px 40px 10px` |
-| `--ad-mac-font-size` | `13px` |
 | `--ad-on-tint` | `#ffffff` |
 | `--ad-overlay-z` | `组件内定义` |
 | `--ad-placeholder-label` | `组件内定义` |

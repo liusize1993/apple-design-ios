@@ -85,16 +85,6 @@ export default () => (
 | `--ad-glass-shadow` | `0 8px 32px rgb(0 0 0 / 0.14), 0 1px 4px rgb(0 0 0 / 0.08)` |
 | `--ad-glass-surface` | `rgb(255 255 255 / 0.75)` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-button-font-size-small` | `11px` |
-| `--ad-mac-button-height` | `24px` |
-| `--ad-mac-button-height-large` | `28px` |
-| `--ad-mac-button-height-small` | `20px` |
-| `--ad-mac-button-padding` | `4px 16px` |
-| `--ad-mac-button-padding-large` | `6px 16px` |
-| `--ad-mac-button-padding-small` | `4px 10px 3px` |
-| `--ad-mac-button-radius-small` | `5px` |
-| `--ad-mac-font-size` | `13px` |
-| `--ad-mac-radius` | `6px` |
 | `--ad-on-tint` | `#ffffff` |
 | `--ad-quaternary-fill` | `var(--ad-swatch-fills-4-quaternary)` |
 | `--ad-radius-capsule` | `1000px` |

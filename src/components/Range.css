@@ -95,40 +95,6 @@
   }
 }
 
-[data-ad-form-factor="macos"] {
-  /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-  Sketch Regular track 120x6 fill #0000001A; knob 20x16, pressed 25x20. */
-  & .ad-range {
-    height: var(--ad-mac-height);
-    --ad-range-thumb-w: var(--ad-mac-range-knob-width);
-  }
-  & .ad-range__track {
-    left: 0;
-    right: 0;
-    height: var(--ad-mac-range-track-height);
-    background: var(--ad-mac-range-track-fill);
-  }
-  & .ad-range__thumb {
-    width: var(--ad-mac-range-knob-width);
-    height: var(--ad-mac-range-knob-height);
-    border-radius: var(--ad-radius-capsule);
-  }
-  & .ad-range--dragging .ad-range__thumb {
-    width: var(--ad-mac-range-knob-pressed-width);
-    height: var(--ad-mac-range-knob-pressed-height);
-    margin-inline-start: -2.5px;
-    background: #ffffff;
-    box-shadow: 0 6px 13px rgb(0 0 0 / 0.12), 0 0.5px 4px rgb(0 0 0 / 0.12);
-  }
-  & .ad-range__tick {
-    display: none;
-  }
-  /* macOS 逐页读数：Range 示例 100×24（桌面档最小宽100，高已24）。 */
-  & .ad-range {
-    min-width: min(var(--ad-mac-range-width), 100%);
-  }
-}
-
 /* Glyphs 变体：两端符号 + 中间轨道区（母版高 52 不变）。 */
 .ad-range__control {
   position: relative;

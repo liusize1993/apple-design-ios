@@ -43,10 +43,6 @@ export default () => (
 | 变量 | 默认值 |
 |---|---|
 | `--ad-green` | `var(--ad-swatch-system-colors-4-green)` |
-| `--ad-mac-toggle-knob-height` | `20px` |
-| `--ad-mac-toggle-knob-width` | `32px` |
-| `--ad-mac-toggle-track-height` | `24px` |
-| `--ad-mac-toggle-track-width` | `54px` |
 | `--ad-on-tint` | `#ffffff` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-tint` | `var(--ad-blue)` |

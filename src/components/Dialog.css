@@ -115,30 +115,6 @@
   }
 }
 
-[data-ad-form-factor="macos"] {
-  /* macOS 读数：Dialog 圆角16，解锁 Top 内边距上20右40下10左40，
-     Buttons 上12右20下20左20（桌面档）。 */
-  & .ad-dialog {
-    padding: 0;
-    border-radius: var(--ad-mac-dialog-radius);
-  }
-  & .ad-dialog-actions {
-    gap: var(--ad-mac-dialog-button-gap);
-  }
-  & .ad-dialog-button {
-    min-height: var(--ad-mac-dialog-button-height);
-    padding: 4px 16px;
-    font-size: var(--ad-mac-font-size);
-    line-height: 18px;
-  }
-  & .ad-dialog-text {
-    padding: var(--ad-mac-dialog-top-padding);
-  }
-  & .ad-dialog-actions {
-    padding: var(--ad-mac-dialog-buttons-padding);
-  }
-}
-
 .ad-dialog {
   border: none;
 }

@@ -114,21 +114,3 @@
   transform: translateX(0);
   }
 }
-
-[data-ad-form-factor="macos"] {
-  /* 桌面档（>=1024）：macOS 解锁读数 Searchbar 胶囊圆角100；
-  Global 高24 字号13、Fields Inset 左右8。 */
-  & .ad-searchbar__capsule {
-    height: var(--ad-mac-height);
-    border-radius: var(--ad-mac-searchfield-radius);
-    padding: 0 var(--ad-mac-field-inset);
-  }
-  & .ad-searchbar__input, & .ad-searchbar__cancel {
-    font-size: var(--ad-mac-font-size);
-    line-height: 18px;
-  }
-  & .ad-searchbar__clear {
-    width: 14px;
-    height: 14px;
-  }
-}

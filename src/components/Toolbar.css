@@ -170,14 +170,6 @@
   }
 }
 
-/* 桌面档：macOS 解锁读数 Toolbar 高52，内边距上8右8下8左18。 */
-[data-ad-form-factor="macos"] .ad-toolbar {
-  min-height: var(--ad-mac-toolbar-height);
-  padding: var(--ad-mac-toolbar-padding);
-  margin-inline: 0;
-  justify-content: flex-start;
-}
-
 .ad-toolbar-bottom {
   min-height: 56px;
 }

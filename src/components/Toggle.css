@@ -99,33 +99,6 @@
   }
 }
 
-[data-ad-form-factor="macos"] {
-  /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-  Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
-  & .ad-toggle {
-    --ad-toggle-travel: 18px;
-    --ad-toggle-expand-shift: 9px;
-    --ad-toggle-expand-scale-x: 1.5625;
-    --ad-toggle-expand-scale-y: 1.55;
-    width: var(--ad-mac-toggle-track-width);
-    height: var(--ad-mac-toggle-track-height);
-  }
-  & .ad-toggle::after {
-    height: 100%;
-  }
-  & .ad-toggle__thumb {
-    width: var(--ad-mac-toggle-knob-width);
-    height: var(--ad-mac-toggle-knob-height);
-    border-radius: var(--ad-radius-capsule);
-  }
-  & .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
-    transform: scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
-  }
-  & .ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
-    transform: translateX(var(--ad-toggle-travel)) scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ad-toggle, .ad-toggle__thumb {
     transition: none;

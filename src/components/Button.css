@@ -220,37 +220,3 @@
     opacity: 0.85;
   }
 }
-
-[data-ad-form-factor="macos"] {
-  /* Desktop: Sketch macOS Bordered buttons. Small 20 high, padding
-     4/10/3, radius 5, Medium 11; Regular 24, padding 4/16, radius 6,
-     Medium 13; Large 28 and XL 36 are capsules with padding 6/16 and
-     10/16. Component Large maps to macOS Large (28), not XL. */
-  & .ad-button--small {
-    height: var(--ad-mac-button-height-small);
-    padding: var(--ad-mac-button-padding-small);
-    border-radius: var(--ad-mac-button-radius-small);
-    font-size: var(--ad-mac-button-font-size-small);
-    line-height: 13px;
-  }
-  & .ad-button--medium {
-    height: var(--ad-mac-button-height);
-    border-radius: var(--ad-mac-radius);
-    font-size: var(--ad-mac-font-size);
-    line-height: 16px;
-    padding: var(--ad-mac-button-padding);
-  }
-  & .ad-button--large {
-    height: var(--ad-mac-button-height-large);
-    padding: var(--ad-mac-button-padding-large);
-    border-radius: var(--ad-radius-capsule);
-    font-size: var(--ad-mac-font-size);
-    line-height: 16px;
-  }
-  & .ad-button--small.ad-button--icon-only, & .ad-button--medium.ad-button--icon-only, & .ad-button--large.ad-button--icon-only {
-    padding: 0;
-  }
-  & .ad-button::after {
-    height: 100%;
-  }
-}

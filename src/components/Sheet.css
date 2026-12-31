@@ -274,13 +274,6 @@
   }
 }
 
-/* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。
-   Only under an explicit macOS form factor, never by viewport width:
-   an iOS sheet in a desktop browser keeps the iOS top radius. */
-[data-ad-form-factor="macos"] .ad-sheet {
-  border-radius: var(--ad-mac-sheet-radius);
-}
-
 /* Contained presentation (Sheet container prop): scrim fills the
    host element (e.g. a 390 phone frame), sheet stays inside it. */
 .ad-sheet-scrim--contained {

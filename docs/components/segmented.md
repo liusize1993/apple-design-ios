@@ -46,12 +46,6 @@ export default () => (
 |---|---|
 | `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-font-size` | `13px` |
-| `--ad-mac-height` | `24px` |
-| `--ad-mac-radius` | `6px` |
-| `--ad-mac-segmented-fill` | `rgb(0 0 0 / 0.02)` |
-| `--ad-mac-segmented-height-large` | `28px` |
-| `--ad-mac-segmented-margins` | `10px` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-tertiary-fill` | `var(--ad-swatch-fills-3-tertiary-vibrant)` |
 | `--ad-tint` | `var(--ad-blue)` |

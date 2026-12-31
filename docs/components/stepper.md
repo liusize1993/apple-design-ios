@@ -46,10 +46,6 @@ export default () => (
 | 变量 | 默认值 |
 |---|---|
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-stepper-font-size` | `12px` |
-| `--ad-mac-stepper-height` | `24px` |
-| `--ad-mac-stepper-radius` | `6px` |
-| `--ad-mac-stepper-width` | `20px` |
 | `--ad-quaternary-fill` | `var(--ad-swatch-fills-4-quaternary)` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-tertiary-fill` | `var(--ad-swatch-fills-3-tertiary-vibrant)` |

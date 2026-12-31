@@ -50,10 +50,6 @@ export default () => (
 |---|---|
 | `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-field-inset` | `8px` |
-| `--ad-mac-font-size` | `13px` |
-| `--ad-mac-height` | `24px` |
-| `--ad-mac-textfield-radius` | `6px` |
 | `--ad-placeholder` | `var(--ad-swatch-labels-3-tertiary-vibrant)` |
 | `--ad-row-height` | `52px` |
 | `--ad-secondary-label` | `var(--ad-swatch-labels-2-secondary-vibrant)` |

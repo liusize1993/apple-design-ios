@@ -49,14 +49,6 @@ export default () => (
 | 变量 | 默认值 |
 |---|---|
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-height` | `24px` |
-| `--ad-mac-range-knob-height` | `16px` |
-| `--ad-mac-range-knob-pressed-height` | `20px` |
-| `--ad-mac-range-knob-pressed-width` | `25px` |
-| `--ad-mac-range-knob-width` | `20px` |
-| `--ad-mac-range-track-fill` | `#0000001a` |
-| `--ad-mac-range-track-height` | `6px` |
-| `--ad-mac-range-width` | `100px` |
 | `--ad-quaternary-label` | `var(--ad-swatch-labels-4-quaternary-vibrant)` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-range-tint` | `组件内定义` |

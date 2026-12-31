@@ -43,8 +43,6 @@ export default () => (
 
 | 变量 | 默认值 |
 |---|---|
-| `--ad-mac-progress-border` | `rgb(0 0 0 / 0.07)` |
-| `--ad-mac-progress-height` | `10px` |
 | `--ad-progress-tint` | `组件内定义` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-secondary-label` | `var(--ad-swatch-labels-2-secondary-vibrant)` |

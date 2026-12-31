@@ -47,8 +47,6 @@ export default () => (
 | `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
 | `--ad-glass-surface` | `rgb(255 255 255 / 0.75)` |
 | `--ad-liquid-glass-label-primary` | `#1a1a1a` |
-| `--ad-mac-toolbar-height` | `52px` |
-| `--ad-mac-toolbar-padding` | `8px 8px 8px 18px` |
 | `--ad-on-tint` | `#ffffff` |
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-readable-width` | `672px` |

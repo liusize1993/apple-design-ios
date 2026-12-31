@@ -47,7 +47,5 @@ export default () => (
 | 变量 | 默认值 |
 |---|---|
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-popover-radius` | `20px` |
-| `--ad-mac-shadow-menu` | `0 8px 48px rgb(0 0 0 / 0.25)` |
 | `--ad-overlay-z` | `组件内定义` |
 | `--ad-text-body` | `400 17px/22px var(--ad-font)` |

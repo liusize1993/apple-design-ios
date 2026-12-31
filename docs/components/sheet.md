@@ -56,7 +56,6 @@ export default () => (
 | `--ad-host-bottom-inset` | `组件内定义` |
 | `--ad-host-top-inset` | `组件内定义` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-mac-sheet-radius` | `16px` |
 | `--ad-overlay-z` | `组件内定义` |
 | `--ad-scrim` | `rgb(41 41 58 / 0.23)` |
 | `--ad-separator` | `var(--ad-swatch-separators-non-opaque)` |
