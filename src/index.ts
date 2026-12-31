@@ -9,25 +9,25 @@ export { Button } from "./components/Button";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./components/Button";
 export { Toggle } from "./components/Toggle";
 export type { ToggleProps } from "./components/Toggle";
-export { SegmentedControl } from "./components/SegmentedControl";
-export type { SegmentedControlProps, Segment } from "./components/SegmentedControl";
-export { Slider } from "./components/Slider";
-export type { SliderProps } from "./components/Slider";
+export { Segmented } from "./components/Segmented";
+export type { SegmentedProps, Segment } from "./components/Segmented";
+export { Range } from "./components/Range";
+export type { RangeProps } from "./components/Range";
 export { Stepper } from "./components/Stepper";
 export type { StepperProps } from "./components/Stepper";
 export { PageControl } from "./components/PageControl";
 export type { PageControlProps } from "./components/PageControl";
-export { ProgressIndicator } from "./components/ProgressIndicator";
-export type { ProgressIndicatorProps, ProgressIndicatorSize } from "./components/ProgressIndicator";
+export { Progressbar } from "./components/Progressbar";
+export type { ProgressbarProps, ProgressbarSize } from "./components/Progressbar";
 
 export { Layout } from "./components/Layout";
 export type { LayoutProps } from "./components/Layout";
-export { List, ListSection, ListRow } from "./components/List";
-export type { ListProps, ListSectionProps, ListRowProps, ListRowSwipeAction, ListRowIcon, ListRowSwipe } from "./components/List";
-export { TextField } from "./components/TextField";
-export type { TextFieldProps, TextFieldInput } from "./components/TextField";
-export { SearchField } from "./components/SearchField";
-export type { SearchFieldProps } from "./components/SearchField";
+export { List, ListGroup, ListItem } from "./components/List";
+export type { ListProps, ListGroupProps, ListItemProps, ListItemSwipeAction, ListItemIcon, ListItemSwipe } from "./components/List";
+export { Input } from "./components/Input";
+export type { InputProps, InputField } from "./components/Input";
+export { Searchbar } from "./components/Searchbar";
+export type { SearchbarProps } from "./components/Searchbar";
 export { Picker } from "./components/Picker";
 export type { PickerProps, PickerOption } from "./components/Picker";
 export { ColorPicker } from "./components/ColorPicker";
@@ -35,10 +35,10 @@ export type { ColorPickerProps } from "./components/ColorPicker";
 export { DateTimePicker } from "./components/DateTimePicker";
 export type { DateTimePickerProps } from "./components/DateTimePicker";
 
-export { Alert } from "./components/Alert";
-export type { AlertProps, AlertAction, AlertInput } from "./components/Alert";
-export { ActionSheet } from "./components/ActionSheet";
-export type { ActionSheetProps } from "./components/ActionSheet";
+export { Dialog } from "./components/Dialog";
+export type { DialogProps, DialogAction, DialogInput } from "./components/Dialog";
+export { Actions } from "./components/Actions";
+export type { ActionsProps } from "./components/Actions";
 export { Sheet } from "./components/Sheet";
 export type { SheetProps } from "./components/Sheet";
 export { Menu } from "./components/Menu";
@@ -53,19 +53,19 @@ export { Checkbox } from "./components/Checkbox";
 export type { CheckboxProps } from "./components/Checkbox";
 export { Radio } from "./components/Radio";
 export type { RadioProps } from "./components/Radio";
-export { Sidebar, SidebarSection, SidebarItem } from "./components/Sidebar";
-export type { SidebarProps, SidebarSectionProps, SidebarItemProps } from "./components/Sidebar";
+export { Panel, PanelSection, PanelItem } from "./components/Panel";
+export type { PanelProps, PanelSectionProps, PanelItemProps } from "./components/Panel";
 export { Toast } from "./components/Toast";
 export type { ToastProps } from "./components/Toast";
 export { EmptyState } from "./components/EmptyState";
 export type { EmptyStateProps } from "./components/EmptyState";
 
-export { TabBar } from "./components/TabBar";
-export type { TabBarProps, TabItem } from "./components/TabBar";
+export { Tabbar } from "./components/Tabbar";
+export type { TabbarProps, TabItem } from "./components/Tabbar";
 export { Toolbar } from "./components/Toolbar";
 export type { ToolbarProps, ToolbarItem, ToolbarSize } from "./components/Toolbar";
-export { NavigationBar } from "./components/NavigationBar";
-export type { NavigationBarProps } from "./components/NavigationBar";
+export { Navbar } from "./components/Navbar";
+export type { NavbarProps } from "./components/Navbar";
 
 
 
@@ -78,8 +78,8 @@ export type { ResourceState, UseResourceOptions } from "./data";
 // 函数式浮层：默认弹窗用法，点击处直接调用，不预挂组件、无根 Provider；
 // 上面的声明式组件保留为备选。
 export {
-  showAlert,
-  showActionSheet,
+  showDialog,
+  showActions,
   showSheet,
   notify,
   showMenu,
@@ -88,8 +88,8 @@ export {
 } from "./overlay/show";
 export type {
   CloseablePromise,
-  ShowAlertOptions,
-  ShowActionSheetOptions,
+  ShowDialogOptions,
+  ShowActionsOptions,
   ShowSheetOptions,
   NotifyOptions,
   ShowMenuOptions,

@@ -1,14 +1,14 @@
-/** TabBar 底部标签栏：玻璃胶囊，角标走 Badge。 */
+/** Tabbar 底部标签栏：玻璃胶囊，角标走 Badge。 */
 /**
- * TabBar — iOS 27 浮动 Liquid Glass 标签栏。
+ * Tabbar — iOS 27 浮动 Liquid Glass 标签栏。
  * 玻璃胶囊距屏边 21、高 62、全圆角；标签高 54、选中内嵌胶囊半径 27。
  * 可选独立圆形搜索按钮在胶囊右侧。图标由调用方传 ReactNode（通常 26pt SVG），
  * 只有搜索放大镜内置。标签可纯图标（kit Tab - Symbol）或纯文字（kit Tab - Label）。
  */
 import type { CSSProperties, ReactNode } from "react";
-import "./TabBar.css";
+import "./Tabbar.css";
 
-/** TabBar 的一个标签；label 与 icon 至少传一个。 */
+/** Tabbar 的一个标签；label 与 icon 至少传一个。 */
 export interface TabItem {
   /** 图标下方 10pt 标签文字；纯图标标签可不传。 */
   label?: string;
@@ -21,10 +21,10 @@ export interface TabItem {
 }
 
 /** TabItem 别名。 */
-export type TabBarItem = TabItem;
+export type TabbarLink = TabItem;
 
-/** TabBar 属性。 */
-export interface TabBarProps {
+/** Tabbar 属性。 */
+export interface TabbarProps {
   /** 2–5 个标签（kit Tabs 2/3/4/5）。 */
   tabs: TabItem[];
   /** 选中标签下标；searchSelected 时视觉上忽略。 */
@@ -64,7 +64,7 @@ function SearchIcon(): ReactNode {
 }
 
 /** iOS 27 浮动玻璃标签栏；自带边距与底部安全区间距。 */
-export function TabBar({
+export function Tabbar({
   tabs,
   value,
   onChange,
@@ -74,7 +74,7 @@ export function TabBar({
   minimized = false,
   className,
   style,
-}: TabBarProps): ReactNode {
+}: TabbarProps): ReactNode {
   const visibleTabs = minimized
     ? tabs
         .map((tab, index) => ({ tab, index }))

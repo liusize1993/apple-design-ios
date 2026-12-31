@@ -12,11 +12,11 @@ group:
 变量，在哪儿调用都不会丢。组件式写法仍然可用，见本页最后。
 
 ```tsx
-import { Button, showAlert } from "@liusize1993/apple-design-ios";
+import { Button, showDialog } from "@liusize1993/apple-design-ios";
 export default () => (
   <Button
     onClick={async () => {
-      const action = await showAlert({
+      const action = await showDialog({
         title: "Title",
         message: "Message",
         actions: [{ label: "Cancel", role: "cancel" }, { label: "Label", preferred: true }],
@@ -30,15 +30,15 @@ export default () => (
 );
 ```
 
-## ActionSheet / Sheet / Notification
+## Actions / Sheet / Notification
 
 ```tsx
-import { Button, notify, showActionSheet, showSheet } from "@liusize1993/apple-design-ios";
+import { Button, notify, showActions, showSheet } from "@liusize1993/apple-design-ios";
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     <Button
       onClick={async () => {
-        const action = await showActionSheet({
+        const action = await showActions({
           title: "Title",
           actions: [
             { label: "Label" },
@@ -99,7 +99,7 @@ export default () => (
 
 ## 规则
 
-- 函数：`showAlert` / `showActionSheet` / `showMenu` 返回 Promise，
+- 函数：`showDialog` / `showActions` / `showMenu` 返回 Promise，
   选中 resolve 选中的项，遮罩 / Esc / 主动 `close()` 关闭 resolve `null`；
   Promise 上带 `close()` 可主动关。
 - `showSheet` / `showPopover` / `notify` 返回
@@ -113,13 +113,13 @@ export default () => (
 
 ```tsx
 import { useState } from "react";
-import { Alert, Button } from "@liusize1993/apple-design-ios";
+import { Dialog, Button } from "@liusize1993/apple-design-ios";
 export default () => {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Play</Button>
-      <Alert
+      <Dialog
         open={open}
         title="Title"
         message="Message"

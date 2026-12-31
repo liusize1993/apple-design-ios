@@ -6,7 +6,7 @@ import type {
   ReactNode,
 } from "react";
 import { useAsyncAction } from "../useAsyncAction";
-import { ProgressIndicator } from "./ProgressIndicator";
+import { Progressbar } from "./Progressbar";
 import "./Button.css";
 
 /** Button 视觉样式，对应 iOS 27 kit 的按钮配置（configuration）。 */
@@ -130,7 +130,7 @@ export function Button({
 
   const spinnerSize = size === "small" ? "small" : "regular";
   const renderedIcon = pending ? (
-    <ProgressIndicator
+    <Progressbar
       variant="circular"
       size={spinnerSize}
       tint="currentColor"

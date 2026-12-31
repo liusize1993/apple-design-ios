@@ -152,7 +152,7 @@
    browser window showing an iOS surface must keep iOS metrics (large
    button 50, not the macOS 28). Opt in explicitly with
    data-ad-form-factor="macos" on a wrapper — on <html>/<body> if
-   portalled overlays (Sheet, Alert, Menu, Popover, Notification)
+   portalled overlays (Sheet, Dialog, Menu, Popover, Notification)
    should use macOS metrics too. Default is iOS at every width. */
 .ad-container {
   container-type: inline-size;

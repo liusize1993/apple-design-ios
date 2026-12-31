@@ -1,5 +1,5 @@
 /**
-List / ListSection / ListRow — iOS 26 设置风格列表组件，支持行级右滑/左滑操作（trailing swipe actions）。
+List / ListGroup / ListItem — iOS 26 设置风格列表组件，支持行级右滑/左滑操作（trailing swipe actions）。
 
 分组模式：灰底 + 圆角白色卡片（左右内缩 16px）；平铺模式：通栏行 + 1px 内容缩进分隔线。
 */
@@ -19,13 +19,13 @@ export type ListStyle = "grouped" | "insetGrouped" | "plain";
 export interface ListProps {
 /* 外观变体："grouped" / "insetGrouped" 为分组卡片，"plain" 为通栏平铺。 */
 variant?: ListStyle;
-/* 子节点（ListSection 或 ListRow）。 */
+/* 子节点（ListGroup 或 ListItem）。 */
 children?: ReactNode;
 /* 根节点附加类名。 */
 className?: string;
 }
 
-/** iOS 风格列表容器，配合 ListSection 与 ListRow 使用。 */
+/** iOS 风格列表容器，配合 ListGroup 与 ListItem 使用。 */
 export function List({ variant = "grouped", children, className }: ListProps) {
 const classes = ["ad-list", `ad-list--${variant}`, className]
 .filter(Boolean)
@@ -33,8 +33,8 @@ const classes = ["ad-list", `ad-list--${variant}`, className]
 return <div className={classes}>{children}</div>;
 }
 
-/** ListSection 组件参数。 */
-export interface ListSectionProps {
+/** ListGroup 组件参数。 */
+export interface ListGroupProps {
 /* 分组顶部说明文本（17px Secondary）。 */
 header?: ReactNode;
 /* 分组底部说明文本（13px Secondary）。 */
@@ -46,30 +46,30 @@ className?: string;
 }
 
 /** 分组卡片，带可选的 header 与 footer。 */
-export function ListSection({
+export function ListGroup({
 header,
 footer,
 children,
 className,
-}: ListSectionProps) {
-const classes = ["ad-list-section", className].filter(Boolean).join(" ");
+}: ListGroupProps) {
+const classes = ["ad-list-group", className].filter(Boolean).join(" ");
 return (
 <section className={classes}>
-{header != null && <div className="ad-list-section__header">{header}</div>}
-<div className="ad-list-section__card">{children}</div>
-{footer != null && <div className="ad-list-section__footer">{footer}</div>}
+{header != null && <div className="ad-list-group__header">{header}</div>}
+<div className="ad-list-group__card">{children}</div>
+{footer != null && <div className="ad-list-group__footer">{footer}</div>}
 </section>
 );
 }
 
 /** 行尾辅助图标类型。 */
-export type ListRowAccessory = "chevron" | "checkmark" | "detail" | "none";
+export type ListItemAccessory = "chevron" | "checkmark" | "detail" | "none";
 
 /** 行布局变体。 */
-export type ListRowVariant = "value" | "button";
+export type ListItemVariant = "value" | "button";
 
 /** 滑动操作项配置（仅尾侧 revealed 按钮）。 */
-export interface ListRowSwipeAction {
+export interface ListItemSwipeAction {
 /* 操作文案。 */
 label: string;
 /* 可选图标，渲染在文案上方。 */
@@ -81,23 +81,23 @@ onClick: () => void;
 }
 
 /** 行首图标：节点，或带背景色的配置对象（iconBackground 已删除并入此处）。 */
-export type ListRowIcon =
+export type ListItemIcon =
   | ReactNode
   | { content: ReactNode; background?: string };
 
 /** 滑动操作组：actions 操作数组，fullSwipe 是否允许全滑触发。 */
-export interface ListRowSwipe {
-  actions: ListRowSwipeAction[];
+export interface ListItemSwipe {
+  actions: ListItemSwipeAction[];
   fullSwipe?: boolean;
 }
 
 /**
-ListRow 组件参数（12 个 prop 上限）。
+ListItem 组件参数（12 个 prop 上限）。
 
 旧 prop 删除清单：iconBackground 并入 icon 配置对象；height 删除（副标题决定 tall）；
 swipeActions/fullSwipe 并入 swipe 对象。value 与 trailing 保持独立，不合并。
 */
-export interface ListRowProps {
+export interface ListItemProps {
   /* 主标题。 */
   title: ReactNode;
   /* 副标题（传入时使用 tall 高度）。 */
@@ -105,13 +105,13 @@ export interface ListRowProps {
   /* 右侧值文本。 */
   value?: ReactNode;
   /* 左侧图标（29×29 圆角方块），或 { content, background } 配置对象。 */
-  icon?: ListRowIcon;
+  icon?: ListItemIcon;
   /* 尾侧辅助指示图标。 */
-  accessory?: ListRowAccessory;
+  accessory?: ListItemAccessory;
   /* 自定义尾侧内容（位于 accessory 之前）。 */
   trailing?: ReactNode;
   /* 外观布局："value" 常规行，"button" 居中操作按钮行。 */
-  variant?: ListRowVariant;
+  variant?: ListItemVariant;
   /* 破坏性文字高亮（红色文字）。 */
   destructive?: boolean;
   /* 禁用状态，同时禁止点击与滑动。 */
@@ -121,7 +121,7 @@ export interface ListRowProps {
   /* 根节点附加类名。 */
   className?: string;
   /* 尾侧滑动操作组。 */
-  swipe?: ListRowSwipe;
+  swipe?: ListItemSwipe;
 }
 
 /* 模块级单例注册表：无需外部 Provider，全局保证同时最多仅有一行处于展开状态。 */
@@ -379,7 +379,7 @@ onClickCapture,
 function ChevronIcon() {
 return (
 <svg
-className="ad-list-row__accessory-icon"
+className="ad-list-item__accessory-icon"
 width="8"
 height="14"
 viewBox="0 0 8 14"
@@ -399,7 +399,7 @@ strokeLinejoin="round"
 function CheckmarkIcon() {
 return (
 <svg
-className="ad-list-row__accessory-icon ad-list-row__accessory-icon--check"
+className="ad-list-item__accessory-icon ad-list-item__accessory-icon--check"
 width="17"
 height="13"
 viewBox="0 0 17 13"
@@ -419,7 +419,7 @@ strokeLinejoin="round"
 function DetailIcon() {
 return (
 <svg
-className="ad-list-row__accessory-icon ad-list-row__accessory-icon--detail"
+className="ad-list-item__accessory-icon ad-list-item__accessory-icon--detail"
 width="22"
 height="22"
 viewBox="0 0 22 22"
@@ -438,7 +438,7 @@ strokeLinecap="round"
 }
 
 /** 列表中的单行组件。 */
-export function ListRow({
+export function ListItem({
 title,
 subtitle,
 value,
@@ -451,7 +451,7 @@ disabled = false,
 onClick,
 className,
 swipe: swipeConfig,
-}: ListRowProps) {
+}: ListItemProps) {
 const resolvedHeight = subtitle != null ? "tall" : "regular";
 const interactive = onClick != null && !disabled;
 const actions = swipeConfig?.actions ?? [];
@@ -490,13 +490,13 @@ fullSwipeIndex >= 0 ? () => actions[fullSwipeIndex]?.onClick() : undefined,
 });
 
 const rowClasses = [
-"ad-list-row",
-`ad-list-row--${variant}`,
-`ad-list-row--${resolvedHeight}`,
-iconContent != null ? "ad-list-row--has-icon" : null,
-destructive ? "ad-list-row--destructive" : null,
-disabled ? "ad-list-row--disabled" : null,
-interactive ? "ad-list-row--interactive" : null,
+"ad-list-item",
+`ad-list-item--${variant}`,
+`ad-list-item--${resolvedHeight}`,
+iconContent != null ? "ad-list-item--has-icon" : null,
+destructive ? "ad-list-item--destructive" : null,
+disabled ? "ad-list-item--disabled" : null,
+interactive ? "ad-list-item--interactive" : null,
 !hasSwipe ? className : null,
 ]
 .filter(Boolean)
@@ -511,41 +511,41 @@ className={rowClasses}
 onClick={interactive ? onClick : undefined}
 >
 {variant === "button" ? (
-<span className="ad-list-row__button-title">{title}</span>
+<span className="ad-list-item__button-title">{title}</span>
 ) : (
 <>
 {iconContent != null && (
-<span className="ad-list-row__icon" style={iconStyle}>
+<span className="ad-list-item__icon" style={iconStyle}>
 {iconContent}
 </span>
 )}
-<span className="ad-list-row__text">
-<span className="ad-list-row__title">{title}</span>
+<span className="ad-list-item__text">
+<span className="ad-list-item__title">{title}</span>
 {subtitle != null && (
-<span className="ad-list-row__subtitle">{subtitle}</span>
+<span className="ad-list-item__subtitle">{subtitle}</span>
 )}
 </span>
-{value != null && <span className="ad-list-row__value">{value}</span>}
+{value != null && <span className="ad-list-item__value">{value}</span>}
 {trailing != null && (
 <span
-className="ad-list-row__trailing"
+className="ad-list-item__trailing"
 onClick={(event) => event.stopPropagation()}
 >
 {trailing}
 </span>
 )}
 {accessory === "chevron" && (
-<span className="ad-list-row__accessory">
+<span className="ad-list-item__accessory">
 <ChevronIcon />
 </span>
 )}
 {accessory === "checkmark" && (
-<span className="ad-list-row__accessory">
+<span className="ad-list-item__accessory">
 <CheckmarkIcon />
 </span>
 )}
 {accessory === "detail" && (
-<span className="ad-list-row__accessory">
+<span className="ad-list-item__accessory">
 <DetailIcon />
 </span>
 )}
@@ -572,9 +572,9 @@ const contentStyle: CSSProperties = {
 transform: `translate3d(${swipe.offsetX}px, 0, 0)`,
 };
 const contentClasses = [
-"ad-list-row-swipe__content",
-swipe.dragging ? "ad-list-row-swipe__content--dragging" : null,
-swipe.exiting ? "ad-list-row-swipe__content--exiting" : null,
+"ad-list-item-swipe__content",
+swipe.dragging ? "ad-list-item-swipe__content--dragging" : null,
+swipe.exiting ? "ad-list-item-swipe__content--exiting" : null,
 ]
 .filter(Boolean)
 .join(" ");
@@ -582,26 +582,26 @@ swipe.exiting ? "ad-list-row-swipe__content--exiting" : null,
 return (
 <div
 ref={swipe.containerRef}
-className={["ad-list-row-swipe", className].filter(Boolean).join(" ")}
+className={["ad-list-item-swipe", className].filter(Boolean).join(" ")}
 >
 <div
 ref={swipe.actionsRef}
-className="ad-list-row-swipe__actions"
+className="ad-list-item-swipe__actions"
 style={actionsStyle}
 >
 {actions.map((action, index) => {
 const isArmed = swipe.fullSwipeArmed && index === fullSwipeIndex;
 const isHidden = swipe.fullSwipeArmed && index !== fullSwipeIndex;
 const toneClass = action.destructive
-? "ad-list-row-swipe__action--destructive"
+? "ad-list-item-swipe__action--destructive"
 : index === lastNonDestructiveIndex
-? "ad-list-row-swipe__action--primary"
-: "ad-list-row-swipe__action--secondary";
+? "ad-list-item-swipe__action--primary"
+: "ad-list-item-swipe__action--secondary";
 const actionClasses = [
-"ad-list-row-swipe__action",
+"ad-list-item-swipe__action",
 toneClass,
-isArmed ? "ad-list-row-swipe__action--armed" : null,
-isHidden ? "ad-list-row-swipe__action--hidden" : null,
+isArmed ? "ad-list-item-swipe__action--armed" : null,
+isHidden ? "ad-list-item-swipe__action--hidden" : null,
 ]
 .filter(Boolean)
 .join(" ");
@@ -613,9 +613,9 @@ className={actionClasses}
 onClick={() => { swipe.closeSelf(); action.onClick(); }}
 >
 {action.icon != null && (
-<span className="ad-list-row-swipe__action-icon">{action.icon}</span>
+<span className="ad-list-item-swipe__action-icon">{action.icon}</span>
 )}
-<span className="ad-list-row-swipe__action-label">{action.label}</span>
+<span className="ad-list-item-swipe__action-label">{action.label}</span>
 </button>
 );
 })}

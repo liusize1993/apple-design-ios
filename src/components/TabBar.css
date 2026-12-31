@@ -1,4 +1,4 @@
-/* TabBar — iOS 27 读数：高62（Dimensions Tab Bar Height）、iPhone 变体
+/* Tabbar — iOS 27 读数：高62（Dimensions Tab Bar Height）、iPhone 变体
    内边距 25/16/25、Buttons 352×54 gap-8 padding左右2。
    Sketch selected capsule 54 high, radius 27, fill #78788029 Light /
    #78788052 Dark; symbol frame 54x28 at 18 Semibold, label Semibold 10/12
@@ -185,8 +185,8 @@
 }
 
 /* Responsive: floating tab bar caps width and centers on iPad;
-   on desktop it can sit as a centered floating bar (use Sidebar for
-   the full sidebar form factor). */
+   on desktop it can sit as a centered floating bar (use Panel for
+   the full panel form factor). */
 @media (min-width: 768px) {
   .ad-tabbar {
     max-width: 560px;

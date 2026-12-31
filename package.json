@@ -23,13 +23,13 @@
       "types": "./dist-lib/types/index.d.ts"
     },
     "./style.css": "./dist-lib/style.css",
-    "./action-sheet": {
-      "types": "./dist-lib/types/components/ActionSheet.d.ts",
-      "import": "./dist-lib/action-sheet.js"
+    "./actions": {
+      "types": "./dist-lib/types/components/Actions.d.ts",
+      "import": "./dist-lib/actions.js"
     },
-    "./alert": {
-      "types": "./dist-lib/types/components/Alert.d.ts",
-      "import": "./dist-lib/alert.js"
+    "./dialog": {
+      "types": "./dist-lib/types/components/Dialog.d.ts",
+      "import": "./dist-lib/dialog.js"
     },
     "./badge": {
       "types": "./dist-lib/types/components/Badge.d.ts",
@@ -67,9 +67,9 @@
       "types": "./dist-lib/types/components/Menu.d.ts",
       "import": "./dist-lib/menu.js"
     },
-    "./navigation-bar": {
-      "types": "./dist-lib/types/components/NavigationBar.d.ts",
-      "import": "./dist-lib/navigation-bar.js"
+    "./navbar": {
+      "types": "./dist-lib/types/components/Navbar.d.ts",
+      "import": "./dist-lib/navbar.js"
     },
     "./notification": {
       "types": "./dist-lib/types/components/Notification.d.ts",
@@ -87,45 +87,45 @@
       "types": "./dist-lib/types/components/Popover.d.ts",
       "import": "./dist-lib/popover.js"
     },
-    "./progress-indicator": {
-      "types": "./dist-lib/types/components/ProgressIndicator.d.ts",
-      "import": "./dist-lib/progress-indicator.js"
+    "./progressbar": {
+      "types": "./dist-lib/types/components/Progressbar.d.ts",
+      "import": "./dist-lib/progressbar.js"
     },
     "./radio": {
       "types": "./dist-lib/types/components/Radio.d.ts",
       "import": "./dist-lib/radio.js"
     },
-    "./search-field": {
-      "types": "./dist-lib/types/components/SearchField.d.ts",
-      "import": "./dist-lib/search-field.js"
+    "./searchbar": {
+      "types": "./dist-lib/types/components/Searchbar.d.ts",
+      "import": "./dist-lib/searchbar.js"
     },
-    "./segmented-control": {
-      "types": "./dist-lib/types/components/SegmentedControl.d.ts",
-      "import": "./dist-lib/segmented-control.js"
+    "./segmented": {
+      "types": "./dist-lib/types/components/Segmented.d.ts",
+      "import": "./dist-lib/segmented.js"
     },
     "./sheet": {
       "types": "./dist-lib/types/components/Sheet.d.ts",
       "import": "./dist-lib/sheet.js"
     },
-    "./sidebar": {
-      "types": "./dist-lib/types/components/Sidebar.d.ts",
-      "import": "./dist-lib/sidebar.js"
+    "./panel": {
+      "types": "./dist-lib/types/components/Panel.d.ts",
+      "import": "./dist-lib/panel.js"
     },
-    "./slider": {
-      "types": "./dist-lib/types/components/Slider.d.ts",
-      "import": "./dist-lib/slider.js"
+    "./range": {
+      "types": "./dist-lib/types/components/Range.d.ts",
+      "import": "./dist-lib/range.js"
     },
     "./stepper": {
       "types": "./dist-lib/types/components/Stepper.d.ts",
       "import": "./dist-lib/stepper.js"
     },
-    "./tab-bar": {
-      "types": "./dist-lib/types/components/TabBar.d.ts",
-      "import": "./dist-lib/tab-bar.js"
+    "./tabbar": {
+      "types": "./dist-lib/types/components/Tabbar.d.ts",
+      "import": "./dist-lib/tabbar.js"
     },
-    "./text-field": {
-      "types": "./dist-lib/types/components/TextField.d.ts",
-      "import": "./dist-lib/text-field.js"
+    "./input": {
+      "types": "./dist-lib/types/components/Input.d.ts",
+      "import": "./dist-lib/input.js"
     },
     "./toast": {
       "types": "./dist-lib/types/components/Toast.d.ts",

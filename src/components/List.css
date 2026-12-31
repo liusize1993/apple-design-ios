@@ -1,4 +1,4 @@
-/* List / ListSection / ListRow — iOS 风格列表与行级滑动操作样式 */
+/* List / ListGroup / ListItem — iOS 风格列表与行级滑动操作样式 */
 .ad-list {
   display: flex;
   flex-direction: column;
@@ -19,40 +19,40 @@
 }
 
 /* 分组 Header / Footer */
-.ad-list-section__header, .ad-list-section__footer {
+.ad-list-group__header, .ad-list-group__footer {
   color: var(--ad-secondary-label);
   padding-inline: 16px;
   overflow-wrap: anywhere;
 }
 
-.ad-list-section__header {
+.ad-list-group__header {
   font: 600 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
   padding-block: 10px;
 }
 
-.ad-list-section__footer {
+.ad-list-group__footer {
   font: 400 13px/16px var(--ad-font);
   letter-spacing: -0.08px;
   padding-block: 8px 6px;
 }
 
-.ad-list--grouped .ad-list-section, .ad-list--insetGrouped .ad-list-section {
+.ad-list--grouped .ad-list-group, .ad-list--insetGrouped .ad-list-group {
   margin-inline: var(--ad-list-margin);
 }
 
-.ad-list--grouped .ad-list-section__card, .ad-list--insetGrouped .ad-list-section__card {
+.ad-list--grouped .ad-list-group__card, .ad-list--insetGrouped .ad-list-group__card {
   background: var(--ad-secondary-grouped-background);
   border-radius: 26px;
   overflow: hidden;
 }
 
-.ad-list--plain .ad-list-section__card {
+.ad-list--plain .ad-list-group__card {
   background: var(--ad-background);
 }
 
 /* 列表行主体 */
-.ad-list-row {
+.ad-list-item {
   position: relative;
   display: flex;
   align-items: center;
@@ -64,16 +64,16 @@
   -webkit-user-select: none;
 }
 
-.ad-list-row--regular {
+.ad-list-item--regular {
   min-block-size: var(--ad-row-height);
 }
 
-.ad-list-row--tall {
+.ad-list-item--tall {
   min-block-size: var(--ad-row-height-tall);
 }
 
 /* 1px 内容缩进分隔线 */
-.ad-list-row::after {
+.ad-list-item::after {
   content: "";
   position: absolute;
   inset-inline-start: 16px;
@@ -83,15 +83,15 @@
   background: rgb(0 0 0 / 0.12);
 }
 
-.ad-list-row--has-icon::after {
+.ad-list-item--has-icon::after {
   inset-inline-start: 61px;
 }
 
-.ad-list-section__card > .ad-list-row:last-child::after, .ad-list-section__card > .ad-list-row-swipe:last-child .ad-list-row::after {
+.ad-list-group__card > .ad-list-item:last-child::after, .ad-list-group__card > .ad-list-item-swipe:last-child .ad-list-item::after {
   display: none;
 }
 
-.ad-list-row--interactive {
+.ad-list-item--interactive {
   cursor: pointer;
   outline: none;
   &:active {
@@ -100,16 +100,16 @@
 }
 
 /* 拖拽滑动过程中抑制点击按压高亮 */
-.ad-list-row-swipe__content--dragging .ad-list-row--interactive:active {
+.ad-list-item-swipe__content--dragging .ad-list-item--interactive:active {
   background: transparent;
 }
 
-.ad-list-row--disabled {
+.ad-list-item--disabled {
   color: var(--ad-tertiary-label);
   pointer-events: none;
 }
 
-.ad-list-row__icon {
+.ad-list-item__icon {
   flex: none;
   inline-size: 29px;
   block-size: 29px;
@@ -126,7 +126,7 @@
   }
 }
 
-.ad-list-row__text {
+.ad-list-item__text {
   flex: 1;
   min-inline-size: 0;
   display: flex;
@@ -135,14 +135,14 @@
   gap: 0;
 }
 
-.ad-list-row__title {
+.ad-list-item__title {
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.ad-list-row__subtitle {
+.ad-list-item__subtitle {
   font: 400 15px/18px var(--ad-font);
   letter-spacing: -0.24px;
   color: var(--ad-secondary-label);
@@ -150,7 +150,7 @@
   overflow-wrap: anywhere;
 }
 
-.ad-list-row__value {
+.ad-list-item__value {
   flex: 0 1 auto;
   max-inline-size: 62%;
   min-inline-size: 0;
@@ -163,41 +163,41 @@
   text-wrap: balance;
 }
 
-.ad-list-row__trailing {
+.ad-list-item__trailing {
   flex: none;
   display: flex;
   align-items: center;
 }
 
-.ad-list-row__accessory {
+.ad-list-item__accessory {
   flex: none;
   display: flex;
   align-items: center;
   color: var(--ad-tertiary-label);
 }
 
-.ad-list-row__accessory-icon {
+.ad-list-item__accessory-icon {
   display: block;
 }
 
-.ad-list-row__accessory-icon--check {
+.ad-list-item__accessory-icon--check {
   color: var(--ad-label);
 }
 
-.ad-list-row__accessory-icon--detail {
+.ad-list-item__accessory-icon--detail {
   color: var(--ad-tint);
 }
 
 /* 破坏性行与按钮行变体 */
-.ad-list-row--destructive .ad-list-row__title, .ad-list-row--destructive .ad-list-row__button-title {
+.ad-list-item--destructive .ad-list-item__title, .ad-list-item--destructive .ad-list-item__button-title {
   color: var(--ad-red);
 }
 
-.ad-list-row--button {
+.ad-list-item--button {
   justify-content: center;
 }
 
-.ad-list-row__button-title {
+.ad-list-item__button-title {
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   color: var(--ad-tint);
@@ -206,17 +206,17 @@
   overflow-wrap: anywhere;
 }
 
-.ad-list-row--disabled .ad-list-row__subtitle, .ad-list-row--disabled .ad-list-row__value, .ad-list-row--disabled .ad-list-row__button-title {
+.ad-list-item--disabled .ad-list-item__subtitle, .ad-list-item--disabled .ad-list-item__value, .ad-list-item--disabled .ad-list-item__button-title {
   color: var(--ad-tertiary-label);
 }
 
 /* 尾侧滑动操作（iOS Swipe Actions） */
-.ad-list-row-swipe {
+.ad-list-item-swipe {
   position: relative;
   overflow: hidden;
 }
 
-.ad-list-row-swipe__content {
+.ad-list-item-swipe__content {
   position: relative;
   z-index: 1;
   background: var(--ad-secondary-grouped-background);
@@ -225,15 +225,15 @@
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ad-list--plain .ad-list-row-swipe__content {
+.ad-list--plain .ad-list-item-swipe__content {
   background: var(--ad-background);
 }
 
-.ad-list-row-swipe__content--dragging {
+.ad-list-item-swipe__content--dragging {
   transition: none;
 }
 
-.ad-list-row-swipe__actions {
+.ad-list-item-swipe__actions {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
@@ -242,7 +242,7 @@
   justify-content: flex-end;
 }
 
-.ad-list-row-swipe__action {
+.ad-list-item-swipe__action {
   appearance: none;
   border: 0;
   margin: 0;
@@ -269,24 +269,24 @@
   }
 }
 
-.ad-list-row-swipe__action--primary {
+.ad-list-item-swipe__action--primary {
   background: var(--ad-tint);
 }
 
-.ad-list-row-swipe__action--secondary {
+.ad-list-item-swipe__action--secondary {
   background: var(--ad-gray);
 }
 
 /* iOS 滑动删除例外：使用 --ad-red 实色背景 + 白色文字 */
-.ad-list-row-swipe__action--destructive {
+.ad-list-item-swipe__action--destructive {
   background: var(--ad-red);
 }
 
-.ad-list-row-swipe__action--armed {
+.ad-list-item-swipe__action--armed {
   flex: 1 1 auto;
 }
 
-.ad-list-row-swipe__action--hidden {
+.ad-list-item-swipe__action--hidden {
   flex: 0 0 0;
   min-inline-size: 0;
   padding-inline: 0;
@@ -295,7 +295,7 @@
   pointer-events: none;
 }
 
-.ad-list-row-swipe__action-icon {
+.ad-list-item-swipe__action-icon {
   display: grid;
   place-items: center;
   inline-size: 20px;
@@ -307,7 +307,7 @@
   }
 }
 
-.ad-list-row-swipe__action-label {
+.ad-list-item-swipe__action-label {
   display: block;
 }
 
@@ -327,17 +327,17 @@
   }
 }
 
-[data-ad-appearance="dark"] .ad-list-row::after {
+[data-ad-appearance="dark"] .ad-list-item::after {
   background: rgb(255 255 255 / 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-list-row::after {
+  [data-ad-appearance="auto"] .ad-list-item::after {
     background: rgb(255 255 255 / 0.12);
   }
 }
 
 /* 全滑退出：内容滑出整行宽，破坏性操作区铺满（动画 0.28s 与 SWIPE_EXIT_MS 一致）。 */
-.ad-list-row-swipe__content--exiting {
+.ad-list-item-swipe__content--exiting {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -10,12 +10,12 @@
 import type { ReactNode } from "react";
 import { mountOverlay, type OverlayHandle } from "./mount";
 import { Toast, type ToastProps } from "../components/Toast";
-import { Alert, type AlertAction, type AlertProps } from "../components/Alert";
+import { Dialog, type DialogAction, type DialogProps } from "../components/Dialog";
 import {
-  ActionSheet,
-  type ActionSheetAction,
-  type ActionSheetProps,
-} from "../components/ActionSheet";
+  Actions,
+  type ActionsAction,
+  type ActionsProps,
+} from "../components/Actions";
 import { Sheet, type SheetProps } from "../components/Sheet";
 import { Notification, type NotificationProps } from "../components/Notification";
 import {
@@ -40,7 +40,7 @@ export type CloseablePromise<T> = Promise<T> & {
 /** 浮层关闭原因：选中 / 点遮罩 / Escape / 程序关闭。 */
 export type OverlayCloseReason = "selected" | "mask" | "escape" | "close";
 
-/** 选择型浮层（Alert/ActionSheet/Menu）的统一结果形状。 */
+/** 选择型浮层（Dialog/Actions/Menu）的统一结果形状。 */
 export interface OverlayResult<A> {
   /** 选中的动作/条目，未选为 null。 */
   action: A | null;
@@ -59,21 +59,21 @@ export interface OverlayDismissCallbacks<T> {
 /** 关闭守卫：返回 false 时阻止一切关闭路径。 */
 export type CanDismiss = () => boolean | Promise<boolean>;
 
-export type ShowAlertOptions = Omit<
-  AlertProps,
+export type ShowDialogOptions = Omit<
+  DialogProps,
   "open" | "onClose" | "container"
 > & {
   anchor?: Element | null;
   canDismiss?: CanDismiss;
-} & OverlayDismissCallbacks<OverlayResult<AlertAction>>;
+} & OverlayDismissCallbacks<OverlayResult<DialogAction>>;
 
-export type ShowActionSheetOptions = Omit<
-  ActionSheetProps,
+export type ShowActionsOptions = Omit<
+  ActionsProps,
   "open" | "onClose" | "container"
 > & {
   anchor?: Element | null;
   canDismiss?: CanDismiss;
-} & OverlayDismissCallbacks<OverlayResult<ActionSheetAction>>;
+} & OverlayDismissCallbacks<OverlayResult<ActionsAction>>;
 
 export type ShowSheetOptions = Omit<
   SheetProps,
@@ -184,17 +184,17 @@ function voidHandle(handle: OverlayHandle<void>): OverlayHandle<void> {
 }
 
 /**
- * Show an alert and resolve with the selected action or null on dismiss.
+ * Show an dialog and resolve with the selected action or null on dismiss.
  */
-export function showAlert(
-  options: ShowAlertOptions,
-): CloseablePromise<OverlayResult<AlertAction>> {
+export function showDialog(
+  options: ShowDialogOptions,
+): CloseablePromise<OverlayResult<DialogAction>> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
-  let selectedAction: AlertAction | null = null;
+  let selectedAction: DialogAction | null = null;
 
-  const handle = mountOverlay<OverlayResult<AlertAction>>(
+  const handle = mountOverlay<OverlayResult<DialogAction>>(
     (close, container) => (
-      <Alert
+      <Dialog
         open
         {...rest}
         actions={rest.actions.map((action) => ({
@@ -205,7 +205,7 @@ export function showAlert(
           },
         }))}
         container={container}
-        onClose={(action?: AlertAction | null) => {
+        onClose={(action?: DialogAction | null) => {
           const chosen = selectedAction ?? (action && typeof action === "object" && "label" in action ? action : null);
           close({ action: chosen, reason: chosen ? "selected" : "mask" });
         }}
@@ -221,9 +221,9 @@ export function showAlert(
     },
   );
 
-  const closeable = handle.closed as CloseablePromise<OverlayResult<AlertAction>>;
+  const closeable = handle.closed as CloseablePromise<OverlayResult<DialogAction>>;
   closeable.close = (
-    result: OverlayResult<AlertAction> = { action: null, reason: "close" },
+    result: OverlayResult<DialogAction> = { action: null, reason: "close" },
   ) => {
     handle.close(result);
   };
@@ -234,15 +234,15 @@ export function showAlert(
 /**
  * Show an action sheet and resolve with the selected action or null on dismiss.
  */
-export function showActionSheet(
-  options: ShowActionSheetOptions,
-): CloseablePromise<OverlayResult<ActionSheetAction>> {
+export function showActions(
+  options: ShowActionsOptions,
+): CloseablePromise<OverlayResult<ActionsAction>> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
-  let selectedAction: ActionSheetAction | null = null;
+  let selectedAction: ActionsAction | null = null;
 
-  const handle = mountOverlay<OverlayResult<ActionSheetAction>>(
+  const handle = mountOverlay<OverlayResult<ActionsAction>>(
     (close, container) => (
-      <ActionSheet
+      <Actions
         open
         {...rest}
         actions={rest.actions.map((action) => ({
@@ -253,7 +253,7 @@ export function showActionSheet(
           },
         }))}
         container={container}
-        onClose={(action?: ActionSheetAction | null) => {
+        onClose={(action?: ActionsAction | null) => {
           const chosen = selectedAction ?? (action && typeof action === "object" && "label" in action ? action : null);
           close({ action: chosen, reason: chosen ? "selected" : "mask" });
         }}
@@ -270,10 +270,10 @@ export function showActionSheet(
   );
 
   const closeable = handle.closed as CloseablePromise<
-    OverlayResult<ActionSheetAction>
+    OverlayResult<ActionsAction>
   >;
   closeable.close = (
-    result: OverlayResult<ActionSheetAction> = { action: null, reason: "close" },
+    result: OverlayResult<ActionsAction> = { action: null, reason: "close" },
   ) => {
     handle.close(result);
   };

@@ -11,7 +11,7 @@ npm install @liusize1993/apple-design-ios
 ```
 
 ```tsx
-import { Button, List, ListRow, TabBar } from "@liusize1993/apple-design-ios";
+import { Button, List, ListItem, Tabbar } from "@liusize1993/apple-design-ios";
 import "@liusize1993/apple-design-ios/style.css";
 ```
 
@@ -25,9 +25,9 @@ import "@liusize1993/apple-design-ios/style.css";
 样式走 CSS `:root` 变量，在哪儿调用都不会丢：
 
 ```tsx
-import { showAlert, showActionSheet, showSheet, notify, showMenu, showPopover } from "@liusize1993/apple-design-ios";
+import { showDialog, showActions, showSheet, notify, showMenu, showPopover } from "@liusize1993/apple-design-ios";
 
-const action = await showAlert({
+const action = await showDialog({
   title: "Title",
   message: "Message",
   actions: [{ label: "Cancel", role: "cancel" }, { label: "Label", preferred: true }],
@@ -40,18 +40,18 @@ notify({ title: "Title", message: "Message" });
 const item = await showMenu({ anchor: buttonEl, items: [{ label: "Label" }] });
 ```
 
-`showAlert` / `showActionSheet` / `showMenu` 返回带 `close()` 的
+`showDialog` / `showActions` / `showMenu` 返回带 `close()` 的
 Promise；`showSheet` / `showPopover` / `notify`
 返回 `{ close(), closed }` 句柄。可叠放，Esc / 遮罩只关最上面一个；
 深色 `data-ad-appearance="dark"` 设在 `<html>` 或任意外层元素都会跟随。
-组件式写法（`<Alert open onClose />` 等）仍然可用，作为备选。
+组件式写法（`<Dialog open onClose />` 等）仍然可用，作为备选。
 
 ## 组件（28 个）
 
-移动端专有：TabBar、NavigationBar、ActionSheet、PageControl。
-通用：Alert、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
-List、Menu、Notification、Picker、Popover、ProgressIndicator、
-SearchField、SegmentedControl、Sheet、Slider、Stepper、TextField、
+移动端专有：Tabbar、Navbar、Actions、PageControl。
+通用：Dialog、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
+List、Menu、Notification、Picker、Popover、Progressbar、
+Searchbar、Segmented、Sheet、Range、Stepper、Input、
 Toggle、Toolbar。另含数据层 `useResource` / `mutateResource`。
 
 量值按 iOS 27 设计图：正文 17px、分组灰底白卡、Sheet 白底、

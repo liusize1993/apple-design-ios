@@ -1,0 +1,184 @@
+/* 备注: 侧边栏布局，宽度 260，头部 54，搜索区最小高度 44 */
+.ad-panel {
+  inline-size: 260px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ad-grouped-background);
+  color: var(--ad-label);
+  font-size: 15px;
+  box-sizing: border-box;
+  border-inline-end: 1px solid var(--ad-separator);
+}
+
+.ad-panel__header {
+  display: flex;
+  align-items: center;
+  min-block-size: 54px;
+  padding-inline: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.ad-panel__search {
+  padding-inline: 12px;
+  padding-block-end: 8px;
+}
+
+.ad-panel__search-input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ad-fill);
+  color: var(--ad-label);
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.ad-panel__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 8px;
+  overflow-y: auto;
+}
+
+.ad-panel__footer {
+  padding-block: 8px;
+  padding-inline: 8px;
+  border-block-start: 1px solid var(--ad-separator);
+}
+
+.ad-panel-section__title {
+  padding-block: 6px;
+  padding-inline: 16px;
+  font-size: 13px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-panel-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-panel-item-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-panel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+  color: var(--ad-label);
+  &.is-selected {
+    background: var(--ad-panel-selection);
+  }
+  &.is-disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.ad-panel-item--level-1 {
+  padding-inline-start: 32px;
+}
+
+.ad-panel-item--level-2 {
+  padding-inline-start: 48px;
+}
+
+.ad-panel-item__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ad-panel-icon);
+  flex-shrink: 0;
+}
+
+.ad-panel-item__title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-panel-item__trailing {
+  font-size: 13px;
+  color: var(--ad-secondary-label);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.ad-panel-item__chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.ad-panel-item__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-panel-switch {
+  /* 备注: 行尾开关，按钮命中区 52x44，轨道 46x28 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.ad-panel-switch__track {
+  position: relative;
+  inline-size: 46px;
+  block-size: 28px;
+  border-radius: 999px;
+  background: var(--ad-fill);
+  box-sizing: border-box;
+}
+
+.ad-panel-switch.is-on .ad-panel-switch__track {
+  background: var(--ad-blue);
+}
+
+.ad-panel-switch__knob {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: inset-inline-start 0.15s ease;
+}
+
+.ad-panel-switch.is-on .ad-panel-switch__knob {
+  inset-inline-start: 21px;
+}
+
+/* Floating Window：圆角复用 Sheet medium 34，边框全周；Fullscreen 通栏无圆角。 */
+.ad-panel--floating {
+  border: 1px solid var(--ad-separator);
+  border-radius: 34px;
+  overflow: hidden;
+}

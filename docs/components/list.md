@@ -18,36 +18,36 @@ group:
 ### 基本用法
 
 ```tsx
-import { List, ListSection, ListRow } from "@liusize1993/apple-design-ios";
+import { List, ListGroup, ListItem } from "@liusize1993/apple-design-ios";
 
 export default () => (
   <List>
-    <ListSection title="Header">
-      <ListRow title="Title" value="Value" accessory="chevron" />
-      <ListRow title="Title" value="Value" />
-    </ListSection>
+    <ListGroup title="Header">
+      <ListItem title="Title" value="Value" accessory="chevron" />
+      <ListItem title="Title" value="Value" />
+    </ListGroup>
   </List>
 );
 ```
 
 ## 属性
 
-### ListRowProps
+### ListItemProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
 | title | 是 | `ReactNode` |
 | subtitle | 否 | `ReactNode` |
 | value | 否 | `ReactNode` |
-| icon | 否 | `ListRowIcon` |
-| accessory | 否 | `ListRowAccessory` |
+| icon | 否 | `ListItemIcon` |
+| accessory | 否 | `ListItemAccessory` |
 | trailing | 否 | `ReactNode` |
-| variant | 否 | `ListRowVariant` |
+| variant | 否 | `ListItemVariant` |
 | destructive | 否 | `boolean` |
 | disabled | 否 | `boolean` |
 | onClick | 否 | `() => void` |
 | className | 否 | `string` |
-| swipe | 否 | `ListRowSwipe` |
+| swipe | 否 | `ListItemSwipe` |
 
 ## CSS 变量
 

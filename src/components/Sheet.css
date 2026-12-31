@@ -163,7 +163,7 @@
     padding-top: 0;
     padding-bottom: 16px;
   }
-  & > .ad-list .ad-list-section {
+  & > .ad-list .ad-list-group {
     margin-inline: 0;
   }
   /* Grouped list in a sheet: the grouped background runs full
@@ -172,7 +172,7 @@
     margin-inline: -16px;
     padding-inline: 0;
   }
-  & > .ad-list--grouped .ad-list-section, & > .ad-list--insetGrouped .ad-list-section {
+  & > .ad-list--grouped .ad-list-group, & > .ad-list--insetGrouped .ad-list-group {
     margin-inline: 16px;
   }
 }

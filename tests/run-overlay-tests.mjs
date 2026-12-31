@@ -85,73 +85,73 @@ await send("Page.navigate", { url: `http://127.0.0.1:${port}/fixture.html` });
 await sleep(1500);
 check("fixture loaded", await evaluate(`!!window.__ready`));
 
-// 备注: 1. showAlert 选中：will<did<closed 顺序、reason=selected、滚动微移恢复
+// 备注: 1. showDialog 选中：will<did<closed 顺序、reason=selected、滚动微移恢复
 await run(`window.scrollTo(0,500); window.__scrollCalls.length=0; window.__log.length=0;
-  window.__h = window.__api.showAlert({title:"T",actions:[{label:"OK"},{label:"Cancel",role:"cancel"}],
+  window.__h = window.__api.showDialog({title:"T",actions:[{label:"OK"},{label:"Cancel",role:"cancel"}],
     onWillDismiss:(r)=>window.__log.push("will:"+r.reason+":"+(r.action?.label??"null")),
     onDidDismiss:(r)=>window.__log.push("did:"+r.reason+":"+(r.action?.label??"null")+":rootGone="+!document.querySelector(".ad-overlay-root"))});
   window.__h.then((r)=>window.__log.push("closed:"+r.reason+":"+(r.action?.label??"null")));`);
 await sleep(500);
-check("alert visible", await evaluate(`!!document.querySelector(".ad-alert")`));
-await evaluate(`[...document.querySelectorAll(".ad-alert-button")].find(b=>b.textContent==="OK").click()`);
-check("alert selected will/did/closed order", await waitLog("closed:selected:OK") &&
+check("dialog visible", await evaluate(`!!document.querySelector(".ad-dialog")`));
+await evaluate(`[...document.querySelectorAll(".ad-dialog-button")].find(b=>b.textContent==="OK").click()`);
+check("dialog selected will/did/closed order", await waitLog("closed:selected:OK") &&
   (await log()) === "will:selected:OK|did:selected:OK:rootGone=true|closed:selected:OK", await log());
 await sleep(300);
 check("scroll nudge happened and position restored",
   (await evaluate(`window.__scrollCalls.length`)) >= 2 && (await evaluate(`window.scrollY`)) === 500,
   `calls=${await evaluate(`window.__scrollCalls.join(",")`)} y=${await evaluate(`window.scrollY`)}`);
-await clean("alert selected");
+await clean("dialog selected");
 
-// 备注: 2. showAlert 遮罩（maskClosable:true）reason=mask
+// 备注: 2. showDialog 遮罩（maskClosable:true）reason=mask
 await run(`window.__log.length=0;
-  window.__api.showAlert({title:"T",maskClosable:true,actions:[{label:"OK"}],
+  window.__api.showDialog({title:"T",maskClosable:true,actions:[{label:"OK"}],
     onWillDismiss:(r)=>window.__log.push("will:"+r.reason),
     onDidDismiss:(r)=>window.__log.push("did:"+r.reason)})
   .then((r)=>window.__log.push("closed:"+r.reason+":"+(r.action?.label??"null")));`);
 await sleep(500);
-await evaluate(`document.querySelector(".ad-alert-scrim").click()`);
-check("alert mask reason", await waitLog("closed:mask:null") && (await log()) === "will:mask|did:mask|closed:mask:null", await log());
-await clean("alert mask");
+await evaluate(`document.querySelector(".ad-dialog-scrim").click()`);
+check("dialog mask reason", await waitLog("closed:mask:null") && (await log()) === "will:mask|did:mask|closed:mask:null", await log());
+await clean("dialog mask");
 
-// 备注: 3. showAlert Escape reason=escape
+// 备注: 3. showDialog Escape reason=escape
 await run(`window.__log.length=0;
-  window.__api.showAlert({title:"T",actions:[{label:"OK"}],
+  window.__api.showDialog({title:"T",actions:[{label:"OK"}],
     onDidDismiss:(r)=>window.__log.push("did:"+r.reason)})
   .then((r)=>window.__log.push("closed:"+r.reason));`);
 await sleep(500);
 await esc();
-check("alert escape reason", await waitLog("closed:escape") && (await log()).includes("did:escape"), await log());
-await clean("alert escape");
+check("dialog escape reason", await waitLog("closed:escape") && (await log()).includes("did:escape"), await log());
+await clean("dialog escape");
 
 // 备注: 4. close() reason=close + canDismiss 守卫挡住全部路径且不触发 will/did
 await run(`window.__log.length=0; window.__allow=false;
-  window.__h = window.__api.showAlert({title:"T",maskClosable:true,actions:[{label:"OK"}],
+  window.__h = window.__api.showDialog({title:"T",maskClosable:true,actions:[{label:"OK"}],
     canDismiss:()=>window.__allow,
     onWillDismiss:(r)=>window.__log.push("will:"+r.reason),
     onDidDismiss:(r)=>window.__log.push("did:"+r.reason)});
   window.__h.then((r)=>window.__log.push("closed:"+r.reason));`);
 await sleep(500);
-await evaluate(`document.querySelector(".ad-alert-scrim").click()`);
+await evaluate(`document.querySelector(".ad-dialog-scrim").click()`);
 await sleep(200); await esc(); await sleep(200);
 await evaluate(`window.__h.close()`);
 await sleep(300);
 check("canDismiss blocks mask/escape/close, no will/did",
-  await evaluate(`!!document.querySelector(".ad-alert")`) && (await log()) === "", await log());
+  await evaluate(`!!document.querySelector(".ad-dialog")`) && (await log()) === "", await log());
 await run(`window.__allow=true; window.__h.close()`);
 check("close() reason after guard allows", await waitLog("closed:close") &&
   (await log()) === "will:close|did:close|closed:close", await log());
-await clean("alert close");
+await clean("dialog close");
 
-// 备注: 5. ActionSheet 选中 + Escape
+// 备注: 5. Actions 选中 + Escape
 await run(`window.__log.length=0;
-  window.__api.showActionSheet({actions:[{label:"Delete",role:"destructive"},{label:"Cancel",role:"cancel"}],
+  window.__api.showActions({actions:[{label:"Delete",role:"destructive"},{label:"Cancel",role:"cancel"}],
     onDidDismiss:(r)=>window.__log.push("did:"+r.reason)})
   .then((r)=>window.__log.push("closed:"+r.reason+":"+(r.action?.label??"null")));`);
 await sleep(600);
 await evaluate(`[...document.querySelectorAll(".ad-actionsheet-row")].find(b=>b.textContent==="Delete").click()`);
 check("actionsheet selected", await waitLog("closed:selected:Delete"), await log());
 await run(`window.__log.length=0;
-  window.__api.showActionSheet({actions:[{label:"A"}]})
+  window.__api.showActions({actions:[{label:"A"}]})
   .then((r)=>window.__log.push("closed:"+r.reason));`);
 await sleep(600); await esc();
 check("actionsheet escape", await waitLog("closed:escape"), await log());
@@ -244,10 +244,10 @@ await clean("popover");
 // 备注: 10. 叠层 Escape 只关最上层
 await run(`window.__log.length=0;
   window.__api.showSheet({title:"S",children:"x"}).closed.then(()=>window.__log.push("sheet-closed"));
-  window.__api.showAlert({title:"T",actions:[{label:"OK"}]})
-    .then((r)=>window.__log.push("alert:"+r.reason));`);
+  window.__api.showDialog({title:"T",actions:[{label:"OK"}]})
+    .then((r)=>window.__log.push("dialog:"+r.reason));`);
 await sleep(800); await esc();
-check("stack escape closes alert only", await waitLog("alert:escape") &&
+check("stack escape closes dialog only", await waitLog("dialog:escape") &&
   await evaluate(`!!document.querySelector(".ad-sheet")`), await log());
 await esc();
 check("stack second escape closes sheet", await waitLog("sheet-closed"), await log());

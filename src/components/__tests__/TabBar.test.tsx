@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { TabBar } from "../TabBar";
+import { Tabbar } from "../Tabbar";
 
-describe("TabBar", () => {
+describe("Tabbar", () => {
 it("渲染标签文字、选中/未选中图标与角标 badge", () => {
 // 验证当前选中项显示 iconSelected，未选中项显示 icon，角标正确展示
 const tabs = [
@@ -10,7 +10,7 @@ const tabs = [
 { label: "消息", icon: <span>MSG_OUT</span>, badge: 5 },
 ];
 
-render(<TabBar tabs={tabs} value={0} onChange={vi.fn()} />);
+render(<Tabbar tabs={tabs} value={0} onChange={vi.fn()} />);
 
 expect(screen.getByText("首页")).toBeTruthy();
 expect(screen.getByText("HOME_FILL")).toBeTruthy();
@@ -26,7 +26,7 @@ it("点击标签触发 onChange 并传入对应下标", () => {
 const onChange = vi.fn();
 const tabs = [{ label: "发现" }, { label: "收藏" }, { label: "我的" }];
 
-render(<TabBar tabs={tabs} value={0} onChange={onChange} />);
+render(<Tabbar tabs={tabs} value={0} onChange={onChange} />);
 
 fireEvent.click(screen.getByText("收藏"));
 expect(onChange).toHaveBeenCalledWith(1);
@@ -42,7 +42,7 @@ const onSearch = vi.fn();
 const tabs = [{ label: "浏览" }, { label: "设置" }];
 
 const { container } = render(
-  <TabBar
+  <Tabbar
     tabs={tabs}
     value={0}
     onChange={vi.fn()}
@@ -63,12 +63,12 @@ it("searchSelected 状态变化时更新视觉类名", () => {
 // 验证独立搜索按钮处于选中态时渲染不同类名
 const tabs = [{ label: "首页" }, { label: "分类" }];
 const { container, rerender } = render(
-<TabBar tabs={tabs} value={0} onChange={vi.fn()} separateSearch searchSelected={false} />
+<Tabbar tabs={tabs} value={0} onChange={vi.fn()} separateSearch searchSelected={false} />
 );
 const normalSearchClass = container.querySelectorAll("button")[2]?.className ?? "";
 
 rerender(
-  <TabBar tabs={tabs} value={0} onChange={vi.fn()} separateSearch searchSelected />
+  <Tabbar tabs={tabs} value={0} onChange={vi.fn()} separateSearch searchSelected />
 );
 const selectedSearchClass = container.querySelectorAll("button")[2]?.className ?? "";
 
@@ -80,7 +80,7 @@ it("minimized 收起形态切换类名并透传 className 与 style", () => {
 // 验证收起态根节点类名变化且保留选中标签与自定义属性
 const tabs = [{ label: "主页" }, { label: "资料" }];
 const { container, rerender } = render(
-<TabBar
+<Tabbar
 tabs={tabs}
 value={0}
 onChange={vi.fn()}
@@ -92,7 +92,7 @@ const normalClass = container.firstElementChild?.className ?? "";
 expect(normalClass).toContain("custom-tabbar");
 
 rerender(
-  <TabBar
+  <Tabbar
     tabs={tabs}
     value={0}
     onChange={vi.fn()}

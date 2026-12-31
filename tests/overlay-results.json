@@ -5,12 +5,12 @@
     "extra": ""
   },
   {
-    "name": "alert visible",
+    "name": "dialog visible",
     "pass": true,
     "extra": ""
   },
   {
-    "name": "alert selected will/did/closed order",
+    "name": "dialog selected will/did/closed order",
     "pass": true,
     "extra": "will:selected:OK|did:selected:OK:rootGone=true|closed:selected:OK"
   },
@@ -20,27 +20,27 @@
     "extra": "calls=[0,499],[0,500] y=500"
   },
   {
-    "name": "alert selected: DOM removed",
+    "name": "dialog selected: DOM removed",
     "pass": true,
     "extra": ""
   },
   {
-    "name": "alert mask reason",
+    "name": "dialog mask reason",
     "pass": true,
     "extra": "will:mask|did:mask|closed:mask:null"
   },
   {
-    "name": "alert mask: DOM removed",
+    "name": "dialog mask: DOM removed",
     "pass": true,
     "extra": ""
   },
   {
-    "name": "alert escape reason",
+    "name": "dialog escape reason",
     "pass": true,
     "extra": "did:escape|closed:escape"
   },
   {
-    "name": "alert escape: DOM removed",
+    "name": "dialog escape: DOM removed",
     "pass": true,
     "extra": ""
   },
@@ -55,7 +55,7 @@
     "extra": "will:close|did:close|closed:close"
   },
   {
-    "name": "alert close: DOM removed",
+    "name": "dialog close: DOM removed",
     "pass": true,
     "extra": ""
   },
@@ -165,14 +165,14 @@
     "extra": ""
   },
   {
-    "name": "stack escape closes alert only",
+    "name": "stack escape closes dialog only",
     "pass": true,
-    "extra": "alert:escape"
+    "extra": "dialog:escape"
   },
   {
     "name": "stack second escape closes sheet",
     "pass": true,
-    "extra": "alert:escape|sheet-closed"
+    "extra": "dialog:escape|sheet-closed"
   },
   {
     "name": "stack: DOM removed",

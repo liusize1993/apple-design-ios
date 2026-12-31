@@ -37,7 +37,7 @@ export default () => (
 | opacity | 否 | `number` |
 | defaultOpacity | 否 | `number` |
 | onOpacityChange | 否 | `(opacity: number) => void` |
-| variant | 否 | `"grid" \| "spectrum" \| "sliders"` |
+| variant | 否 | `"grid" \| "spectrum" \| "ranges"` |
 | title | 否 | `string` |
 | onClose | 否 | `() => void` |
 | onEyedropper | 否 | `() => void` |

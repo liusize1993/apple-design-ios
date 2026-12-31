@@ -215,7 +215,7 @@
   }
 }
 
-/* 选中态（kit Selected）：与 TabBar 选中胶囊同填充 token。 */
+/* 选中态（kit Selected）：与 Tabbar 选中胶囊同填充 token。 */
 .ad-toolbar-item-selected {
   background: var(--ad-secondary-fill);
 }

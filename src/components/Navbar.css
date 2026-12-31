@@ -1,0 +1,227 @@
+/* Navbar — kit Toolbars/Light/iPhone/Top - Standard：栏高 54，
+   左侧按钮 44×44，x16 y0；右侧按钮右边距 16；内联标题 y13 h22 Semibold 17；
+   大标题 x16 y54 h41，位于 105 高的栏内。
+   带标题的返回按钮：80×44，箭头 x14 w16 Semibold 17，文案 x30 Medium 17，均为 #4c4c4c。 */
+
+/* 滚动折叠进度：0 = 大标题完整展开，1 = 完全收起为内联标题。
+   注册为 <number> 才能被滚动驱动动画平滑插值，并向下继承给子元素。 */
+@property --ad-navbar-collapse {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ad-navbar {
+  position: relative;
+  padding-top: env(safe-area-inset-top, 0px);
+  color: var(--ad-label);
+}
+
+.ad-navbar-material {
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+}
+
+.ad-navbar-row {
+  display: flex;
+  align-items: flex-start; /* kit 按钮 y0，标题 y13 */
+  height: var(--ad-navbar-height);
+  padding: 0 16px;
+}
+
+.ad-navbar-side {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ad-navbar-side-trailing {
+  justify-content: flex-end;
+}
+
+/* 返回按钮：44pt 玻璃圆形，或带文案的玻璃胶囊。 */
+.ad-navbar-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.ad-navbar-back-labeled {
+  width: auto;
+  border-radius: var(--ad-radius-capsule);
+  padding: 0 11px 0 14px;
+  gap: 0;
+  color: #4c4c4c;
+}
+.ad-navbar-back-labeled svg { width: 16px; height: 22px; }
+[data-ad-appearance="dark"] .ad-navbar-back-labeled { color: #b3b3b3; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-navbar-back-labeled { color: #b3b3b3; }
+}
+
+.ad-navbar-back:active {
+  transform: scale(0.92);
+}
+
+.ad-navbar-back-label {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 500; /* kit Back Label SFPro-Medium 17/22 */
+  white-space: nowrap;
+}
+
+/* 尾侧操作：一排 44pt 玻璃圆形按钮。 */
+.ad-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* kit 尾侧按钮间距 56（44 + 12） */
+}
+
+.ad-navbar-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.ad-navbar-action:active {
+  transform: scale(0.92);
+}
+
+.ad-navbar-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.ad-navbar-action-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 标题。 */
+.ad-navbar-title-large {
+  font: var(--ad-text-large-title);
+  letter-spacing: 0.4px;
+  color: var(--ad-liquid-glass-label-primary); /* kit 标题 #1a1a1a / #ededed */
+  margin: 0;
+  padding: 0 16px 10px; /* kit 大标题 x16，105 栏内底部留白 10 */
+}
+
+.ad-navbar-title-inline {
+  flex: 0 1 auto;
+  font: var(--ad-text-headline);
+  letter-spacing: -0.43px;
+  color: var(--ad-liquid-glass-label-primary);
+  text-align: center;
+  margin: 13px 0 0;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes ad-navbar-collapse-driver {
+  from { --ad-navbar-collapse: 0; }
+  to { --ad-navbar-collapse: 1; }
+}
+
+/* 大标题折叠：吸顶 + 滚动驱动。
+   折叠行程全部取自既有 kit 尺寸：105（大标题栏总高）− 54（标准栏高）
+   = 51（大标题高 41 + 底部留白 10）。 */
+.ad-navbar-large {
+  --ad-navbar-collapse-distance: 51px;
+  --ad-navbar-title-collapsed-scale: 0.5; /* 内联标题 17 / 大标题 34 */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: 0;
+  pointer-events: none; /* 折叠后的透明留白区不拦截下层内容点击 */
+}
+
+/* 栏体：承担安全区与材质背景；只有这一层接收指针事件。 */
+.ad-navbar-large .ad-navbar-bar {
+  position: relative;
+  z-index: 1;
+  padding-top: env(safe-area-inset-top, 0px);
+  pointer-events: auto;
+}
+
+.ad-navbar-large .ad-navbar-row {
+  position: relative;
+  z-index: 1;
+}
+
+/* 透明背景时的材质层：随折叠进度淡入（JS 兜底与 CSS 滚动驱动写同一个变量）。 */
+.ad-navbar-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+  opacity: var(--ad-navbar-collapse, 0);
+}
+
+/* 内联标题：展开时透明，随折叠淡入。 */
+.ad-navbar-large .ad-navbar-title-inline {
+  opacity: var(--ad-navbar-collapse, 0);
+}
+
+/* 大标题：随折叠收缩到内联字号比例并淡出。 */
+.ad-navbar-large .ad-navbar-title-large {
+  transform-origin: left top;
+  transform: scale(
+    calc(
+      1 - var(--ad-navbar-collapse, 0) *
+        (1 - var(--ad-navbar-title-collapsed-scale))
+    )
+  );
+  opacity: calc(1 - var(--ad-navbar-collapse, 0));
+  pointer-events: none;
+}
+
+/* 滚动驱动：支持 animation-timeline 的浏览器由 CSS 直接驱动折叠进度。 */
+@supports (animation-timeline: scroll()) {
+  .ad-navbar-large {
+    animation-name: ad-navbar-collapse-driver;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0px var(--ad-navbar-collapse-distance);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-navbar-back,
+  .ad-navbar-action {
+    transition: none;
+  }
+}
+
+/* 响应式：宽屏下导航内容限宽居中。 */
+@media (min-width: 1024px) {
+  .ad-navbar { max-width: 1024px; margin-inline: auto; }
+}
