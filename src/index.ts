@@ -34,10 +34,6 @@ export { ColorPicker } from "./components/ColorPicker";
 export type { ColorPickerProps } from "./components/ColorPicker";
 export { DateTimePicker } from "./components/DateTimePicker";
 export type { DateTimePickerProps } from "./components/DateTimePicker";
-export { FaceID } from "./components/FaceID";
-export type { FaceIDProps } from "./components/FaceID";
-export { ProductBezel } from "./components/ProductBezel";
-export type { ProductBezelProps, ProductBezelColor, ProductBezelVariant } from "./components/ProductBezel";
 
 export { Alert } from "./components/Alert";
 export type { AlertProps, AlertAction, AlertInput } from "./components/Alert";
@@ -63,8 +59,6 @@ export { Toast } from "./components/Toast";
 export type { ToastProps } from "./components/Toast";
 export { EmptyState } from "./components/EmptyState";
 export type { EmptyStateProps } from "./components/EmptyState";
-export { ActivityView } from "./components/ActivityView";
-export type { ActivityViewProps } from "./components/ActivityView";
 
 export { TabBar } from "./components/TabBar";
 export type { TabBarProps, TabItem } from "./components/TabBar";
@@ -87,7 +81,6 @@ export {
   showAlert,
   showActionSheet,
   showSheet,
-  showActivityView,
   notify,
   showMenu,
   showPopover,
@@ -98,7 +91,6 @@ export type {
   ShowAlertOptions,
   ShowActionSheetOptions,
   ShowSheetOptions,
-  ShowActivityViewOptions,
   NotifyOptions,
   ShowMenuOptions,
   ShowPopoverOptions,

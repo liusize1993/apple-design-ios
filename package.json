@@ -27,10 +27,6 @@
       "types": "./dist-lib/types/components/ActionSheet.d.ts",
       "import": "./dist-lib/action-sheet.js"
     },
-    "./activity-view": {
-      "types": "./dist-lib/types/components/ActivityView.d.ts",
-      "import": "./dist-lib/activity-view.js"
-    },
     "./alert": {
       "types": "./dist-lib/types/components/Alert.d.ts",
       "import": "./dist-lib/alert.js"
@@ -58,10 +54,6 @@
     "./empty-state": {
       "types": "./dist-lib/types/components/EmptyState.d.ts",
       "import": "./dist-lib/empty-state.js"
-    },
-    "./face-id": {
-      "types": "./dist-lib/types/components/FaceID.d.ts",
-      "import": "./dist-lib/face-id.js"
     },
     "./layout": {
       "types": "./dist-lib/types/components/Layout.d.ts",
@@ -94,10 +86,6 @@
     "./popover": {
       "types": "./dist-lib/types/components/Popover.d.ts",
       "import": "./dist-lib/popover.js"
-    },
-    "./product-bezel": {
-      "types": "./dist-lib/types/components/ProductBezel.d.ts",
-      "import": "./dist-lib/product-bezel.js"
     },
     "./progress-indicator": {
       "types": "./dist-lib/types/components/ProgressIndicator.d.ts",

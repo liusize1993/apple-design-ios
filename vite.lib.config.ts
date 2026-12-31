@@ -5,7 +5,6 @@ import { transform } from "esbuild";
 // 备注: 33 个组件 + overlay + 主入口，全部作为库入口，共享 chunk，避免整库重复
 const componentEntries: Record<string, string> = {
   "action-sheet": "src/components/ActionSheet.tsx",
-  "activity-view": "src/components/ActivityView.tsx",
   alert: "src/components/Alert.tsx",
   badge: "src/components/Badge.tsx",
   button: "src/components/Button.tsx",
@@ -13,7 +12,6 @@ const componentEntries: Record<string, string> = {
   "color-picker": "src/components/ColorPicker.tsx",
   "date-time-picker": "src/components/DateTimePicker.tsx",
   "empty-state": "src/components/EmptyState.tsx",
-  "face-id": "src/components/FaceID.tsx",
   layout: "src/components/Layout.tsx",
   list: "src/components/List.tsx",
   menu: "src/components/Menu.tsx",
@@ -22,7 +20,6 @@ const componentEntries: Record<string, string> = {
   "page-control": "src/components/PageControl.tsx",
   picker: "src/components/Picker.tsx",
   popover: "src/components/Popover.tsx",
-  "product-bezel": "src/components/ProductBezel.tsx",
   "progress-indicator": "src/components/ProgressIndicator.tsx",
   radio: "src/components/Radio.tsx",
   "search-field": "src/components/SearchField.tsx",

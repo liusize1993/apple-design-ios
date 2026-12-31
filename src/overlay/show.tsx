@@ -18,7 +18,6 @@ import {
 } from "../components/ActionSheet";
 import { Sheet, type SheetProps } from "../components/Sheet";
 import { Notification, type NotificationProps } from "../components/Notification";
-import { ActivityView, type ActivityViewProps } from "../components/ActivityView";
 import {
   Menu,
   type MenuAnchorRect,
@@ -78,14 +77,6 @@ export type ShowActionSheetOptions = Omit<
 
 export type ShowSheetOptions = Omit<
   SheetProps,
-  "open" | "onClose" | "container"
-> & {
-  anchor?: Element | null;
-  canDismiss?: CanDismiss;
-} & OverlayDismissCallbacks<OverlayResult<null>>;
-
-export type ShowActivityViewOptions = Omit<
-  ActivityViewProps,
   "open" | "onClose" | "container"
 > & {
   anchor?: Element | null;
@@ -312,36 +303,6 @@ export function showSheet(options: ShowSheetOptions): OverlayHandle<void> {
       escapeResult: ESCAPE_SENTINEL,
       canDismiss,
       ...voidCallbacks(onWillDismiss, onDidDismiss, "mask"),
-    },
-  );
-
-  return voidHandle(handle);
-}
-
-/**
- * Show an ActivityView imperatively.
- * 备注: 组件 onClose 不区分点选/取消，统一记 reason="close"（Escape 除外）。
- */
-export function showActivityView(
-  options: ShowActivityViewOptions,
-): OverlayHandle<void> {
-  const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
-
-  const handle = mountOverlay<void>(
-    (close, container) => (
-      <ActivityView
-        open
-        {...rest}
-        container={container}
-        onClose={() => closeWithReason(close, "close")}
-      />
-    ),
-    {
-      anchor: anchor ?? null,
-      escapeClosable: true,
-      escapeResult: ESCAPE_SENTINEL,
-      canDismiss,
-      ...voidCallbacks(onWillDismiss, onDidDismiss, "close"),
     },
   );
 

@@ -1,3 +1,10 @@
+---
+title: 弹窗函数式调用
+group:
+  title: 反馈
+  order: 5
+---
+
 # 弹窗函数式调用
 
 弹窗默认用函数调用：点击的地方写一行，弹出来，选完把结果还回来。
@@ -60,13 +67,12 @@ export default () => (
 );
 ```
 
-## Menu / Popover / ActivityView
+## Menu / Popover
 
-`showMenu` / `showPopover` 传锚点元素（或它的矩形），从锚点处弹出；
-`showActivityView` 是分享面板。
+`showMenu` / `showPopover` 传锚点元素（或它的矩形），从锚点处弹出。
 
 ```tsx
-import { Button, showActivityView, showMenu, showPopover } from "@liusize1993/apple-design-ios";
+import { Button, showMenu, showPopover } from "@liusize1993/apple-design-ios";
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     <Button
@@ -87,16 +93,6 @@ export default () => (
     >
       Play
     </Button>
-    <Button
-      onClick={() =>
-        showActivityView({
-          title: "Title",
-          actions: [{ label: "Label" }, { label: "Cancel" }],
-        })
-      }
-    >
-      Play
-    </Button>
   </div>
 );
 ```
@@ -106,7 +102,7 @@ export default () => (
 - 函数：`showAlert` / `showActionSheet` / `showMenu` 返回 Promise，
   选中 resolve 选中的项，遮罩 / Esc / 主动 `close()` 关闭 resolve `null`；
   Promise 上带 `close()` 可主动关。
-- `showSheet` / `showActivityView` / `showPopover` / `notify` 返回
+- `showSheet` / `showPopover` / `notify` 返回
   `{ close(), closed }` 句柄。
 - 可以叠放：后弹的在上面，Esc 和遮罩只关最上面一个。
 - 深色：`data-ad-appearance="dark"` 设在 `<html>` 或任意外层元素上都行，

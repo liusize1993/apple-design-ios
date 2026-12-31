@@ -27,8 +27,6 @@ const en = {
   amOrPm: "AM or PM",
   dateAndTimePicker: "Date and time picker",
   time: "Time",
-  faceId: "Face ID",
-  faceIdSuccess: "Face ID success",
   iphone: "iPhone",
 } satisfies Record<string, string>;
 
@@ -64,8 +62,6 @@ const zh: Record<StringKey, string> = {
   amOrPm: "上午或下午",
   dateAndTimePicker: "日期和时间选择器",
   time: "时间",
-  faceId: "面容 ID",
-  faceIdSuccess: "面容 ID 验证成功",
   iphone: "iPhone",
 };
 

@@ -25,7 +25,7 @@ import "@liusize1993/apple-design-ios/style.css";
 样式走 CSS `:root` 变量，在哪儿调用都不会丢：
 
 ```tsx
-import { showAlert, showActionSheet, showSheet, notify, showMenu, showPopover, showActivityView } from "@liusize1993/apple-design-ios";
+import { showAlert, showActionSheet, showSheet, notify, showMenu, showPopover } from "@liusize1993/apple-design-ios";
 
 const action = await showAlert({
   title: "Title",
@@ -41,15 +41,14 @@ const item = await showMenu({ anchor: buttonEl, items: [{ label: "Label" }] });
 ```
 
 `showAlert` / `showActionSheet` / `showMenu` 返回带 `close()` 的
-Promise；`showSheet` / `showActivityView` / `showPopover` / `notify`
+Promise；`showSheet` / `showPopover` / `notify`
 返回 `{ close(), closed }` 句柄。可叠放，Esc / 遮罩只关最上面一个；
 深色 `data-ad-appearance="dark"` 设在 `<html>` 或任意外层元素都会跟随。
 组件式写法（`<Alert open onClose />` 等）仍然可用，作为备选。
 
 ## 组件（28 个）
 
-移动端专有：TabBar、NavigationBar、ActionSheet、FaceID、
-PageControl、ActivityView、ProductBezel。
+移动端专有：TabBar、NavigationBar、ActionSheet、PageControl。
 通用：Alert、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
 List、Menu、Notification、Picker、Popover、ProgressIndicator、
 SearchField、SegmentedControl、Sheet、Slider、Stepper、TextField、
