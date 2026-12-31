@@ -35,7 +35,17 @@ export default () => (
 import { Button } from "@liusize1993/apple-design-ios";
 
 export default () => (
-  <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+  <div
+    style={{
+      display: "flex",
+      gap: 12,
+      flexWrap: "wrap",
+      padding: 24,
+      borderRadius: 16,
+      background:
+        "linear-gradient(135deg, #5e5ce6 0%, #bf5af2 45%, #ff375f 100%)",
+    }}
+  >
     <Button variant="glass">Label</Button>
     <Button variant="glassProminent">Label</Button>
   </div>
