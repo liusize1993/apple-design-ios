@@ -1,0 +1,151 @@
+/* ActivityView — kit Contents: app row x24 pitch 92, sections x16
+   w370 radius 26 fill #ededed/#121212, section gap 20, rows 52. */
+.ad-activityview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+/* App row: 78 wide, circular 66pt icons, 11/13 names, gap 14. */
+.ad-activityview-apps {
+  display: flex;
+  gap: 14px;
+  margin: 0 -16px;
+  padding: 4px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ad-activityview-apps::-webkit-scrollbar {
+  display: none;
+}
+
+.ad-activityview-app {
+  flex: none;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px; /* kit label y77, icon 66 */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-activityview-app-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ad-gray5);
+  color: var(--ad-on-tint);
+  font-size: 25px; /* kit app glyph Regular 25 */
+}
+
+.ad-activityview-app-icon > svg,
+.ad-activityview-app-icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-activityview-app:active .ad-activityview-app-icon {
+  opacity: 0.6;
+}
+
+.ad-activityview-app-label {
+  max-width: 100%;
+  font: 400 11px/13px var(--ad-font);
+  color: var(--ad-label);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Grouped white card of action rows. */
+.ad-activityview-group {
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--ad-vibrant-fill-tertiary); /* kit #ededed / #121212 */
+}
+
+.ad-activityview-section {
+  padding: 12px 16px 2px;
+  font: 600 13px/18px var(--ad-font);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-activityview-row {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* symbol slot x16 w32, label x56 */
+  width: 100%;
+  min-height: 52px;
+  padding: 15px 16px;
+  border: 0;
+  background: transparent;
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hairlines between rows, inset to the label (kit shadow y0.5 black
+   12% on the label stack at x56). */
+.ad-activityview-group > div + div .ad-activityview-row {
+  background-image: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12));
+  background-size: calc(100% - 56px) 0.5px;
+  background-position: 56px 0;
+  background-repeat: no-repeat;
+}
+
+.ad-activityview-row:active:not(:disabled) {
+  background: var(--ad-fill);
+}
+
+.ad-activityview-row:disabled {
+  color: var(--ad-tertiary-label);
+  cursor: default;
+}
+
+.ad-activityview-row-destructive {
+  color: var(--ad-red);
+}
+
+.ad-activityview-row-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Leading symbol slot: kit Symbol Regular 17 in a 32x22 frame, no circle. */
+.ad-activityview-row-icon {
+  flex: none;
+  width: 32px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ad-label);
+  font-size: 17px;
+}
+
+.ad-activityview-row-icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ad-activityview-row-destructive .ad-activityview-row-icon {
+  color: var(--ad-red);
+}
