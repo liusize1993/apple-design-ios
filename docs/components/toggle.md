@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Toggle } from "@liusize1993/apple-design-ios";
+import { Toggle } from "@apple-design/ios";
 
 export default () => (
   <Toggle defaultChecked />

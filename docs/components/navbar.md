@@ -18,7 +18,7 @@ group:
 ### 大标题
 
 ```tsx
-import { Navbar } from "@liusize1993/apple-design-ios";
+import { Navbar } from "@apple-design/ios";
 
 export default () => (
   <Navbar title="Title" size="large" />
@@ -28,7 +28,7 @@ export default () => (
 ### 普通标题
 
 ```tsx
-import { Navbar } from "@liusize1993/apple-design-ios";
+import { Navbar } from "@apple-design/ios";
 
 export default () => (
   <Navbar title="Title" />

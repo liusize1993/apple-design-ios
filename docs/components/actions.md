@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Actions, showActions } from "@liusize1993/apple-design-ios";
+import { Button, Actions, showActions } from "@apple-design/ios";
 
 export default () => (
   <Button onClick={() => showActions({ actions: [{ label: "Label" }, { label: "Label", destructive: true }] })}>Play</Button>

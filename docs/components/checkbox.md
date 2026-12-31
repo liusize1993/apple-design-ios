@@ -18,7 +18,7 @@ iOS 打勾圈样式的多选框。
 ### 基本用法
 
 ```tsx
-import { Checkbox } from "@liusize1993/apple-design-ios";
+import { Checkbox } from "@apple-design/ios";
 
 export default () => (
   <Checkbox defaultChecked>Label</Checkbox>

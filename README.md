@@ -2,17 +2,17 @@
 
 iOS / iPadOS 27 移动端组件库（React 19），2026-12-31 自
 `@liusize1993/apple-design` 27.0.19 拆分。手机端只用这个库，
-PC 端用 `@liusize1993/apple-design-macos`，两个库独立版本、独立发布。
+PC 端用 `@apple-design/macos`，两个库独立版本、独立发布。
 
 ## 安装与使用
 
 ```bash
-npm install @liusize1993/apple-design-ios
+npm install @apple-design/ios
 ```
 
 ```tsx
-import { Button, List, ListItem, Tabbar } from "@liusize1993/apple-design-ios";
-import "@liusize1993/apple-design-ios/style.css";
+import { Button, List, ListItem, Tabbar } from "@apple-design/ios";
+import "@apple-design/ios/style.css";
 ```
 
 字体栈命名 MiSans，但组件库不 `@import` 在线字体（CDN 不可达会白屏）；
@@ -25,7 +25,7 @@ import "@liusize1993/apple-design-ios/style.css";
 样式走 CSS `:root` 变量，在哪儿调用都不会丢：
 
 ```tsx
-import { showDialog, showActions, showSheet, notify, showMenu, showPopover } from "@liusize1993/apple-design-ios";
+import { showDialog, showActions, showSheet, notify, showMenu, showPopover } from "@apple-design/ios";
 
 const action = await showDialog({
   title: "Title",

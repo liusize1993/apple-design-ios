@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { DateTimePicker } from "@liusize1993/apple-design-ios";
+import { DateTimePicker } from "@apple-design/ios";
 
 export default () => (
   <DateTimePicker />

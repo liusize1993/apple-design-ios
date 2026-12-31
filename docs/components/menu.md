@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Menu, showMenu } from "@liusize1993/apple-design-ios";
+import { Button, Menu, showMenu } from "@apple-design/ios";
 
 export default () => (
   <Button onClick={(e) => showMenu({ anchor: e.currentTarget, items: [{ label: "Label" }, { label: "Label" }] })}>Play</Button>

@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { EmptyState } from "@liusize1993/apple-design-ios";
+import { EmptyState } from "@apple-design/ios";
 
 export default () => (
   <EmptyState title="Title" message="Message" />

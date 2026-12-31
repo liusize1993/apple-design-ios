@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Searchbar } from "@liusize1993/apple-design-ios";
+import { Searchbar } from "@apple-design/ios";
 
 export default () => (
   <Searchbar placeholder="Search" />

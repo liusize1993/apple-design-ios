@@ -1,7 +1,7 @@
 /**
  * Apple Design iOS — iOS/iPadOS 27 移动端组件库（React 19）。
  * 从 @liusize1993/apple-design 27.0.19 拆分，移动端量值与原库一致。
- * 样式只引一次：`import "@liusize1993/apple-design-ios/style.css"`。
+ * 样式只引一次：`import "@apple-design/ios/style.css"`。
  */
 import "./base.css";
 

@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Picker } from "@liusize1993/apple-design-ios";
+import { Picker } from "@apple-design/ios";
 
 export default () => (
   <Picker options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} />

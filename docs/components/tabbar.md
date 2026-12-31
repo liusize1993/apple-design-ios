@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Tabbar } from "@liusize1993/apple-design-ios";
+import { Tabbar } from "@apple-design/ios";
 
 export default () => (
   <Tabbar value={0} onChange={() => {}} tabs={[{ label: "Label" }, { label: "Label" }]} />

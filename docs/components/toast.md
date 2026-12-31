@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Toast, toast } from "@liusize1993/apple-design-ios";
+import { Button, Toast, toast } from "@apple-design/ios";
 
 export default () => (
   <Button onClick={() => toast("Label")}>Play</Button>

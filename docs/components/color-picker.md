@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { ColorPicker } from "@liusize1993/apple-design-ios";
+import { ColorPicker } from "@apple-design/ios";
 
 export default () => (
   <ColorPicker />

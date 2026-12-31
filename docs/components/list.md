@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { List, ListGroup, ListItem } from "@liusize1993/apple-design-ios";
+import { List, ListGroup, ListItem } from "@apple-design/ios";
 
 export default () => (
   <List>

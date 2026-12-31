@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Layout } from "@liusize1993/apple-design-ios";
+import { Layout } from "@apple-design/ios";
 
 export default () => (
   <Layout><p>Label</p></Layout>
