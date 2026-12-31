@@ -4,6 +4,8 @@
 .ad-menu-trigger {
   display: inline-flex;
   cursor: pointer;
+  border-radius: 18px;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -54,9 +56,11 @@
   color: var(--ad-label);
   text-align: start;
   cursor: pointer;
+  border-radius: 18px;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
   &:active:not(:disabled) {
-    background: var(--ad-fill);
+    background: var(--ad-vibrant-fill-tertiary);
   }
   &:disabled {
     color: var(--ad-vibrant-label-tertiary);
@@ -218,6 +222,8 @@
   color: var(--ad-label);
   font: 400 13px/16px var(--ad-font);
   cursor: pointer;
+  border-radius: 18px;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
