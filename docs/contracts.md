@@ -1,3 +1,10 @@
+---
+title: 组件契约表
+group:
+  title: 通用
+  order: 1
+---
+
 # 组件契约表
 
 每组件契约：ref 目标 / children 类型 / 透传白名单 / 默认值 / 表单语义。

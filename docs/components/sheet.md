@@ -1,14 +1,64 @@
-# Sheet
+---
+title: Sheet 半屏面板
+group:
+  title: 反馈
+  order: 5
+---
+
+# Sheet 半屏面板
+
+可拖拽断点的底部面板，函数式调用。
+
+## 何时使用
+
+可拖拽断点的底部面板，函数式调用。
+
+## 示例
+
+### 函数式调用
 
 ```tsx
-import { Button, showSheet } from "@liusize1993/apple-design-ios";
+import { Button, Sheet, showSheet } from "@liusize1993/apple-design-ios";
+
 export default () => (
-  <div style={{ padding: 16 }}>
-    <Button
-      onClick={() => showSheet({ title: "Title", children: <p>Label</p> })}
-    >
-      Play
-    </Button>
-  </div>
+  <Button onClick={() => showSheet({ title: "Title", children: <p>Label</p> })}>Play</Button>
 );
 ```
+
+## 属性
+
+### SheetProps
+
+| 属性 | 必填 | 类型 |
+|---|---|---|
+| open | 是 | `boolean` |
+| onClose | 是 | `() => void` |
+| detents | 否 | `SheetDetent[] \| { values: SheetDetent[]; initial?: SheetDetent }` |
+| title | 否 | `ReactNode` |
+| actions | 否 | `{ leading?: ReactNode; trailing?: ReactNode }` |
+| children | 否 | `ReactNode` |
+| footer | 否 | `ReactNode` |
+| maskClosable | 否 | `boolean` |
+| chrome | 否 | `{ grabber?: boolean; closeButton?: boolean }` |
+| className | 否 | `string` |
+| container | 否 | `HTMLElement \| null` |
+| variant | 否 | `"auto" \| "sheet"` |
+
+## CSS 变量
+
+| 变量 | 默认值 |
+|---|---|
+| `--ad-background` | `var(--ad-swatch-backgrounds-primary-elevated)` |
+| `--ad-blue` | `var(--ad-swatch-system-colors-8-blue)` |
+| `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
+| `--ad-glass-blend` | `darken, lighten` |
+| `--ad-glass-regular` | `linear-gradient(#bfbfbf1a, #bfbfbf1a), linear-gradient(#ccccccb2, #ccccccb2)` |
+| `--ad-host-bottom-inset` | `组件内定义` |
+| `--ad-host-top-inset` | `组件内定义` |
+| `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
+| `--ad-mac-sheet-radius` | `16px` |
+| `--ad-overlay-z` | `组件内定义` |
+| `--ad-scrim` | `rgb(41 41 58 / 0.23)` |
+| `--ad-separator` | `var(--ad-swatch-separators-non-opaque)` |
+| `--ad-sheet-radius` | `38px` |
+| `--ad-sheet-scrim` | `rgb(0 0 0 / 0.2)` |

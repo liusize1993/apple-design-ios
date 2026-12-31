@@ -1,16 +1,33 @@
+---
+title: Toggle 开关
+group:
+  title: 数据录入
+  order: 4
+---
+
 # Toggle 开关
+
+在开与关两种状态之间切换。
+
+## 何时使用
+
+在开与关两种状态之间切换。
+
+## 示例
+
+### 基本用法
 
 ```tsx
 import { Toggle } from "@liusize1993/apple-design-ios";
+
 export default () => (
-  <div style={{ display: "flex", gap: 16 }}>
-    <Toggle defaultChecked />
-    <Toggle />
-  </div>
+  <Toggle defaultChecked />
 );
 ```
 
-## API
+## 属性
+
+### ToggleProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
@@ -20,3 +37,20 @@ export default () => (
 | disabled | 否 | `boolean` |
 | className | 否 | `string` |
 | style | 否 | `CSSProperties` |
+
+## CSS 变量
+
+| 变量 | 默认值 |
+|---|---|
+| `--ad-green` | `var(--ad-swatch-system-colors-4-green)` |
+| `--ad-mac-toggle-knob-height` | `20px` |
+| `--ad-mac-toggle-knob-width` | `32px` |
+| `--ad-mac-toggle-track-height` | `24px` |
+| `--ad-mac-toggle-track-width` | `54px` |
+| `--ad-on-tint` | `#ffffff` |
+| `--ad-radius-capsule` | `1000px` |
+| `--ad-tint` | `var(--ad-blue)` |
+| `--ad-toggle-expand-scale-x` | `组件内定义` |
+| `--ad-toggle-expand-scale-y` | `组件内定义` |
+| `--ad-toggle-travel` | `组件内定义` |
+| `--ad-touch-target` | `44px` |

@@ -1,12 +1,10 @@
 import { defineConfig } from "dumi";
 import path from "node:path";
+// 备注: Dumi 自带主题（dumi-theme-mobile）原样使用，不写自定义样式/主题覆盖；
+// 预览为普通容器，无手机框。deviceWidth 是右侧预览列宽度。
 export default defineConfig({
   base: "/apple-design-ios/",
   publicPath: "/apple-design-ios/",
-  // dumi-theme-mobile (devDependency) is auto-loaded by dumi as the
-  // installed `dumi-theme-*` package: demos render inside a phone
-  // simulator frame (iframe) on desktop. deviceWidth sets that frame's
-  // width in px (393 = current iPhone logical width).
   themeConfig: {
     name: "Apple Design iOS",
     footer: "Apple Design iOS 27.0.0",

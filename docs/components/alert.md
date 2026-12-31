@@ -1,21 +1,71 @@
-# Alert
+---
+title: Alert 对话框
+group:
+  title: 反馈
+  order: 5
+---
+
+# Alert 对话框
+
+模态对话框，函数式调用并返回选中结果。
+
+## 何时使用
+
+模态对话框，函数式调用并返回选中结果。
+
+## 示例
+
+### 函数式调用
 
 ```tsx
-import { Button, showAlert } from "@liusize1993/apple-design-ios";
+import { Button, Alert, showAlert } from "@liusize1993/apple-design-ios";
+
 export default () => (
-  <Button
-    onClick={() =>
-      showAlert({
-        title: "Title",
-        message: "Message",
-        actions: [
-          { label: "Label", role: "cancel" },
-          { label: "Label", preferred: true },
-        ],
-      })
-    }
-  >
-    Play
-  </Button>
+  <Button onClick={() => showAlert({ title: "Title", message: "Message", actions: [{ label: "Label" }] })}>Play</Button>
 );
 ```
+
+## 属性
+
+### AlertProps
+
+| 属性 | 必填 | 类型 |
+|---|---|---|
+| open | 是 | `boolean` |
+| title | 是 | `ReactNode` |
+| message | 否 | `ReactNode` |
+| actions | 是 | `AlertAction[]` |
+| inputs | 否 | `AlertInput[]` |
+| onClose | 是 | `() => void` |
+| maskClosable | 否 | `boolean` |
+| className | 否 | `string` |
+| container | 否 | `HTMLElement \| null` |
+
+## CSS 变量
+
+| 变量 | 默认值 |
+|---|---|
+| `--ad-alert-width` | `300px` |
+| `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
+| `--ad-glass-large-blend` | `darken, lighten` |
+| `--ad-glass-regular-large` | `linear-gradient(#bfbfbf1a, #bfbfbf1a), linear-gradient(#ffffffb2, #ffffffb2)` |
+| `--ad-host-bottom-inset` | `组件内定义` |
+| `--ad-host-top-inset` | `组件内定义` |
+| `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
+| `--ad-mac-alert-button-gap` | `8px` |
+| `--ad-mac-alert-button-height` | `28px` |
+| `--ad-mac-dialog-buttons-padding` | `12px 20px 20px` |
+| `--ad-mac-dialog-radius` | `16px` |
+| `--ad-mac-dialog-top-padding` | `20px 40px 10px` |
+| `--ad-mac-font-size` | `13px` |
+| `--ad-on-tint` | `#ffffff` |
+| `--ad-overlay-z` | `组件内定义` |
+| `--ad-placeholder-label` | `组件内定义` |
+| `--ad-radius-capsule` | `1000px` |
+| `--ad-red` | `var(--ad-swatch-system-colors-1-red)` |
+| `--ad-scrim` | `rgb(41 41 58 / 0.23)` |
+| `--ad-secondary-fill` | `var(--ad-swatch-fills-2-secondary-vibrant)` |
+| `--ad-secondary-label` | `var(--ad-swatch-labels-2-secondary-vibrant)` |
+| `--ad-tertiary-fill` | `var(--ad-swatch-fills-3-tertiary-vibrant)` |
+| `--ad-tint` | `var(--ad-blue)` |
+| `--ad-vibrant-label-secondary` | `#999999` |

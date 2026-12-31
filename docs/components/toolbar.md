@@ -1,21 +1,59 @@
-# Toolbar
+---
+title: Toolbar 工具栏
+group:
+  title: 导航
+  order: 3
+---
+
+# Toolbar 工具栏
+
+底部或顶部工具栏，玻璃按钮组。
+
+## 何时使用
+
+底部或顶部工具栏，玻璃按钮组。
+
+## 示例
+
+### 基本用法
 
 ```tsx
 import { Toolbar } from "@liusize1993/apple-design-ios";
+
 export default () => (
-  <Toolbar items={[{ label: "Label" }, { label: "Label", selected: true }, { label: "Label", tinted: true }]} />
+  <Toolbar items={[{ label: "Label" }, { label: "Label" }]} />
 );
 ```
 
-## API
+## 属性
+
+### ToolbarProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
-| items | 否 | `ToolbarItem[]`（icon/label/onClick/role/group/disabled/selected/tinted） |
+| items | 否 | `ToolbarItem[]` |
 | children | 否 | `ReactNode` |
 | placement | 否 | `"bottom" \| "top"` |
-| size | 否 | `34 \| 44 \| 48` |
+| size | 否 | `ToolbarSize` |
 | inactive | 否 | `boolean` |
 | orientation | 否 | `"horizontal" \| "vertical"` |
 | className | 否 | `string` |
 | style | 否 | `CSSProperties` |
+
+## CSS 变量
+
+| 变量 | 默认值 |
+|---|---|
+| `--ad-font` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "MiSans", "PingFang SC", "Helvetica Neue", Arial, sans-serif` |
+| `--ad-glass-surface` | `rgb(255 255 255 / 0.75)` |
+| `--ad-liquid-glass-label-primary` | `#1a1a1a` |
+| `--ad-mac-toolbar-height` | `52px` |
+| `--ad-mac-toolbar-padding` | `8px 8px 8px 18px` |
+| `--ad-on-tint` | `#ffffff` |
+| `--ad-radius-capsule` | `1000px` |
+| `--ad-readable-width` | `672px` |
+| `--ad-red` | `var(--ad-swatch-system-colors-1-red)` |
+| `--ad-secondary-fill` | `var(--ad-swatch-fills-2-secondary-vibrant)` |
+| `--ad-separator` | `var(--ad-swatch-separators-non-opaque)` |
+| `--ad-tint` | `var(--ad-blue)` |
+| `--ad-toolbar-height` | `54px` |
