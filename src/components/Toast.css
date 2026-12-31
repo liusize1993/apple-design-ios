@@ -46,3 +46,19 @@
 .ad-toast__text {
   text-align: center;
 }
+
+/* 退出：300ms 下滑淡出（照 Konsta UI（MIT）浮层 duration 口径），
+   播完由组件卸载。 */
+.ad-toast-closed .ad-toast__pill {
+  animation: ad-toast-out 300ms ease-in both;
+}
+
+@keyframes ad-toast-out {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-toast-closed .ad-toast__pill {
+    animation: none;
+  }
+}

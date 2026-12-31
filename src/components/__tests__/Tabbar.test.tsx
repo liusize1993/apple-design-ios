@@ -36,6 +36,12 @@ expect(onChange).toHaveBeenCalledWith(2);
 
 });
 
+it("纯文字标签（无图标）也渲染角标 badge", () => {
+const tabs = [{ label: "消息", badge: 3 }, { label: "我的" }];
+render(<Tabbar tabs={tabs} defaultValue={0} />);
+expect(screen.getByText("3")).toBeTruthy();
+});
+
 it("separateSearch 为 true 时渲染独立搜索按钮并触发 onSearch", () => {
 // 验证启用独立搜索按钮后点击触发 onSearch 回调
 const onSearch = vi.fn();

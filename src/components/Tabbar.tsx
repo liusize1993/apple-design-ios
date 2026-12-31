@@ -101,6 +101,11 @@ export function Tabbar({
       <nav className="ad-tabbar-capsule ad-glass">
         {visibleTabs.map(({ tab, index }) => {
           const selected = index === value && !searchSelected;
+          const hasIcon = tab.icon != null || tab.iconSelected != null;
+          const badge =
+            tab.badge != null && tab.badge !== "" ? (
+              <span className="ad-tabbar-badge">{tab.badge}</span>
+            ) : null;
           return (
             <button
               key={index}
@@ -111,17 +116,22 @@ export function Tabbar({
               onClick={() => select(index)}
             >
               <span className="ad-tabbar-pill">
-                {(tab.icon != null || tab.iconSelected != null) && (
+                {hasIcon && (
                   <span className="ad-tabbar-icon">
                     {selected && tab.iconSelected ? tab.iconSelected : tab.icon}
-                    {tab.badge != null && tab.badge !== "" && (
-                      <span className="ad-tabbar-badge">{tab.badge}</span>
-                    )}
+                    {badge}
                   </span>
                 )}
-                {tab.label != null && (
-                  <span className="ad-tabbar-label">{tab.label}</span>
-                )}
+                {tab.label != null &&
+                  (hasIcon || badge == null ? (
+                    <span className="ad-tabbar-label">{tab.label}</span>
+                  ) : (
+                    /* 纯文字标签没有图标可挂角标：角标锚在文字右上角，照样渲染。 */
+                    <span className="ad-tabbar-label-wrap">
+                      <span className="ad-tabbar-label">{tab.label}</span>
+                      {badge}
+                    </span>
+                  ))}
               </span>
             </button>
           );

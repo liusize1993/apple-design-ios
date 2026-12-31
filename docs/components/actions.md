@@ -26,10 +26,10 @@ export default () => {
   return (
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
       {/* 函数式调用 */}
-      <Button onClick={() => showActions({ actions: [{ label: "Label" }, { label: "Label", destructive: true }] })}>Play</Button>
+      <Button onClick={() => showActions({ actions: [{ label: "Label" }, { label: "Label", role: "destructive" }] })}>Play</Button>
       {/* 组件式调用 */}
       <Button onClick={() => setOpen(true)}>Play</Button>
-      <Actions open={open} actions={[{ label: "Label" }, { label: "Label", destructive: true }]} onClose={() => setOpen(false)} />
+      <Actions open={open} actions={[{ label: "Label" }, { label: "Label", role: "destructive" }]} onClose={() => setOpen(false)} />
     </div>
   );
 };

@@ -137,3 +137,19 @@
     display: none;
   }
 }
+
+/* 备注: 深色按压态去掉玻璃模糊与浅色描边，改白色透明层加内描边。 */
+[data-ad-appearance="dark"] .ad-segmented__segment:active:not(:disabled) {
+  background: rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-segmented__segment:active:not(:disabled) {
+    background: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+}

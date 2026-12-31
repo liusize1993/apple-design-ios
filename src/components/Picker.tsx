@@ -5,7 +5,7 @@
  * Supports wheel, touch scroll, mouse drag, click and arrow keys.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import "./Picker.css";
 
 /** One selectable entry of a {@link Picker}. */
@@ -22,10 +22,12 @@ export interface PickerOption<T extends string | number = string> {
 export interface PickerProps<T extends string | number = string> {
   /** Entries on the wheel, top to bottom. */
   options: PickerOption<T>[];
-  /** Currently selected value. */
-  value: T;
-  /** Called with the new value once the wheel settles on an entry. */
-  onChange: (value: T) => void;
+  /** 受控选中值；传了即受控，不传走内部状态。 */
+  value?: T;
+  /** 非受控初始值，默认取第一个可用选项。 */
+  defaultValue?: T;
+  /** 滚轮停稳后回调新值。 */
+  onChange?: (value: T) => void;
   /** Rows visible at once. Should be odd so one row sits in the band. Default 5. */
   visibleCount?: number;
   /** Height of one row in px. Default 34. */
@@ -42,7 +44,8 @@ export interface PickerProps<T extends string | number = string> {
  */
 export function Picker<T extends string | number = string>({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onChange,
   visibleCount = 5,
   rowHeight = 34,
@@ -58,6 +61,11 @@ export function Picker<T extends string | number = string>({
     moved: boolean;
   } | null>(null);
   const suppressClick = useRef(false);
+  // 备注: 非受控内部值，初始取 defaultValue 或第一个可用选项
+  const [innerValue, setInnerValue] = useState<T | undefined>(
+    () => defaultValue ?? options.find((option) => !option.disabled)?.value ?? options[0]?.value,
+  );
+  const value = valueProp ?? innerValue;
 
   const selectedIndex = Math.max(
     0,
@@ -107,10 +115,11 @@ export function Picker<T extends string | number = string>({
     (index: number) => {
       const option = options[clampIndex(index)];
       if (option && !option.disabled && option.value !== value) {
-        onChange(option.value);
+        if (valueProp === undefined) setInnerValue(option.value);
+        onChange?.(option.value);
       }
     },
-    [options, clampIndex, value, onChange],
+    [options, clampIndex, value, valueProp, onChange],
   );
 
   const handleScroll = () => {
@@ -164,6 +173,20 @@ export function Picker<T extends string | number = string>({
   };
 
 
+  // 备注: 与 macOS 版一致，上下方向键跳过禁用项移动选中
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (disabled) return;
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    let index = clampIndex(selectedIndex + step);
+    while (options[index]?.disabled && index > 0 && index < options.length - 1) {
+      index = clampIndex(index + step);
+    }
+    scrollToIndex(index, true);
+    commitIndex(index);
+  };
+
   const pad = ((visibleCount - 1) / 2) * rowHeight;
   const rootStyle = {
     height: visibleCount * rowHeight,
@@ -184,6 +207,8 @@ export function Picker<T extends string | number = string>({
     <div
       className={classes}
       style={rootStyle}
+      tabIndex={disabled ? undefined : 0}
+      onKeyDown={handleKeyDown}
     >
       <div className="ad-picker__band" />
       <div

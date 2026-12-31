@@ -22,7 +22,7 @@ import { List, ListGroup, ListItem } from "@apple-design/ios";
 
 export default () => (
   <List>
-    <ListGroup title="Header">
+    <ListGroup header="Header">
       <ListItem title="Title" value="Value" accessory="chevron" />
       <ListItem title="Title" value="Value" />
     </ListGroup>

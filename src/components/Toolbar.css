@@ -44,6 +44,8 @@
   scrollbar-width: none;
   height: 48px;
   padding: 0 1px;
+  /* 胶囊不带 ad-glass 的 0.5 边框占位，内部高度与 kit 对齐。 */
+  border: 0;
   border-radius: 24px;
   background: var(--ad-glass-surface);
   -webkit-backdrop-filter: blur(6px) saturate(200%);
@@ -129,13 +131,11 @@
   }
 }
 
-/* Prominent: kit Symbol 1 - Prominent is Glass Prominent (white 96%
-   over tint, blur 6), symbol/label on-tint Medium — not solid tint. */
+/* Prominent 与 Button glassProminent 同配方：tint 86% 混白渐变 + 玻璃阴影，
+   不用白 96% overlay；条目在玻璃胶囊内，不再叠一层 backdrop-filter。 */
 .ad-toolbar-item-prominent {
-  background: linear-gradient(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.96)), linear-gradient(var(--ad-tint), var(--ad-tint));
-  background-blend-mode: overlay, normal;
-  -webkit-backdrop-filter: blur(6px) saturate(100%);
-  backdrop-filter: blur(6px) saturate(100%);
+  background: linear-gradient(color-mix(in srgb, var(--ad-tint) 86%, white), var(--ad-tint));
+  box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
   color: var(--ad-on-tint);
 }
 

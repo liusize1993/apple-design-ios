@@ -4,6 +4,19 @@ import type { CSSProperties, ReactNode } from 'react';
 // 备注: 无 kit 源码；侧边栏宽 260，头部 54，行高 44，选中底色 --ad-drawer-selection，图标色 --ad-drawer-icon
 import './Drawer.css';
 
+/** Drawer 退出动画时长（ms）：照 Konsta UI（MIT）浮层 duration-400 口径。 */
+export const DRAWER_EXIT_MS = 400;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+
 export interface DrawerProps {
   /** 形态：kit BG Fullscreen / Floating Window。默认 fullscreen。 */
   variant?: "fullscreen" | "floating";
@@ -54,7 +67,27 @@ export function Drawer({ variant = 'fullscreen', open, defaultOpen, onChange, si
   const overlayMode = open !== undefined || defaultOpen !== undefined;
   const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
   const isOpen = open ?? innerOpen;
+  // 退出保留挂载（仅弹出模式）：关闭后先播 400ms 滑出+遮罩淡出再卸载；
+  // 退出中重开取消卸载计时。静态侧边栏不受影响。
+  const [rendered, setRendered] = useState(overlayMode && isOpen);
+  const exiting = overlayMode && rendered && !isOpen;
+  useEffect(() => {
+    if (!overlayMode) return;
+    if (isOpen) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : DRAWER_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overlayMode, isOpen]);
   const close = () => {
+    if (!isOpen) return;
     if (open === undefined) setInnerOpen(false);
     onChange?.(false);
   };
@@ -91,9 +124,9 @@ export function Drawer({ variant = 'fullscreen', open, defaultOpen, onChange, si
     </>
   );
   if (!overlayMode) return <aside className={rootClass} style={style}>{inner}</aside>;
-  if (!isOpen) return null;
+  if (!rendered) return null;
   return createPortal(
-    <div className="ad-drawer-overlay">
+    <div className={`ad-drawer-overlay${exiting ? " ad-drawer-overlay--closed" : ""}`}>
       <div className="ad-drawer__mask" onClick={() => maskClosable && close()} />
       <aside className={`${rootClass} ad-drawer--overlay ad-drawer--side-${side}`} style={style}>{inner}</aside>
     </div>,

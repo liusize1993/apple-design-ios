@@ -148,6 +148,7 @@ const SWIPE_ACTION_FALLBACK_WIDTH = 74; // 单按钮兜底宽度（>=44px 触控
 const SWIPE_RUBBER_FACTOR = 0.25; // 非全滑越界阻尼系数
 const SWIPE_PAUSE_RESET_MS = 80; // 停顿超过 80ms 松手，速度清零（豆包物理）
 const SWIPE_EXIT_MS = 280; // 全滑退出动画时长，与 List.css transition 0.28s 一致
+const SWIPE_CLICK_GUARD_CLEAR_MS = 350; // didSwipe 拦截标记的存活上限：click 没来也自动清，不吞下一次真点击
 /* 全滑阈值：min(65% 行宽, 操作区宽 + 84)，且至少超出操作区 24（豆包物理）。 */
 function fullSwipeThreshold(actionsWidth: number, rowWidth: number): number {
   return Math.max(actionsWidth + 24, Math.min(rowWidth * 0.65, actionsWidth + 84));
@@ -198,6 +199,7 @@ const didSwipeRef = useRef(false);
 const fullSwipeCbRef = useRef(onFullSwipe);
 const baseActionsWidthRef = useRef(actionsCount * SWIPE_ACTION_FALLBACK_WIDTH);
 const exitTimerRef = useRef<number | null>(null);
+const didSwipeTimerRef = useRef<number | null>(null);
 
 fullSwipeCbRef.current = onFullSwipe;
 
@@ -226,6 +228,8 @@ useEffect(() => {
 if (!enabled) {
 gestureRef.current = null;
 didSwipeRef.current = false;
+if (didSwipeTimerRef.current !== null) window.clearTimeout(didSwipeTimerRef.current);
+didSwipeTimerRef.current = null;
 closeSelf();
 }
 }, [enabled, closeSelf]);
@@ -235,6 +239,7 @@ useEffect(() => {
 return () => {
 releaseSwipeRow(closeSelf);
 if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
+if (didSwipeTimerRef.current !== null) window.clearTimeout(didSwipeTimerRef.current);
 };
 }, [closeSelf]);
 
@@ -242,6 +247,11 @@ if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
 const onPointerDown = useCallback(
 (event: ReactPointerEvent<HTMLDivElement>) => {
 if (!enabled) return;
+/* 新一次按下即清掉上轮残留的 didSwipe 拦截标记（上轮 click 可能没派发，
+   如松手在行外），避免吞掉这次的真点击。 */
+didSwipeRef.current = false;
+if (didSwipeTimerRef.current !== null) window.clearTimeout(didSwipeTimerRef.current);
+didSwipeTimerRef.current = null;
 if (event.pointerType === "mouse" && event.button !== 0) return;
 const rowWidth = containerRef.current?.clientWidth ?? 0;
 const actionsWidth = actionsRef.current?.scrollWidth || actionsCount * SWIPE_ACTION_FALLBACK_WIDTH;
@@ -297,7 +307,15 @@ if (!g || g.pointerId !== event.pointerId) return;
 gestureRef.current = null;
 setDragging(false);
 setFullSwipeArmed(false);
-if (g.moved) didSwipeRef.current = true;
+if (g.moved) {
+didSwipeRef.current = true;
+/* 兜底清理：紧随的 click 会先消费标记；若 click 没来，超时自动清。 */
+if (didSwipeTimerRef.current !== null) window.clearTimeout(didSwipeTimerRef.current);
+didSwipeTimerRef.current = window.setTimeout(() => {
+didSwipeTimerRef.current = null;
+didSwipeRef.current = false;
+}, SWIPE_CLICK_GUARD_CLEAR_MS);
+}
 /* 停顿超过 80ms 再松手，速度视为 0（豆包物理）。 */
 const velocity = performance.now() - g.lastTime > SWIPE_PAUSE_RESET_MS ? 0 : g.velocity;
 if (!cancelled && g.armed) {
@@ -344,6 +362,8 @@ const onClickCapture = useCallback(
 (event: ReactMouseEvent<HTMLDivElement>) => {
 if (didSwipeRef.current) {
 didSwipeRef.current = false;
+if (didSwipeTimerRef.current !== null) window.clearTimeout(didSwipeTimerRef.current);
+didSwipeTimerRef.current = null;
 event.preventDefault();
 event.stopPropagation();
 return;

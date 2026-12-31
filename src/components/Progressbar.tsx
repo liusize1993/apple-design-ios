@@ -105,8 +105,9 @@ export function Progressbar({
     );
   }
 
-  const indeterminate = value === undefined;
-  const clamped = indeterminate ? 0 : Math.min(1, Math.max(0, value));
+  /* NaN 按不定态处理，避免宽度算出 NaN% 把填充条弄没。 */
+  const indeterminate = value === undefined || Number.isNaN(value);
+  const clamped = indeterminate ? 0 : Math.min(1, Math.max(0, value as number));
   const classes = [
     "ad-progress",
     "ad-progress--linear",

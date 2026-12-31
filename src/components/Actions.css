@@ -134,3 +134,29 @@
 }
 
 /* Wide screens: same 370 cap, centered by scrim flex. */
+
+/* 退出：300ms 下滑 + 遮罩淡出（照 Konsta UI（MIT）浮层 duration-300），
+   播完由组件卸载；退出中不接点击。 */
+.ad-actionsheet-scrim-closed {
+  pointer-events: none;
+  animation: ad-actionsheet-fade-out 300ms ease-in both;
+}
+
+.ad-actionsheet-closed {
+  pointer-events: none;
+  animation: ad-actionsheet-out 300ms cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+
+@keyframes ad-actionsheet-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes ad-actionsheet-out {
+  to { transform: translateY(calc(100% + 16px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-actionsheet-scrim-closed, .ad-actionsheet-closed {
+    animation: none;
+  }
+}

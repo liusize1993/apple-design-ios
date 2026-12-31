@@ -14,7 +14,7 @@ function Demo() {
         </ListGroup>
       </List>
       <Button>Play</Button>
-      <Tabbar tabs={[{ label: "Tab 1", icon: null }, { label: "Tab 2", icon: null }]} value={0} onChange={() => {}} />
+      <Tabbar tabs={[{ label: "Tab 1", icon: null }, { label: "Tab 2", icon: null }]} defaultValue={0} />
     </div>
   );
 }

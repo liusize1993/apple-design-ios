@@ -9,7 +9,7 @@
  */
 import type { ReactNode } from "react";
 import { mountOverlay, type OverlayHandle } from "./mount";
-import { Toast, type ToastProps } from "../components/Toast";
+import { Toast, TOAST_EXIT_MS, type ToastProps } from "../components/Toast";
 import {
   Dialog,
   DIALOG_ANIMATION_MS,
@@ -18,13 +18,15 @@ import {
 } from "../components/Dialog";
 import {
   Actions,
+  ACTIONS_EXIT_MS,
   type ActionsAction,
   type ActionsProps,
 } from "../components/Actions";
-import { Sheet, type SheetProps } from "../components/Sheet";
-import { Notification, type NotificationProps } from "../components/Notification";
+import { Sheet, SHEET_EXIT_MS, type SheetProps } from "../components/Sheet";
+import { Notification, NOTIFICATION_EXIT_MS, type NotificationProps } from "../components/Notification";
 import {
   Menu,
+  MENU_EXIT_MS,
   type MenuAnchorRect,
   type MenuItem,
   type MenuProps,
@@ -249,9 +251,9 @@ export function showActions(
   let selectedAction: ActionsAction | null = null;
 
   const handle = mountOverlay<OverlayResult<ActionsAction>>(
-    (close, container) => (
+    (close, container, closing) => (
       <Actions
-        open
+        open={!closing}
         {...rest}
         actions={rest.actions.map((action) => ({
           ...action,
@@ -274,6 +276,7 @@ export function showActions(
       canDismiss,
       onWillDismiss,
       onDidDismiss,
+      exitDurationMs: ACTIONS_EXIT_MS,
     },
   );
 
@@ -297,9 +300,9 @@ export function showSheet(options: ShowSheetOptions): OverlayHandle<void> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
 
   const handle = mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Sheet
-        open
+        open={!closing}
         {...rest}
         container={container}
         onClose={() => closeWithReason(close, "mask")}
@@ -311,6 +314,7 @@ export function showSheet(options: ShowSheetOptions): OverlayHandle<void> {
       escapeResult: ESCAPE_SENTINEL,
       canDismiss,
       ...voidCallbacks(onWillDismiss, onDidDismiss, "mask"),
+      exitDurationMs: SHEET_EXIT_MS,
     },
   );
 
@@ -325,9 +329,9 @@ export function notify(options: NotifyOptions): OverlayHandle<void> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
 
   const handle = mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Notification
-        open
+        open={!closing}
         {...rest}
         container={container}
         onClose={() => closeWithReason(close, "close")}
@@ -338,6 +342,7 @@ export function notify(options: NotifyOptions): OverlayHandle<void> {
       escapeClosable: false,
       canDismiss,
       ...voidCallbacks(onWillDismiss, onDidDismiss, "close"),
+      exitDurationMs: NOTIFICATION_EXIT_MS,
     },
   );
 
@@ -371,9 +376,9 @@ export function showMenu(
   let selectedItem: MenuItem | null = null;
 
   const handle = mountOverlay<OverlayResult<MenuItem>>(
-    (close, container) => (
+    (close, container, closing) => (
       <Menu
-        open
+        open={!closing}
         items={items.map((item) => {
           if (item.label == null) {
             return item;
@@ -404,6 +409,7 @@ export function showMenu(
       canDismiss,
       onWillDismiss,
       onDidDismiss,
+      exitDurationMs: MENU_EXIT_MS,
     },
   );
 
@@ -513,9 +519,9 @@ export function toast(
       return;
     }
     handle = mountOverlay<void>(
-      (close, container) => (
+      (close, container, closing) => (
         <Toast
-          open
+          open={!closing}
           {...rest}
           container={container}
           onClose={() => closeWithReason(close, "close")}
@@ -528,6 +534,7 @@ export function toast(
         escapeClosable: false,
         canDismiss,
         ...voidCallbacks(onWillDismiss, onDidDismiss, "close"),
+        exitDurationMs: TOAST_EXIT_MS,
       },
     );
     await handle.closed;

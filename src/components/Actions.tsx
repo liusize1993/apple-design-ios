@@ -5,9 +5,21 @@
  * title/message and 48pt capsule action rows at 58 pitch; Cancel is a
  * plain secondary row in the same card, as in the kit symbol.
  */
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./Actions.css";
+
+/** Actions 退出动画时长（ms）：照 Konsta UI（MIT）浮层 duration-300 口径。 */
+export const ACTIONS_EXIT_MS = 300;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /** Semantic role of an actions action. */
 export type ActionsActionRole = "default" | "cancel" | "destructive";
@@ -62,6 +74,25 @@ export function Actions({
   className,
   container,
 }: ActionsProps) {
+  // 退出保留挂载：open 变 false 后先播 300ms 下滑+遮罩淡出再卸载，
+  // 与 Dialog 的 rendered 模式同口径；退出中重开取消卸载计时。
+  const [rendered, setRendered] = useState(open);
+  const exiting = rendered && !open;
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : ACTIONS_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -71,7 +102,7 @@ export function Actions({
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const cancel = actions.find((a) => a.role === "cancel");
   const rows = actions.filter((a) => a !== cancel);
@@ -83,11 +114,11 @@ export function Actions({
 
   return createPortal(
     <div
-      className="ad-actionsheet-scrim"
-      onClick={maskClosable ? onClose : undefined}
+      className={`ad-actionsheet-scrim${exiting ? " ad-actionsheet-scrim-closed" : ""}`}
+      onClick={open && maskClosable ? onClose : undefined}
     >
       <div
-        className={`ad-actionsheet${className ? ` ${className}` : ""}`}
+        className={`ad-actionsheet${exiting ? " ad-actionsheet-closed" : ""}${className ? ` ${className}` : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ad-actionsheet-card ad-glass">

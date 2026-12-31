@@ -21,17 +21,17 @@ group:
 import { Navbar } from "@apple-design/ios";
 
 export default () => (
-  <Navbar title="Title" size="large" />
+  <Navbar title="Title" variant="large" />
 );
 ```
 
-### 普通标题
+### 内联标题
 
 ```tsx
 import { Navbar } from "@apple-design/ios";
 
 export default () => (
-  <Navbar title="Title" />
+  <Navbar title="Title" variant="inline" />
 );
 ```
 

@@ -27,6 +27,9 @@
   /* kit glass fills #f8f8f8 20% + white 25% over blur 6 saturate 200;
        the small regular glass token is the closest measured recipe */
   background: var(--ad-glass-regular-small);
+  /* 与搜索按钮统一：blend normal、blur 6 / saturate 200、border 0，
+     不吃 ad-glass 的 darken/lighten 混合。 */
+  background-blend-mode: normal;
   -webkit-backdrop-filter: blur(6px) saturate(200%);
   backdrop-filter: blur(6px) saturate(200%);
 }
@@ -48,6 +51,8 @@
   /* Kit unselected symbol+label: #1a1a1a light / #ededed dark */
   color: var(--ad-liquid-glass-label-primary);
   -webkit-tap-highlight-color: transparent;
+  /* 选中色渐变，与 pill 底色 0.25s 同步，不瞬间跳色。 */
+  transition: color 0.25s ease;
 }
 
 .ad-tabbar-minimized .ad-tabbar-tab {
@@ -91,6 +96,18 @@
     width: 25px;
     height: 25px;
   }
+}
+
+/* 纯文字标签的角标锚点：包住文字，角标挂右上角。 */
+.ad-tabbar-label-wrap {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.ad-tabbar-label-wrap .ad-tabbar-badge {
+  top: -9px;
+  left: calc(100% - 4px);
 }
 
 .ad-tabbar-label {
@@ -150,12 +167,18 @@
   appearance: none;
   padding: 4px;
   margin: 0;
+  /* 与胶囊统一：blend normal、blur 6 / saturate 200、border 0。 */
+  border: 0;
   border-radius: 50%;
   background: var(--ad-glass-regular-small);
+  background-blend-mode: normal;
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
   cursor: pointer;
   font-family: var(--ad-font);
   color: var(--ad-label);
   -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease;
 }
 
 .ad-tabbar-search-pill {
@@ -181,7 +204,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-tabbar-pill, .ad-tabbar-search-pill {
+  .ad-tabbar-tab, .ad-tabbar-pill, .ad-tabbar-search, .ad-tabbar-search-pill {
     transition: none;
   }
 }

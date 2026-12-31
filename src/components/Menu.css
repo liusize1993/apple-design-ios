@@ -253,3 +253,27 @@
     height: 50px;
   }
 }
+
+/* 退出：180ms 缩放淡出（照 Konsta UI（MIT）浮层短时 duration 口径），
+   原点由 JS 定在锚点处；播完由组件卸载，退出中不接点击。 */
+.ad-menu-scrim-closed {
+  pointer-events: none;
+}
+
+.ad-menu-closed {
+  pointer-events: none;
+  animation: ad-menu-out 180ms ease-in both;
+}
+
+@keyframes ad-menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-menu-closed {
+    animation: none;
+  }
+}

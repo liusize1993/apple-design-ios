@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Actions } from "../Actions";
 
 describe("Actions", () => {
@@ -61,4 +61,17 @@ describe("Actions", () => {
     expect(screen.getByText("Edit")).toBeTruthy();
     expect(screen.getByText("Cancel")).toBeTruthy();
   });
+
+  it("退出动画：open 变 false 后保留关闭态，300ms 后卸载", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<Actions open actions={[{ label: "退出动作" }]} onClose={vi.fn()} />);
+      rerender(<Actions open={false} actions={[{ label: "退出动作" }]} onClose={vi.fn()} />);
+      expect(screen.getByText("退出动作")).toBeTruthy();
+      expect(document.querySelector(".ad-actionsheet-closed")).toBeTruthy();
+      act(() => { vi.advanceTimersByTime(300); });
+      expect(screen.queryByText("退出动作")).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
 });

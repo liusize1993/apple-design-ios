@@ -31,10 +31,8 @@
   border-radius: 50%;
   box-sizing: border-box;
   flex-shrink: 0;
-}
-
-.ad-radio.is-checked .ad-radio__circle {
-  border-color: var(--ad-blue);
+  /* 备注: 选中过渡，描边变色与中心圆点缩放同步 */
+  transition: border-color 0.15s ease;
   &::after {
     content: '';
     position: absolute;
@@ -46,6 +44,17 @@
     margin-inline-start: -6px;
     border-radius: 50%;
     background: var(--ad-blue);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}
+
+.ad-radio.is-checked .ad-radio__circle {
+  border-color: var(--ad-blue);
+  &::after {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
