@@ -7,8 +7,8 @@
   padding-top: 8px;
 }
 
-/* App row: 78 wide, circular 66pt icons, 11/13 names, gap 14. */
 .ad-activityview-apps {
+  /* App row: 78 wide, circular 66pt icons, 11/13 names, gap 14. */
   display: flex;
   gap: 14px;
   margin: 0 -16px;
@@ -16,10 +16,9 @@
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-}
-
-.ad-activityview-apps::-webkit-scrollbar {
-  display: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .ad-activityview-app {
@@ -28,7 +27,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px; /* kit label y77, icon 66 */
+  gap: 11px;
+  /* kit label y77, icon 66 */
   padding: 0;
   border: 0;
   background: transparent;
@@ -46,14 +46,13 @@
   overflow: hidden;
   background: var(--ad-gray5);
   color: var(--ad-on-tint);
-  font-size: 25px; /* kit app glyph Regular 25 */
-}
-
-.ad-activityview-app-icon > svg,
-.ad-activityview-app-icon > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  font-size: 25px;
+  /* kit app glyph Regular 25 */
+  & > svg, & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .ad-activityview-app:active .ad-activityview-app-icon {
@@ -75,7 +74,8 @@
 .ad-activityview-group {
   border-radius: 26px;
   overflow: hidden;
-  background: var(--ad-vibrant-fill-tertiary); /* kit #ededed / #121212 */
+  background: var(--ad-vibrant-fill-tertiary);
+  /* kit #ededed / #121212 */
 }
 
 .ad-activityview-section {
@@ -88,7 +88,8 @@
 .ad-activityview-row {
   display: flex;
   align-items: center;
-  gap: 8px; /* symbol slot x16 w32, label x56 */
+  gap: 8px;
+  /* symbol slot x16 w32, label x56 */
   width: 100%;
   min-height: 52px;
   padding: 15px 16px;
@@ -111,13 +112,14 @@
   background-repeat: no-repeat;
 }
 
-.ad-activityview-row:active:not(:disabled) {
-  background: var(--ad-fill);
-}
-
-.ad-activityview-row:disabled {
-  color: var(--ad-tertiary-label);
-  cursor: default;
+.ad-activityview-row {
+  &:active:not(:disabled) {
+    background: var(--ad-fill);
+  }
+  &:disabled {
+    color: var(--ad-tertiary-label);
+    cursor: default;
+  }
 }
 
 .ad-activityview-row-destructive {
@@ -129,8 +131,8 @@
   min-width: 0;
 }
 
-/* Leading symbol slot: kit Symbol Regular 17 in a 32x22 frame, no circle. */
 .ad-activityview-row-icon {
+  /* Leading symbol slot: kit Symbol Regular 17 in a 32x22 frame, no circle. */
   flex: none;
   width: 32px;
   height: 22px;
@@ -139,13 +141,16 @@
   justify-content: center;
   color: var(--ad-label);
   font-size: 17px;
-}
-
-.ad-activityview-row-icon > svg {
-  width: 20px;
-  height: 20px;
+  & > svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .ad-activityview-row-destructive .ad-activityview-row-icon {
   color: var(--ad-red);
 }
+
+/* Headers Title + Subtitle：副标题复用 message 次级色，字号沿用标题槽位缩放。 */
+.ad-activityview-header { display: flex; flex-direction: column; }
+.ad-activityview-subtitle { color: var(--ad-secondary-label); font-weight: 400; }

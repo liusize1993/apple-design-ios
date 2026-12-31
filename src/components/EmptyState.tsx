@@ -10,6 +10,8 @@ import "./EmptyState.css";
 
 /** Props for {@link EmptyState}. */
 export interface EmptyStateProps {
+  /** 形态：kit Examples 三种 Large Symbol / Symbol in Circle / Title and Subtitle。默认 largeSymbol。 */
+  variant?: "largeSymbol" | "symbolInCircle" | "titleAndSubtitle";
   /** Large symbol above the title, rendered at 40pt. */
   icon?: ReactNode;
   /** Headline, Bold 22/26. */
@@ -19,24 +21,25 @@ export interface EmptyStateProps {
   /** Optional action button title (Glass Prominent capsule). */
   actionLabel?: string;
   /** Called when the action button is tapped. */
-  onAction?: () => void;
+  onClick?: () => void;
   /** Extra class on the container. */
   className?: string;
 }
 
 /** Centered empty-state placeholder; fills its container. */
 export function EmptyState({
+  variant = "largeSymbol",
   icon,
   title,
   message,
   actionLabel,
-  onAction,
+  onClick,
   className,
 }: EmptyStateProps) {
   return (
-    <div className={`ad-emptystate${className ? ` ${className}` : ""}`}>
-      {icon != null && (
-        <div className="ad-emptystate-icon" aria-hidden="true">
+    <div className={`ad-emptystate ad-emptystate--${variant}${className ? ` ${className}` : ""}`}>
+      {variant !== "titleAndSubtitle" && icon != null && (
+        <div className="ad-emptystate-icon">
           {icon}
         </div>
       )}
@@ -48,7 +51,7 @@ export function EmptyState({
         <button
           type="button"
           className="ad-emptystate-action"
-          onClick={onAction}
+          onClick={onClick}
         >
           {actionLabel}
         </button>

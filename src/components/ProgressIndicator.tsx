@@ -1,6 +1,16 @@
 import type { CSSProperties } from "react";
 import "./ProgressIndicator.css";
 
+/** 菊花尺寸档（kit 母版名）：small 14 / regular 20 / large 35。 */
+export type ProgressIndicatorSize = "small" | "regular" | "large";
+
+/** 尺寸档到直径 px 的映射（kit 母版帧）。 */
+const SIZE_PX: Record<ProgressIndicatorSize, number> = {
+  small: 14,
+  regular: 20,
+  large: 35,
+};
+
 export interface ProgressIndicatorProps {
   /** 形态："linear" 线性进度条 / "circular" 菊花转圈。 */
   variant: "linear" | "circular";
@@ -9,12 +19,12 @@ export interface ProgressIndicatorProps {
    * circular 忽略此值（恒为不定态）。
    */
   value?: number;
-  /** circular 直径 px；Sketch 档位 14 / 20（默认）/ 35。linear 忽略。 */
-  size?: number;
+  /** circular 尺寸档，默认 "regular"（20）。linear 忽略。 */
+  size?: ProgressIndicatorSize;
   /** 填充/辐条颜色；linear 默认系统蓝，circular 默认 secondary-label。 */
   tint?: string;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
+  /** circular 下方文字（kit Indeterminate Spinner with Label 402×62，如 "Loading..."）；linear 忽略。 */
+  label?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -25,8 +35,7 @@ export interface ProgressIndicatorProps {
 const SPOKE_OPACITY = [1, 0.15, 0.27, 0.39, 0.51, 0.63, 0.75, 0.87];
 
 function SpinnerSpokes({ size }: { size: number }) {
-  // Spoke w×l per kit tier, as fractions of the spinner size:
-  // Small 14: 2×4, Regular 20: 2.67×6.67, Large 35: 5×13.
+  // 各档辐条 w×l 占直径比例：Small 14 为 2×4，Regular 20 为 2.67×6.67，Large 35 为 5×13。
   const tier =
     size <= 14
       ? { w: 2 / 14, l: 4 / 14 }
@@ -59,42 +68,39 @@ function SpinnerSpokes({ size }: { size: number }) {
  * linear：高 4 胶囊轨道 Fills/Primary + tint 填充，value 0–1，
  * 不传 value 为不定态滑动动画条。
  * circular：8 根辐条菊花，steps(8) 步进旋转，
- * size 默认 20（Regular），可传 Sketch 档位 14（Small）或 35（Large）。
+ * size 档 small 14 / regular 20（默认）/ large 35；label 时为 kit
+ * Spinner with Label 形态（高 62，菊花在上、文字在下）。
  */
 export function ProgressIndicator({
   variant,
   value,
-  size = 20,
+  size = "regular",
   tint,
+  label,
   className,
   style,
-  ...rest
 }: ProgressIndicatorProps) {
   if (variant === "circular") {
+    const px = SIZE_PX[size];
     const classes = [
       "ad-progress",
       "ad-progress--circular",
+      label != null ? "ad-progress--with-label" : "",
       className ?? "",
     ]
       .filter(Boolean)
       .join(" ");
     return (
-      <span
-        role="progressbar"
-        aria-label={rest["aria-label"]}
-        className={classes}
-        style={{ width: size, height: size, color: tint, ...style }}
-      >
+      <span className={classes} style={{ color: tint, ...style }}>
         <svg
           className="ad-progress__spinner"
           viewBox="0 0 100 100"
-          width={size}
-          height={size}
-          aria-hidden="true"
-          focusable="false"
+          width={px}
+          height={px}
         >
-          <SpinnerSpokes size={size} />
+          <SpinnerSpokes size={px} />
         </svg>
+        {label != null && <span className="ad-progress__label">{label}</span>}
       </span>
     );
   }
@@ -116,15 +122,7 @@ export function ProgressIndicator({
   };
 
   return (
-    <div
-      role="progressbar"
-      aria-label={rest["aria-label"]}
-      aria-valuemin={indeterminate ? undefined : 0}
-      aria-valuemax={indeterminate ? undefined : 1}
-      aria-valuenow={indeterminate ? undefined : clamped}
-      className={classes}
-      style={mergedStyle}
-    >
+    <div className={classes} style={mergedStyle}>
       <div
         className="ad-progress__fill"
         style={indeterminate ? undefined : { width: `${clamped * 100}%` }}

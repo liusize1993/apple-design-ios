@@ -16,7 +16,7 @@ export function Badge({ count = 0, variant = 'count', max = 99, className, style
   const rootClass = ['ad-badge', `ad-badge--${variant}`, className].filter(Boolean).join(' ');
   if (variant === 'dot') {
     // 备注: 圆点形态不显示数字
-    return <span className={rootClass} style={style} aria-hidden="true" />;
+    return <span className={rootClass} style={style} />;
   }
   const text = count > max ? `${max}+` : String(count);
   return (

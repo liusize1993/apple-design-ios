@@ -1,8 +1,12 @@
 # Notification
 
 ```tsx
-import { Notification, notify } from "@liusize1993/apple-design-ios";
+import { Button, notify } from "@liusize1993/apple-design-ios";
 export default () => (
-  <button onClick={() => notify({ title: "Title", message: "Message" })}>Play</button>
+  <div style={{ padding: "96px 16px 16px" }}>
+    <Button onClick={() => notify({ title: "Title", message: "Message" })}>
+      Play
+    </Button>
+  </div>
 );
 ```

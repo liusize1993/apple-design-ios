@@ -40,28 +40,29 @@
   display: flex;
   align-items: center;
   /* Kit item: 210 wide at card x16 (pad 10 + margin 6), symbol slot
-     28 at x10, label x48, so gap 10 after the 28 slot. */
+       28 at x10, label x48, so gap 10 after the 28 slot. */
   gap: 10px;
-  width: calc(100% - 12px); /* fluid; kit BG selection is 210 at x16 in the 250 card */
+  width: calc(100% - 12px);
+  /* fluid; kit BG selection is 210 at x16 in the 250 card */
   margin-inline: 6px;
   min-height: 42px;
   padding: 11px 10px;
   border: 0;
   background: transparent;
-  font: 400 17px/20px var(--ad-font); /* kit Regular 17/20 */
+  font: 400 17px/20px var(--ad-font);
+  /* kit Regular 17/20 */
   color: var(--ad-label);
   text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-.ad-menu-item:active:not(:disabled) {
-  background: var(--ad-fill);
-}
-
-.ad-menu-item:disabled {
-  color: var(--ad-vibrant-label-tertiary); /* kit disabled #bfbfbf / #404040 */
-  cursor: default;
+  &:active:not(:disabled) {
+    background: var(--ad-fill);
+  }
+  &:disabled {
+    color: var(--ad-vibrant-label-tertiary);
+    /* kit disabled #bfbfbf / #404040 */
+    cursor: default;
+  }
 }
 
 .ad-menu-item-destructive {
@@ -70,8 +71,8 @@
 
 .ad-menu-check {
   /* Kit selectable: check 14 wide at x10, symbol x30, label x68.
-     With item padding-inline-start 10 and gap 10: 10+14+10+28+10 = label x72;
-     pull the check slot 4 left via negative margin to land on 68. */
+       With item padding-inline-start 10 and gap 10: 10+14+10+28+10 = label x72;
+       pull the check slot 4 left via negative margin to land on 68. */
   flex: none;
   width: 14px;
   margin-inline-end: -4px;
@@ -90,15 +91,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px; /* kit symbol slot 28x20, glyph Regular 17 */
+  width: 28px;
+  /* kit symbol slot 28x20, glyph Regular 17 */
   height: 20px;
   font-size: 17px;
+  & > svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
-.ad-menu-icon > svg {
-  width: 20px;
-  height: 20px;
-}
 .ad-menu-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -111,15 +113,21 @@
   margin: 10px 14px;
   background: #e6e6e6;
 }
-[data-ad-appearance="dark"] .ad-menu-separator { background: #333333; }
+
+[data-ad-appearance="dark"] .ad-menu-separator {
+  background: #333333;
+}
+
 @media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-menu-separator { background: #333333; }
+  [data-ad-appearance="auto"] .ad-menu-separator {
+    background: #333333;
+  }
 }
 
 @keyframes ad-menu-in {
   from {
-    opacity: 0;
-    transform: scale(0.92);
+  opacity: 0;
+  transform: scale(0.92);
   }
 }
 
@@ -132,29 +140,161 @@
 /* iPad kit: card 238 wide radius 32 padding 8, item 38 high
    Regular 15/18, section Medium 12, separator 17 high. */
 @media (min-width: 768px) {
-  .ad-menu { padding: 8px; }
-  .ad-menu-item { min-height: 38px; padding: 10px 8px; font-size: 15px; line-height: 18px; }
-  .ad-menu-section { font-size: 12px; line-height: 14px; padding: 6px 6px 7px; }
-  .ad-menu-separator { margin: 8px 12px; }
+  .ad-menu {
+    padding: 8px;
+  }
+
+  .ad-menu-item {
+    min-height: 38px;
+    padding: 10px 8px;
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  .ad-menu-section {
+    font-size: 12px;
+    line-height: 14px;
+    padding: 6px 6px 7px;
+  }
+
+  .ad-menu-separator {
+    margin: 8px 12px;
+  }
 }
 
-/* Desktop: Sketch macOS Regular menu container 244 wide, radius 12,
-   fill #E6E6E68C Light / #5A5A5A80 Dark, item 212x24 at x=16.
-   Edge is a 0.5-spread shadow, not a Sketch border. */
-[data-ad-form-factor="macos"] .ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
-[data-ad-form-factor="macos"] .ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
-[data-ad-form-factor="macos"] .ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
-[data-ad-form-factor="macos"] .ad-menu-section { font-size: var(--ad-mac-font-size); }
+[data-ad-form-factor="macos"] {
+  /* Desktop: Sketch macOS Regular menu container 244 wide, radius 12,
+     fill #E6E6E68C Light / #5A5A5A80 Dark, item 212x24 at x=16.
+     Edge is a 0.5-spread shadow, not a Sketch border. */
+  & .ad-menu {
+    padding: 5px 0;
+  }
+  /* macOS Items 区上下内缩5 推算 */
+  & .ad-menu-separator {
+    margin: 5.25px 0;
+  }
+  /* macOS Separator 高11 */
+  & .ad-menu-item {
+    min-height: var(--ad-mac-menu-height);
+    padding: 0 12px;
+    font-size: var(--ad-mac-font-size);
+    line-height: 18px;
+  }
+  & .ad-menu-section {
+    font-size: var(--ad-mac-font-size);
+  }
+  & .ad-menu {
+    padding: 5px 0;
+  }
+  & .ad-menu-separator {
+    margin: 5.25px 0;
+  }
+  /* Figma edge color #DBDBDB is retained; Sketch supplies radius 12,
+     fill, and 0.5 shadow spread. Item x inset differs: Figma 12,
+     Sketch example 16; component retains Figma inset token. */
+  & .ad-menu {
+    width: min(var(--ad-mac-menu-width), calc(100vw - 16px));
+    padding: var(--ad-mac-menu-inset-y) 0;
+    border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border);
+    border-radius: var(--ad-mac-menu-radius);
+    background: var(--ad-mac-menu-fill);
+    box-shadow: var(--ad-mac-shadow-menu);
+  }
+  & .ad-menu-item {
+    padding: 0 var(--ad-mac-menu-inset-x);
+  }
+  & .ad-menu {
+    width: min(var(--ad-mac-menu-width), 100%);
+    padding: var(--ad-mac-menu-inset-y) 0;
+    border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border);
+    border-radius: var(--ad-mac-menu-radius);
+    background: var(--ad-mac-menu-fill);
+    box-shadow: var(--ad-mac-shadow-menu);
+  }
+}
 
-[data-ad-form-factor="macos"] .ad-menu { padding: 5px 0; }
-[data-ad-form-factor="macos"] .ad-menu-separator { margin: 5.25px 0; }
+/* 副标题行（kit Title + Subtitle 198×60，iPad 198×54）。 */
+.ad-menu-item-subtitle-row {
+  min-height: 60px;
+}
 
+.ad-menu-label {
+  display: flex;
+  flex-direction: column;
+}
 
-/* Figma edge color #DBDBDB is retained; Sketch supplies radius 12,
-   fill, and 0.5 shadow spread. Item x inset differs: Figma 12,
-   Sketch example 16; component retains Figma inset token. */
-[data-ad-form-factor="macos"] .ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
-[data-ad-form-factor="macos"] .ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
+.ad-menu-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-[data-ad-form-factor="macos"] .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
+.ad-menu-subtitle {
+  color: var(--ad-vibrant-label-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
+/* 右侧附件（kit Right Accessory）：快捷键 / 子菜单 chevron。 */
+.ad-menu-shortcut {
+  flex: none;
+  color: var(--ad-vibrant-label-secondary);
+  white-space: nowrap;
+}
+
+.ad-menu-submenu {
+  flex: none;
+  display: inline-flex;
+  color: var(--ad-vibrant-label-secondary);
+}
+
+/* 快捷操作行（kit iPhone Control Group Button 68×57；iPad Quick Action 68×50）。 */
+.ad-menu-quick-actions {
+  display: flex;
+}
+
+.ad-menu-quick-action {
+  flex: 1 1 0;
+  min-width: 68px;
+  height: 57px;
+  margin-inline: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ad-label);
+  font: 400 13px/16px var(--ad-font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-menu-quick-action-icon {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  & > svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.ad-menu-quick-action:disabled {
+  color: var(--ad-vibrant-label-tertiary);
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .ad-menu-item-subtitle-row {
+    min-height: 54px;
+  }
+
+  .ad-menu-quick-action {
+    height: 50px;
+  }
+}

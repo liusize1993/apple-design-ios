@@ -4,7 +4,7 @@
  * Centered 300pt card, radius 34, left-aligned title/message, capsule
  * actions: two sit side by side (132x48, gap 8), others stack (gap 12).
  */
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./Alert.css";
 
@@ -23,6 +23,20 @@ export interface AlertAction {
   onClick?: () => void;
 }
 
+/** Alert 内输入框（kit Input Field x 1 / x 2）。 */
+export interface AlertInput {
+  /** 占位文字。 */
+  placeholder?: string;
+  /** 受控值。 */
+  value?: string;
+  /** 非受控初始值。 */
+  defaultValue?: string;
+  /** 输入类型，如 text / password。 */
+  type?: string;
+  /** 值变化回调，参数为新文本。 */
+  onChange?: (value: string) => void;
+}
+
 /** Props for {@link Alert}. */
 export interface AlertProps {
   /** Whether the alert is presented. */
@@ -33,6 +47,8 @@ export interface AlertProps {
   message?: ReactNode;
   /** Buttons. Exactly two render side by side; otherwise stacked. */
   actions: AlertAction[];
+  /** 输入框数组（kit Input Field x 1 / x 2），渲染在文案与按钮之间。 */
+  inputs?: AlertInput[];
   /** Called when the alert should dismiss (action tap, Esc, scrim). */
   onClose: () => void;
   /**
@@ -56,6 +72,7 @@ export function Alert({
   title,
   message,
   actions,
+  inputs,
   onClose,
   maskClosable = false,
   className,
@@ -81,14 +98,19 @@ export function Alert({
     >
       <div
         className={`ad-alert ad-glass${className ? ` ${className}` : ""}`}
-        role="alertdialog"
-        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ad-alert-text">
           <div className="ad-alert-title">{title}</div>
           {message != null && <div className="ad-alert-message">{message}</div>}
         </div>
+        {inputs != null && inputs.length > 0 && (
+          <div className="ad-alert-inputs">
+            {inputs.map((input, i) => (
+              <AlertInputField key={i} input={input} />
+            ))}
+          </div>
+        )}
         <div
           className={`ad-alert-actions${sideBySide ? " ad-alert-actions-row" : ""}`}
         >
@@ -119,5 +141,23 @@ export function Alert({
       </div>
     </div>,
     container ?? document.body,
+  );
+}
+
+/** 单个 Alert 输入框，本地状态（局部更新）。 */
+function AlertInputField({ input }: { input: AlertInput }) {
+  const [inner, setInner] = useState(input.defaultValue ?? "");
+  const text = input.value ?? inner;
+  return (
+    <input
+      className="ad-alert-input"
+      type={input.type ?? "text"}
+      value={text}
+      placeholder={input.placeholder}
+      onChange={(event) => {
+        if (input.value === undefined) setInner(event.target.value);
+        input.onChange?.(event.target.value);
+      }}
+    />
   );
 }

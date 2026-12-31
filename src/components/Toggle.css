@@ -1,14 +1,16 @@
-/* Toggle — iOS 27 Sketch Toggles 页读数：轨道 64×28 corners inf、
-   pad 2、开轨 System Green #34c759/#30d158、关轨 Labels/Tertiary
-   (#3c3c43@0.3 / #ebebf5@0.3)；Idle knob 38×24 r13 白、无阴影，
-   on 时 x=24；Pressed knob 58×38 玻璃（Knob master 59×37 r50，
-   glow 边框 1px #d9d9d9 + 0.5px 白@0.45），居中于 idle knob：
-   off x=-8、on x=14、y=-5。Disabled 整件 opacity 0.5（Light/Dark Disabled 母版）。 */
 .ad-toggle {
+  /* Toggle — iOS 27 Sketch Toggles 页读数：轨道 64×28 corners inf、
+     pad 2、开轨 System Green #34c759/#30d158、关轨 Labels/Tertiary
+     (#3c3c43@0.3 / #ebebf5@0.3)；Idle knob 38×24 r13 白、无阴影，
+     on 时 x=24；Pressed knob 58×38 玻璃（Knob master 59×37 r50，
+     glow 边框 1px #d9d9d9 + 0.5px 白@0.45），居中于 idle knob：
+     off x=-8、on x=14、y=-5。Disabled 整件 opacity 0.5（Light/Dark Disabled 母版）。 */
   --ad-toggle-travel: 22px;
   --ad-toggle-expand-shift: 10px;
-  --ad-toggle-expand-scale-x: 1.5263157895; /* 58/38 Pressed knob */
-  --ad-toggle-expand-scale-y: 1.5833333333; /* 38/24 */
+  --ad-toggle-expand-scale-x: 1.5263157895;
+  /* 58/38 Pressed knob */
+  --ad-toggle-expand-scale-y: 1.5833333333;
+  /* 38/24 */
   position: relative;
   touch-action: none;
   flex: none;
@@ -23,17 +25,16 @@
   cursor: pointer;
   /* Konsta UI Toggle: duration-300 on track and thumb. */
   transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 触控区上下撑到 44 */
-.ad-toggle::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--ad-touch-target);
-  transform: translateY(-50%);
+  /* 触控区上下撑到 44 */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: var(--ad-touch-target);
+    transform: translateY(-50%);
+  }
 }
 
 .ad-toggle--on {
@@ -50,31 +51,28 @@
   border-radius: 13px;
   background: var(--ad-on-tint);
   /* Konsta UI Toggle animation: thumbWrap duration-300,
-     group-active:scale-[1.4] and bg-transparent, glass thumb
-     fades in. Scale from the knob center, no width/height tween. */
+       group-active:scale-[1.4] and bg-transparent, glass thumb
+       fades in. Scale from the knob center, no width/height tween. */
   transform-origin: center;
-  transition:
-    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* On knob x=24 in the 64-wide Sketch track (2px right inset). */
 .ad-toggle--on .ad-toggle__thumb {
   transform: translateX(var(--ad-toggle-travel));
 }
+
 .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
   transform: scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
 }
+
 .ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
   transform: translateX(var(--ad-toggle-travel)) scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
 }
 
 /* 拖动中滑块跟手，不走过渡。 */
 .ad-toggle--dragging .ad-toggle__thumb {
-  transition:
-    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Pressed: Konsta group-active:scale-[1.4] transparent glass —
@@ -85,39 +83,61 @@
   background: rgb(255 255 255 / 0.04);
   -webkit-backdrop-filter: blur(1px) saturate(115%);
   backdrop-filter: blur(1px) saturate(115%);
-  box-shadow:
-    inset 0 0 0 1px #d9d9d9,
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(255 255 255 / 0.4),
-    inset 0 0 12px rgb(255 255 255 / 0.18),
-    0 4px 14px rgb(0 0 0 / 0.12);
-}
-.ad-toggle:focus-visible {
-  outline: 2px solid var(--ad-tint);
-  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1px #d9d9d9, inset 0 0 0 0.5px rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(255 255 255 / 0.4), inset 0 0 12px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.12);
 }
 
-.ad-toggle:disabled {
-  opacity: 0.5; /* kit Disabled master opacity */
-  cursor: default;
-  pointer-events: none;
+.ad-toggle {
+  &:focus-visible {
+    outline: 2px solid var(--ad-tint);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.5;
+    /* kit Disabled master opacity */
+    cursor: default;
+    pointer-events: none;
+  }
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
-[data-ad-form-factor="macos"] .ad-toggle { --ad-toggle-travel: 18px; --ad-toggle-expand-shift: 9px; --ad-toggle-expand-scale-x: 1.5625; --ad-toggle-expand-scale-y: 1.55; width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
-[data-ad-form-factor="macos"] .ad-toggle::after { height: 100%; }
-[data-ad-form-factor="macos"] .ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
-[data-ad-form-factor="macos"] .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y)); }
-[data-ad-form-factor="macos"] .ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: translateX(var(--ad-toggle-travel)) scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y)); }
-
-
+[data-ad-form-factor="macos"] {
+  /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+  Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
+  & .ad-toggle {
+    --ad-toggle-travel: 18px;
+    --ad-toggle-expand-shift: 9px;
+    --ad-toggle-expand-scale-x: 1.5625;
+    --ad-toggle-expand-scale-y: 1.55;
+    width: var(--ad-mac-toggle-track-width);
+    height: var(--ad-mac-toggle-track-height);
+  }
+  & .ad-toggle::after {
+    height: 100%;
+  }
+  & .ad-toggle__thumb {
+    width: var(--ad-mac-toggle-knob-width);
+    height: var(--ad-mac-toggle-knob-height);
+    border-radius: var(--ad-radius-capsule);
+  }
+  & .ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+    transform: scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
+  }
+  & .ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+    transform: translateX(var(--ad-toggle-travel)) scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y));
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-toggle, .ad-toggle__thumb { transition: none; }
+  .ad-toggle, .ad-toggle__thumb {
+    transition: none;
+  }
 }
 
-[data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
+[data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) {
+  background: #ebebf54c;
+}
+
 @media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
+  [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) {
+    background: #ebebf54c;
+  }
 }

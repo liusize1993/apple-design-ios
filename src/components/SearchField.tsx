@@ -4,6 +4,7 @@
  * glyph, clear button while editing, optional trailing 取消 button.
  */
 import { useRef, useState } from "react";
+import { t } from "../i18n";
 import "./SearchField.css";
 
 /** Props for {@link SearchField}. */
@@ -16,27 +17,14 @@ export interface SearchFieldProps {
   onChange?: (value: string) => void;
   /** Called with the current text when Enter / Search is pressed. */
   onSubmit?: (value: string) => void;
-  /** Placeholder text. Defaults to `"Search"`. */
+  /** Placeholder text. */
   placeholder?: string;
   /** Focuses the input on mount. */
   autoFocus?: boolean;
-  /** Shows the trailing 取消 button (typically while focused). */
-  showCancel?: boolean;
-  /** Label of the cancel button. Defaults to `"取消"`. */
-  cancelLabel?: string;
-  /**
-   * Called when 取消 is tapped. The field clears its text and blurs first;
-   * use this to leave search mode.
-   */
-  onCancel?: () => void;
-  /** Called when the input gains focus. */
-  onFocus?: () => void;
-  /** Called when the input loses focus. */
-  onBlur?: () => void;
+  /** 取消按钮组：show 显示、label 文案、onClick 点按回调（先清空并失焦）。不传不显示。 */
+  cancel?: { show?: boolean; label?: string; onClick?: () => void };
   /** Grays the field out and blocks editing. */
   disabled?: boolean;
-  /** Accessible label for the input. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
@@ -47,19 +35,24 @@ export function SearchField({
   defaultValue,
   onChange,
   onSubmit,
-  placeholder = "Search",
+  placeholder,
   autoFocus = false,
-  showCancel = false,
-  cancelLabel = "Cancel",
-  onCancel,
-  onFocus,
-  onBlur,
+  cancel,
   disabled = false,
-  "aria-label": ariaLabel,
   className,
 }: SearchFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
+  /* 键盘避让：visualViewport 缩小后把聚焦输入框滚入可见区（局部更新）。 */
+  const keepAboveKeyboard = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    vv.addEventListener(
+      "resize",
+      () => inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+      { once: true },
+    );
+  };
   const text = value ?? innerValue;
 
   const setText = (next: string) => {
@@ -78,7 +71,6 @@ export function SearchField({
   return (
     <form
       className={classes}
-      role="search"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit?.(text);
@@ -91,7 +83,6 @@ export function SearchField({
           height="20"
           viewBox="0 0 16 16"
           fill="none"
-          aria-hidden="true"
         >
           <circle cx="7" cy="7" r="5.2" stroke="currentColor" strokeWidth="1.7" />
           <path
@@ -106,30 +97,27 @@ export function SearchField({
           className="ad-search-field__input"
           type="search"
           value={text}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t("search")}
           disabled={disabled}
           autoFocus={autoFocus}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="none"
           enterKeyHint="search"
-          aria-label={ariaLabel ?? placeholder}
           onChange={(event) => setText(event.target.value)}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={keepAboveKeyboard}
         />
         {text.length > 0 && !disabled && (
           <button
             type="button"
             className="ad-search-field__clear"
-            aria-label="Clear"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               setText("");
               inputRef.current?.focus();
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
             <path
               d="M7 7l6 6m0-6l-6 6"
@@ -141,7 +129,7 @@ export function SearchField({
           </button>
         )}
       </div>
-      {showCancel && (
+      {cancel?.show && (
         <button
           type="button"
           className="ad-search-field__cancel"
@@ -150,10 +138,10 @@ export function SearchField({
           onClick={() => {
             setText("");
             inputRef.current?.blur();
-            onCancel?.();
+            cancel?.onClick?.();
           }}
         >
-          {cancelLabel}
+          {cancel?.label ?? t("cancel")}
         </button>
       )}
     </form>

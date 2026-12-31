@@ -28,55 +28,26 @@ export interface SheetProps {
   open: boolean;
   /** Called when the sheet should dismiss (Esc, scrim, drag down). */
   onClose: () => void;
-  /** Allowed resting heights. Default `["large"]`. */
-  detents?: SheetDetent[];
-  /** Detent shown first; must be in `detents`. Default: the largest. */
-  initialDetent?: SheetDetent;
+  /** 停靠高度组：数组为允许高度，对象形式带 initial 初始高度。默认 `["large"]`。 */
+  detents?: SheetDetent[] | { values: SheetDetent[]; initial?: SheetDetent };
   /** Optional centered title, 17 semibold, in the grabber bar. */
   title?: ReactNode;
-  /**
-   * Leading 44x44 toolbar action at x=16, y=16 (kit Top - Sheet).
-   * Use a `.ad-sheet-action` button, e.g. the gray close circle.
-   */
-  leadingAction?: ReactNode;
-  /**
-   * Trailing 44x44 toolbar action at the right inset 16, y=16.
-   * Use a `.ad-sheet-action` button; add `.ad-sheet-action--primary`
-   * for the blue confirm circle.
-   */
-  trailingAction?: ReactNode;
+  /** 工具栏动作组：leading / trailing 44x44 圆形动作。 */
+  actions?: { leading?: ReactNode; trailing?: ReactNode };
   /** Sheet content; scrolls when it exceeds the detent height. */
   children?: ReactNode;
-  /**
-   * Pinned action area below the scrolling content, always visible
-   * above the safe area. Put primary actions here, not in `children`.
-   */
+  /** Pinned action area below the scrolling content. */
   footer?: ReactNode;
   /** Whether tapping the dimmed scrim dismisses. Default `true`. */
   maskClosable?: boolean;
-  /** Show the grabber pill. Default `true`. */
-  showGrabber?: boolean;
-  /**
-   * Show the default gray close circle at the leading toolbar
-   * slot when no `leadingAction` is passed. Default `true`;
-   * tapping it calls `onClose`.
-   */
-  showCloseButton?: boolean;
+  /** 外框组：grabber 抓手条、closeButton 默认关闭圆钮，默认都显示。 */
+  chrome?: { grabber?: boolean; closeButton?: boolean };
   /** Extra class on the sheet card. */
   className?: string;
-  /**
-   * Portal target. Default `document.body`. Pass an element to present
-   * inside it (e.g. a phone frame): the scrim fills that element
-   * instead of the viewport. The element should be positioned.
-   */
+  /** Portal target. Default `document.body`. */
   container?: HTMLElement | null;
-  /**
-   * `auto` (default): bottom sheet, centered dialog at >=768px.
-   * `sheet`: always the iOS bottom sheet — full container width,
-   * top radius only — at any viewport width. Use inside phone frames
-   * and iOS surfaces shown on desktop.
-   */
-  presentation?: "auto" | "sheet";
+  /** `auto` (default): bottom sheet, centered dialog at >=768px. `sheet`: always bottom sheet. */
+  variant?: "auto" | "sheet";
 }
 
 /** Height in px for a detent at the current viewport size. */
@@ -97,21 +68,24 @@ export function Sheet({
   open,
   onClose,
   detents = ["large"],
-  initialDetent,
   title,
-  leadingAction,
-  trailingAction,
+  actions,
   children,
   footer,
   maskClosable = true,
-  showGrabber = true,
-  showCloseButton = true,
+  chrome,
   className,
   container,
-  presentation = "auto",
+  variant = "auto",
 }: SheetProps) {
+  const leadingAction = actions?.leading;
+  const trailingAction = actions?.trailing;
+  const showGrabber = chrome?.grabber ?? true;
+  const showCloseButton = chrome?.closeButton ?? true;
+  const detentValues = Array.isArray(detents) ? detents : detents.values;
+  const initialDetent = Array.isArray(detents) ? undefined : detents.initial;
   const order: SheetDetent[] = ["inspector", "medium", "large"];
-  const sorted = [...detents].sort(
+  const sorted = [...detentValues].sort(
     (a, b) => order.indexOf(a) - order.indexOf(b),
   );
   const start: SheetDetent =
@@ -127,6 +101,23 @@ export function Sheet({
   /** More content below the fold: footer hairline shows. */
   const [moreBelow, setMoreBelow] = useState(false);
   const drag = useRef<{ startY: number; startHeight: number } | null>(null);
+  /* 键盘避让：visualViewport 底部遮挡高度，局部状态只影响本 Sheet。 */
+  const [keyboardInset, setKeyboardInset] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () =>
+      setKeyboardInset(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      setKeyboardInset(0);
+    };
+  }, [open]);
 
   // Reset to the initial detent each time the sheet is presented.
   useEffect(() => {
@@ -205,13 +196,12 @@ export function Sheet({
 
   return createPortal(
     <div
-      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${presentation === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
+      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${variant === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
+      style={keyboardInset > 0 ? { paddingBottom: keyboardInset } : undefined}
       onClick={maskClosable ? onClose : undefined}
     >
       <div
         className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${scrolled ? " ad-sheet--scrolled" : ""}${moreBelow ? " ad-sheet--more-below" : ""}${className ? ` ${className}` : ""}`}
-        role="dialog"
-        aria-modal="true"
         style={{
           height,
           transition:
@@ -235,10 +225,9 @@ export function Sheet({
                 <button
                   type="button"
                   className="ad-sheet-action"
-                  aria-label="Close"
                   onClick={onClose}
                 >
-                  <svg viewBox="0 0 23 22" aria-hidden="true">
+                  <svg viewBox="0 0 23 22">
                     <path
                       d="M6.5 5.5l10 11m0-11l-10 11"
                       stroke="currentColor"

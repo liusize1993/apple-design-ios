@@ -9,7 +9,6 @@
    token, centered; on phones the wrapper is simply full width
    minus the margins. Also a size container (.ad-container
    behavior) so components inside adapt to the page width. */
-
 .ad-layout {
   box-sizing: border-box;
   width: 100%;
@@ -29,14 +28,14 @@
   min-height: 100dvh;
 }
 
-/* The page margin is supplied once, by Layout: a grouped list
-   inside must not stack its own 16px section margin (and its
-   16/32 vertical padding) on top of the wrapper's padding. */
-.ad-layout .ad-list.ad-list--grouped .ad-list-section,
-.ad-layout .ad-list.ad-list--insetGrouped .ad-list-section {
-  margin-inline: 0;
-}
-
-.ad-layout > .ad-list {
-  padding-block: 0;
+.ad-layout {
+  /* The page margin is supplied once, by Layout: a grouped list
+     inside must not stack its own 16px section margin (and its
+     16/32 vertical padding) on top of the wrapper's padding. */
+  & .ad-list.ad-list--grouped .ad-list-section, & .ad-list.ad-list--insetGrouped .ad-list-section {
+    margin-inline: 0;
+  }
+  & > .ad-list {
+    padding-block: 0;
+  }
 }

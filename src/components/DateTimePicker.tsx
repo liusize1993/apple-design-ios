@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
+import { monthName, t, weekdayNames } from "../i18n";
+import { Picker } from "./Picker";
 import "./DateTimePicker.css";
 
 export interface DateTimePickerProps {
@@ -12,28 +14,21 @@ export interface DateTimePickerProps {
   /** 显示内容：date-time 日期加时间行、date 仅日历、time 仅时间行。默认 date-time。 */
   mode?: "date-time" | "date" | "time";
   /** inline 直接展开日历；compact 先显示日期/时间按钮（120×36 / 90×36），点按展开。默认 inline。 */
-  variant?: "inline" | "compact";
+  variant?: "inline" | "compact" | "wheel";
   /** 时间行左侧标签，默认 kit 的 Time。 */
   timeLabel?: string;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
   style?: CSSProperties;
 }
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 function Chevron({ dir, size = 20 }: { dir: "left" | "right" | "down"; size?: number }) {
   const d =
     dir === "left" ? "M14.5 4 8 12l6.5 8" : dir === "right" ? "m9.5 4 6.5 8-6.5 8" : "m4 9.5 8 6.5 8-6.5";
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none">
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none">
       <path d={d} stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -58,10 +53,9 @@ export function DateTimePicker({
   onChange,
   mode = "date-time",
   variant = "inline",
-  timeLabel = "Time",
+  timeLabel,
   className,
   style,
-  ...rest
 }: DateTimePickerProps) {
   const [internal, setInternal] = useState(
     () => defaultValue ?? new Date(2026, 3, 1, 8, 0),
@@ -69,7 +63,7 @@ export function DateTimePicker({
   const current = value ?? internal;
   const [viewYear, setViewYear] = useState(current.getFullYear());
   const [viewMonth, setViewMonth] = useState(current.getMonth());
-  const [open, setOpen] = useState(variant === "inline");
+  const [open, setOpen] = useState(variant !== "compact");
   const [openPart, setOpenPart] = useState<"date" | "time">("date");
 
   const commit = (next: Date) => {
@@ -102,30 +96,30 @@ export function DateTimePicker({
     commit(next);
   };
 
-  const dateText = `${MONTHS[current.getMonth()]} ${current.getDate()}, ${current.getFullYear()}`;
+  const dateText = `${monthName(current.getMonth())} ${current.getDate()}, ${current.getFullYear()}`;
   const timeText = `${hour12}:${String(current.getMinutes()).padStart(2, "0")} ${isPM ? "PM" : "AM"}`;
 
   const calendar = (
     <>
       <div className="ad-datetime__header">
-        <button type="button" className="ad-datetime__title" aria-label={`${MONTHS[viewMonth]} ${viewYear}`}>
-          {MONTHS[viewMonth]} {viewYear}
+        <button type="button" className="ad-datetime__title">
+          {monthName(viewMonth)} {viewYear}
           <span className="ad-datetime__title-chevron">
             <Chevron dir="down" size={13} />
           </span>
         </button>
         <div className="ad-datetime__arrows">
-          <button type="button" aria-label="Previous month" onClick={() => moveMonth(-1)}>
+          <button type="button" onClick={() => moveMonth(-1)}>
             <Chevron dir="left" />
           </button>
-          <button type="button" aria-label="Next month" onClick={() => moveMonth(1)}>
+          <button type="button" onClick={() => moveMonth(1)}>
             <Chevron dir="right" />
           </button>
         </div>
       </div>
-      <div className="ad-datetime__month" role="grid" aria-label={`${MONTHS[viewMonth]} ${viewYear}`}>
-        <div className="ad-datetime__weekdays" aria-hidden="true">
-          {WEEKDAYS.map((d) => (
+      <div className="ad-datetime__month">
+        <div className="ad-datetime__weekdays">
+          {weekdayNames().map((d) => (
             <span key={d}>{d}</span>
           ))}
         </div>
@@ -139,9 +133,6 @@ export function DateTimePicker({
               <button
                 key={i}
                 type="button"
-                role="gridcell"
-                aria-selected={selected}
-                aria-label={date.toDateString()}
                 className={[
                   "ad-datetime__day",
                   selected ? "ad-datetime__day--selected" : "",
@@ -166,11 +157,10 @@ export function DateTimePicker({
 
   const timeRow = (
     <div className="ad-datetime__time">
-      <span className="ad-datetime__time-label">{timeLabel}</span>
+      <span className="ad-datetime__time-label">{timeLabel ?? t("time")}</span>
       <div className="ad-datetime__time-controls">
         <div className="ad-datetime__time-field">
           <input
-            aria-label="Hour"
             inputMode="numeric"
             value={hour12}
             onChange={(e) => {
@@ -178,9 +168,8 @@ export function DateTimePicker({
               if (h >= 1 && h <= 12) setHour12(h, isPM);
             }}
           />
-          <span aria-hidden="true">:</span>
+          <span>:</span>
           <input
-            aria-label="Minute"
             inputMode="numeric"
             value={String(current.getMinutes()).padStart(2, "0")}
             onChange={(e) => {
@@ -193,14 +182,13 @@ export function DateTimePicker({
             }}
           />
         </div>
-        <div className="ad-datetime__ampm" role="group" aria-label="AM or PM">
+        <div className="ad-datetime__ampm">
           {(["AM", "PM"] as const).map((label) => {
             const active = (label === "PM") === isPM;
             return (
               <button
                 key={label}
                 type="button"
-                aria-pressed={active}
                 className={active ? "ad-datetime__ampm--active" : ""}
                 onClick={() => setHour12(hour12, label === "PM")}
               >
@@ -213,15 +201,45 @@ export function DateTimePicker({
     </div>
   );
 
-  const showCalendar = mode !== "time" && (variant === "inline" || (open && openPart === "date"));
-  const showTime = mode !== "date" && (variant === "inline" || (open && openPart === "time"));
+
+  /* Wheel 形态（kit Wheel/Time Picker）：时/分/AM-PM 三列滚轮，复用 Picker。 */
+  const wheel = (
+    <div className="ad-datetime__wheel">
+      <Picker
+        options={Array.from({ length: 12 }, (_, i) => ({ label: String(i + 1), value: i + 1 }))}
+        value={hour12}
+        onChange={(h) => setHour12(h, isPM)}
+      />
+      <Picker
+        options={Array.from({ length: 60 }, (_, i) => ({
+          label: String(i).padStart(2, "0"),
+          value: i,
+        }))}
+        value={current.getMinutes()}
+        onChange={(m) => {
+          const next = new Date(current);
+          next.setMinutes(m);
+          commit(next);
+        }}
+      />
+      <Picker
+        options={[
+          { label: "AM", value: "AM" },
+          { label: "PM", value: "PM" },
+        ]}
+        value={isPM ? "PM" : "AM"}
+        onChange={(label) => setHour12(hour12, label === "PM")}
+      />
+    </div>
+  );
+
+  const showCalendar = mode !== "time" && (variant !== "compact" || (open && openPart === "date"));
+  const showTime = mode !== "date" && (variant !== "compact" || (open && openPart === "time"));
 
   return (
     <div
       className={["ad-datetime", className ?? ""].filter(Boolean).join(" ")}
       style={style}
-      role="group"
-      aria-label={rest["aria-label"] ?? "Date and time picker"}
     >
       {variant === "compact" && (
         <div className="ad-datetime__buttons">
@@ -256,7 +274,7 @@ export function DateTimePicker({
         </div>
       )}
       {showCalendar && calendar}
-      {showTime && timeRow}
+      {showTime && (variant === "wheel" ? wheel : timeRow)}
     </div>
   );
 }

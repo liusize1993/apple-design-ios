@@ -1,0 +1,182 @@
+[
+  {
+    "name": "fixture loaded",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "alert visible",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "alert selected will/did/closed order",
+    "pass": true,
+    "extra": "will:selected:OK|did:selected:OK:rootGone=true|closed:selected:OK"
+  },
+  {
+    "name": "scroll nudge happened and position restored",
+    "pass": true,
+    "extra": "calls=[0,499],[0,500] y=500"
+  },
+  {
+    "name": "alert selected: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "alert mask reason",
+    "pass": true,
+    "extra": "will:mask|did:mask|closed:mask:null"
+  },
+  {
+    "name": "alert mask: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "alert escape reason",
+    "pass": true,
+    "extra": "did:escape|closed:escape"
+  },
+  {
+    "name": "alert escape: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "canDismiss blocks mask/escape/close, no will/did",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "close() reason after guard allows",
+    "pass": true,
+    "extra": "will:close|did:close|closed:close"
+  },
+  {
+    "name": "alert close: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "actionsheet selected",
+    "pass": true,
+    "extra": "did:selected|closed:selected:Delete"
+  },
+  {
+    "name": "actionsheet escape",
+    "pass": true,
+    "extra": "closed:escape"
+  },
+  {
+    "name": "actionsheet: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "menu selected",
+    "pass": true,
+    "extra": "did:selected|closed:selected:Two"
+  },
+  {
+    "name": "menu: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "sheet mask reason=mask",
+    "pass": true,
+    "extra": "will:mask|did:mask|closed"
+  },
+  {
+    "name": "sheet mask: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "sheet escape reason=escape",
+    "pass": true,
+    "extra": "will:escape|did:escape|closed"
+  },
+  {
+    "name": "sheet escape: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "sheet close reason=close",
+    "pass": true,
+    "extra": "will:close|did:close|closed"
+  },
+  {
+    "name": "sheet close: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "sheet drag dismiss reason=mask",
+    "pass": true,
+    "extra": "did:mask|closed"
+  },
+  {
+    "name": "sheet drag: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "toast queue: only first visible",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "toast first auto-dismiss reason=close",
+    "pass": true,
+    "extra": "closed3|will1:close|did1:close|closed1"
+  },
+  {
+    "name": "toast second shows after first",
+    "pass": true,
+    "extra": "closed3|will1:close|did1:close|closed1|did2:close|closed2"
+  },
+  {
+    "name": "queued toast closed before turn never shows, no will/did",
+    "pass": true,
+    "extra": "closed3|will1:close|did1:close|closed1|did2:close|closed2"
+  },
+  {
+    "name": "toast queue: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "notify auto reason=close",
+    "pass": true,
+    "extra": "did:close|closed"
+  },
+  {
+    "name": "popover escape reason",
+    "pass": true,
+    "extra": "did:escape|closed"
+  },
+  {
+    "name": "popover: DOM removed",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "stack escape closes alert only",
+    "pass": true,
+    "extra": "alert:escape"
+  },
+  {
+    "name": "stack second escape closes sheet",
+    "pass": true,
+    "extra": "alert:escape|sheet-closed"
+  },
+  {
+    "name": "stack: DOM removed",
+    "pass": true,
+    "extra": ""
+  }
+]

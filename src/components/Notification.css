@@ -7,7 +7,8 @@
    time gray 60%. CSS has no distortion; blur/saturate approximated. */
 .ad-notification {
   position: fixed;
-  top: max(8px, env(safe-area-inset-top));
+  /* 宿主顶栏留白与 Sheet 同口径：--ad-host-top-inset，没传退回安全区 */
+  top: max(8px, var(--ad-host-top-inset, env(safe-area-inset-top, 0px)));
   left: 50%;
   translate: -50% 0;
   z-index: var(--ad-overlay-z, 1200);
@@ -15,14 +16,17 @@
   min-height: 62.333px;
   display: flex;
   align-items: center;
-  gap: 10px; /* icon 14+38.333, text x62.333 */
+  gap: 10px;
+  /* icon 14+38.333, text x62.333 */
   padding: 12px 14px;
   border-radius: 22px;
   background: rgb(248 248 248 / 0.12);
   -webkit-backdrop-filter: blur(3px) saturate(100%);
   backdrop-filter: blur(3px) saturate(100%);
-  border: none; /* .ad-glass border is not in the kit banner */
-  box-shadow: 0 8px 15px rgb(0 0 0 / 0.02); /* kit shadow y8 blur15 black 2% */
+  border: none;
+  /* .ad-glass border is not in the kit banner */
+  box-shadow: 0 8px 15px rgb(0 0 0 / 0.02);
+  /* kit shadow y8 blur15 black 2% */
   color: var(--ad-label);
   cursor: pointer;
   touch-action: none;
@@ -44,13 +48,11 @@
   background: var(--ad-gray5);
   color: var(--ad-on-tint);
   font-size: 20px;
-}
-
-.ad-notification-icon > svg,
-.ad-notification-icon > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  & > svg, & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .ad-notification-text {
@@ -92,8 +94,8 @@
 
 @keyframes ad-notification-in {
   from {
-    opacity: 0;
-    transform: translateY(-130%);
+  opacity: 0;
+  transform: translateY(-130%);
   }
 }
 
@@ -105,11 +107,27 @@
 
 /* Responsive: iPad kit banner is 424 wide; cap there on wide screens. */
 @media (min-width: 768px) {
-  .ad-notification { width: min(424px, calc(100vw - 32px)); }
+  .ad-notification {
+    width: min(424px, calc(100vw - 32px));
+  }
 }
 
-/* macOS 读数：Notification 344×77，内边距 10/14/12/12（顺序照读数），gap8，解锁圆角20。 */
-[data-ad-form-factor="macos"] .ad-notification { width: min(var(--ad-mac-notification-width), calc(100vw - 16px)); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
-
-[data-ad-form-factor="macos"] .ad-notification { width: min(var(--ad-mac-notification-width), 100%); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
-
+[data-ad-form-factor="macos"] {
+  /* macOS 读数：Notification 344×77，内边距 10/14/12/12（顺序照读数），gap8，解锁圆角20。 */
+  & .ad-notification {
+    width: min(var(--ad-mac-notification-width), calc(100vw - 16px));
+    max-width: var(--ad-mac-notification-width);
+    min-height: var(--ad-mac-notification-height);
+    padding: 10px 14px 12px 12px;
+    gap: 8px;
+    border-radius: var(--ad-mac-notification-radius);
+  }
+  & .ad-notification {
+    width: min(var(--ad-mac-notification-width), 100%);
+    max-width: var(--ad-mac-notification-width);
+    min-height: var(--ad-mac-notification-height);
+    padding: 10px 14px 12px 12px;
+    gap: 8px;
+    border-radius: var(--ad-mac-notification-radius);
+  }
+}

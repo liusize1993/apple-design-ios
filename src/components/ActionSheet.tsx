@@ -88,8 +88,6 @@ export function ActionSheet({
     >
       <div
         className={`ad-actionsheet${className ? ` ${className}` : ""}`}
-        role="dialog"
-        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ad-actionsheet-card ad-glass">

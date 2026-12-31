@@ -15,9 +15,14 @@
   box-sizing: border-box;
 }
 
+/* 固定为 10x10 正圆，避免在 flex 拉伸容器中变形或缩放 */
 .ad-badge--dot {
+  inline-size: 10px;
+  block-size: 10px;
   min-inline-size: 10px;
   min-block-size: 10px;
-  padding-inline: 0;
+  padding: 0;
   border-radius: 50%;
+  flex: 0 0 10px;
+  align-self: center;
 }

@@ -30,33 +30,34 @@
   color: inherit;
   cursor: pointer;
   transition: background-color 0.15s ease;
-}
-.ad-stepper__button svg {
-  width: 16px;
-  height: 16px;
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 /* 两半外侧全圆角，按压变深只染本半 */
 .ad-stepper__button--decrement {
   border-radius: var(--ad-radius-capsule) 0 0 var(--ad-radius-capsule);
 }
+
 .ad-stepper__button--increment {
   border-radius: 0 var(--ad-radius-capsule) var(--ad-radius-capsule) 0;
 }
-.ad-stepper__button:active:not(:disabled) {
-  background:
-    linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.08)),
-    var(--ad-quaternary-fill);
-}
 
-/* 每半触控区上下撑到 44 */
-.ad-stepper__button::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -6px;
-  bottom: -6px;
+.ad-stepper__button {
+  &:active:not(:disabled) {
+    background: linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.08)), var(--ad-quaternary-fill);
+  }
+  /* 每半触控区上下撑到 44 */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -6px;
+    bottom: -6px;
+  }
 }
 
 .ad-stepper__divider {
@@ -70,28 +71,49 @@
   z-index: 1;
 }
 
-.ad-stepper__button:focus-visible {
-  outline: 2px solid var(--ad-tint);
-  outline-offset: -2px;
-}
-
-/* 达限一侧：符号退成三级字色 */
-.ad-stepper__button:disabled {
-  cursor: default;
-  color: var(--ad-tertiary-label);
+.ad-stepper__button {
+  &:focus-visible {
+    outline: 2px solid var(--ad-tint);
+    outline-offset: -2px;
+  }
+  /* 达限一侧：符号退成三级字色 */
+  &:disabled {
+    cursor: default;
+    color: var(--ad-tertiary-label);
+  }
 }
 
 .ad-stepper--disabled {
   pointer-events: none;
 }
 
-/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
-Sketch Regular stepper 20x24 (two 20x12 buttons), radius 6. */
-[data-ad-form-factor="macos"] .ad-stepper { flex-direction: column-reverse; width: var(--ad-mac-stepper-width); height: var(--ad-mac-stepper-height); border-radius: var(--ad-mac-stepper-radius); font-size: var(--ad-mac-stepper-font-size); }
-[data-ad-form-factor="macos"] .ad-stepper__button--decrement { border-radius: 0 0 var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius); }
-[data-ad-form-factor="macos"] .ad-stepper__button--increment { border-radius: var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius) 0 0; }
-[data-ad-form-factor="macos"] .ad-stepper__button svg { width: 9px; height: 9px; }
-[data-ad-form-factor="macos"] .ad-stepper__button::after { top: 0; bottom: 0; }
-[data-ad-form-factor="macos"] .ad-stepper__divider { width: auto; height: 0.5px; align-self: stretch; }
-
-
+[data-ad-form-factor="macos"] {
+  /* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+  Sketch Regular stepper 20x24 (two 20x12 buttons), radius 6. */
+  & .ad-stepper {
+    flex-direction: column-reverse;
+    width: var(--ad-mac-stepper-width);
+    height: var(--ad-mac-stepper-height);
+    border-radius: var(--ad-mac-stepper-radius);
+    font-size: var(--ad-mac-stepper-font-size);
+  }
+  & .ad-stepper__button--decrement {
+    border-radius: 0 0 var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius);
+  }
+  & .ad-stepper__button--increment {
+    border-radius: var(--ad-mac-stepper-radius) var(--ad-mac-stepper-radius) 0 0;
+  }
+  & .ad-stepper__button svg {
+    width: 9px;
+    height: 9px;
+  }
+  & .ad-stepper__button::after {
+    top: 0;
+    bottom: 0;
+  }
+  & .ad-stepper__divider {
+    width: auto;
+    height: 0.5px;
+    align-self: stretch;
+  }
+}

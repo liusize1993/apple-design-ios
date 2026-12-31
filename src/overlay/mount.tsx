@@ -21,7 +21,7 @@ export interface OverlayHandle<T> {
 }
 
 /** Options for {@link mountOverlay}. */
-export interface MountOverlayOptions {
+export interface MountOverlayOptions<T = unknown> {
   /** Element the call is anchored to / originated from, for appearance detection. */
   anchor?: Element | null;
   /** Whether Escape closes this overlay when it is topmost. Default `true`. */
@@ -30,6 +30,10 @@ export interface MountOverlayOptions {
   escapeResult?: unknown;
   /** 关闭守卫：返回 false 或 resolve(false) 时阻止一切关闭路径（mask/Escape/close）。 */
   canDismiss?: () => boolean | Promise<boolean>;
+  /** 关闭真正开始时触发一次：canDismiss 通过后、卸载前。回调异常不影响关闭。 */
+  onWillDismiss?: (result: T) => void;
+  /** 卸载且 slot 从 DOM 移除后触发一次：在 closed resolve 前。回调异常不影响关闭。 */
+  onDidDismiss?: (result: T) => void;
 }
 
 interface StackEntry {
@@ -50,6 +54,34 @@ let sharedContainer: HTMLDivElement | null = null;
 let nextZIndex = BASE_Z_INDEX;
 let escapeListenerAttached = false;
 const overlayStack: StackEntry[] = [];
+
+/** 防止连续触发 Safari 滚动 nudge。 */
+let safariRestoreScheduled = false;
+
+/**
+ * 移动端 Safari 地址栏在浮层关闭后有时不恢复。技术：最后一个浮层
+ * 从 DOM 移除后，把滚动位置轻推 1px，并在 requestAnimationFrame
+ * 中恢复原位，触发 Safari 重新计算并恢复 chrome。仅当页面确实可
+ * 滚动时执行，最终滚动位置不变；已在顶部向下推、其余向上推，
+ * 避免在滚动边界被钳制成无移动。
+ */
+function restoreSafariChrome(): void {
+  if (safariRestoreScheduled || typeof window === "undefined") {
+    return;
+  }
+  const doc = document.documentElement;
+  if (!doc || doc.scrollHeight <= window.innerHeight) {
+    return;
+  }
+  safariRestoreScheduled = true;
+  const x = window.scrollX;
+  const y = window.scrollY;
+  window.scrollTo(x, y > 0 ? y - 1 : y + 1);
+  requestAnimationFrame(() => {
+    safariRestoreScheduled = false;
+    window.scrollTo(x, y);
+  });
+}
 
 /**
  * Effective value of an appearance attribute: the anchor's closest
@@ -162,7 +194,7 @@ function noop(): void {}
  */
 export function mountOverlay<T>(
   render: (close: (result?: T) => void, container: HTMLElement) => ReactNode,
-  options?: MountOverlayOptions,
+  options?: MountOverlayOptions<T>,
 ): OverlayHandle<T> {
   if (typeof document === "undefined" || !document.body) {
     // escapeResult is typed unknown in options; callers pass a T.
@@ -191,6 +223,8 @@ export function mountOverlay<T>(
 
   let isClosed = false;
   let root: Root | null = null;
+  let willCalled = false;
+  let didCalled = false;
 
   const entry: StackEntry = {
     escapeClosable: options?.escapeClosable ?? true,
@@ -232,6 +266,16 @@ export function mountOverlay<T>(
     // key events immediately target the underlying overlay.
     removeFromStack(entry);
 
+    // will：关闭真正开始，canDismiss 已通过，卸载前触发一次。
+    if (!willCalled) {
+      willCalled = true;
+      try {
+        options?.onWillDismiss?.(result as T);
+      } catch {
+        // 回调异常不得影响关闭/结算。
+      }
+    }
+
     const rootToUnmount = root;
     // Defer unmount so closing from inside an overlay click handler
     // never tears down the React tree mid-event.
@@ -241,6 +285,18 @@ export function mountOverlay<T>(
       } finally {
         slot.remove();
         cleanupContainerIfEmpty();
+        if (overlayStack.length === 0) {
+          restoreSafariChrome();
+        }
+        // did：卸载且 DOM 移除后，closed resolve 前触发一次。
+        if (!didCalled) {
+          didCalled = true;
+          try {
+            options?.onDidDismiss?.(result as T);
+          } catch {
+            // 回调异常不得影响结算。
+          }
+        }
         resolveClosed(result as T);
       }
     });

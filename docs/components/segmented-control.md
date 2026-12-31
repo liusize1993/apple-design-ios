@@ -3,7 +3,7 @@
 ```tsx
 import { SegmentedControl } from "@liusize1993/apple-design-ios";
 export default () => (
-  <SegmentedControl options={[{ label: "Item 1" }, { label: "Item 2" }, { label: "Item 3" }]} />
+  <SegmentedControl options={[{ label: "Label" }, { label: "Label" }, { label: "Label" }]} />
 );
 ```
 
@@ -11,4 +11,11 @@ export default () => (
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
-| "aria-label" | 否 | `string` |
+| options | 是 | `Segment[]`（label/icon） |
+| value | 否 | `number` |
+| defaultValue | 否 | `number` |
+| onChange | 否 | `(index: number) => void` |
+| size | 否 | `"large" \| "small"` |
+| disabled | 否 | `boolean` |
+| className | 否 | `string` |
+| style | 否 | `CSSProperties` |

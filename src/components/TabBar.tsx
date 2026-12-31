@@ -1,60 +1,51 @@
 /** TabBar 底部标签栏：玻璃胶囊，角标走 Badge。 */
 /**
- * TabBar — iOS 26 floating Liquid Glass tab bar.
- *
- * A glass capsule inset 21pt from the screen edges, 62pt tall, fully
- * rounded; tabs are 54pt with a 27pt-radius selection capsule. The selected tab
- * gets a tinted inset capsule; an optional separate circular search button
- * sits to the right of the capsule, as in iOS 26 apps with a search tab.
- * Icons are supplied by the caller as React nodes (typically 26pt SVGs);
- * only the search magnifier is built in.
+ * TabBar — iOS 27 浮动 Liquid Glass 标签栏。
+ * 玻璃胶囊距屏边 21、高 62、全圆角；标签高 54、选中内嵌胶囊半径 27。
+ * 可选独立圆形搜索按钮在胶囊右侧。图标由调用方传 ReactNode（通常 26pt SVG），
+ * 只有搜索放大镜内置。标签可纯图标（kit Tab - Symbol）或纯文字（kit Tab - Label）。
  */
 import type { CSSProperties, ReactNode } from "react";
 import "./TabBar.css";
 
-/** One tab in a {@link TabBar}. */
+/** TabBar 的一个标签；label 与 icon 至少传一个。 */
 export interface TabItem {
-  /** Tab label shown under the icon, 10pt. */
-  label: string;
-  /** Icon node (SVG), shown when the tab is not selected. */
-  icon: ReactNode;
-  /** Optional filled type shown when the tab is selected. */
+  /** 图标下方 10pt 标签文字；纯图标标签可不传。 */
+  label?: string;
+  /** 图标节点（SVG），未选中时显示；纯文字标签可不传。 */
+  icon?: ReactNode;
+  /** 选中时显示的实心图标，不传沿用 icon。 */
   iconSelected?: ReactNode;
-  /** Optional badge: a count or short string in a red pill. */
+  /** 角标：红色胶囊里的数字或短字符串。 */
   badge?: string | number;
 }
 
-/** Alias for {@link TabItem}. */
+/** TabItem 别名。 */
 export type TabBarItem = TabItem;
 
-/** Props for {@link TabBar}. */
+/** TabBar 属性。 */
 export interface TabBarProps {
-  /** 2–5 tabs. */
+  /** 2–5 个标签（kit Tabs 2/3/4/5）。 */
   tabs: TabItem[];
-  /** Index of the selected tab. Ignored visually while `searchSelected`. */
+  /** 选中标签下标；searchSelected 时视觉上忽略。 */
   value: number;
-  /** Called with the tapped tab's index. */
+  /** 点击回调，参数为标签下标。 */
   onChange: (index: number) => void;
-  /** Render a separate circular glass search button right of the capsule. */
+  /** 在胶囊右侧渲染独立圆形玻璃搜索按钮（kit Tabs - Search）。 */
   separateSearch?: boolean;
-  /** Called when the separate search button is tapped. */
+  /** 独立搜索按钮点击回调。 */
   onSearch?: () => void;
-  /** Whether the separate search button is the active destination. */
+  /** 独立搜索按钮是否为当前目的地（kit Search Selected）。 */
   searchSelected?: boolean;
-  /**
-   * Minimized form (iOS 26 scroll behavior): the capsule shrinks to just
-   * the selected tab, icon and label side by side.
-   */
+  /** 收起形态：胶囊只剩选中标签，图标与文字并排（kit 选中标签 200×54 宽胶囊）。 */
   minimized?: boolean;
-  /** Accessible name for the tab list. Defaults to "Tab bar". */
-  "aria-label"?: string;
-  /** Extra class name merged onto the root element. */
+  /** 附加 className，落在根元素。 */
   className?: string;
-  /** Extra inline styles merged onto the root element. */
+  /** 附加内联样式，落在根元素。 */
   style?: CSSProperties;
 }
 
-/** Built-in search magnifier, drawn like the SF Symbol `magnifyingglass`. */
+/** 内置搜索放大镜，按 SF Symbol magnifyingglass 绘制。 */
 function SearchIcon(): ReactNode {
   return (
     <svg
@@ -65,7 +56,6 @@ function SearchIcon(): ReactNode {
       stroke="currentColor"
       strokeWidth="2.4"
       strokeLinecap="round"
-      aria-hidden="true"
     >
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="m15.5 15.5 5 5" />
@@ -73,11 +63,7 @@ function SearchIcon(): ReactNode {
   );
 }
 
-/**
- * iOS 26 floating glass tab bar. Place it at the bottom of a screen
- * (e.g. absolutely positioned); it carries its own 16pt side margins and
- * 12pt bottom safe-area spacing.
- */
+/** iOS 27 浮动玻璃标签栏；自带边距与底部安全区间距。 */
 export function TabBar({
   tabs,
   value,
@@ -86,7 +72,6 @@ export function TabBar({
   onSearch,
   searchSelected = false,
   minimized = false,
-  "aria-label": ariaLabel = "Tab Bars",
   className,
   style,
 }: TabBarProps): ReactNode {
@@ -103,35 +88,30 @@ export function TabBar({
       }`}
       style={style}
     >
-      <nav
-        className="ad-tabbar-capsule ad-glass"
-        role="tablist"
-        aria-label={ariaLabel}
-      >
+      <nav className="ad-tabbar-capsule ad-glass">
         {visibleTabs.map(({ tab, index }) => {
           const selected = index === value && !searchSelected;
           return (
             <button
-              key={`${tab.label}-${index}`}
+              key={index}
               type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-label={
-                tab.badge != null ? `${tab.label}, ${tab.badge}` : tab.label
-              }
-              className={`ad-tabbar-tab${selected ? " ad-tabbar-tab-selected" : ""}`}
+              className={`ad-tabbar-tab${selected ? " ad-tabbar-tab-selected" : ""}${
+                tab.label == null ? " ad-tabbar-tab-icon-only" : ""
+              }${tab.icon == null && tab.iconSelected == null ? " ad-tabbar-tab-label-only" : ""}`}
               onClick={() => onChange(index)}
             >
               <span className="ad-tabbar-pill">
-                <span className="ad-tabbar-icon">
-                  {selected && tab.iconSelected ? tab.iconSelected : tab.icon}
-                  {tab.badge != null && tab.badge !== "" && (
-                    <span className="ad-tabbar-badge" aria-hidden="true">
-                      {tab.badge}
-                    </span>
-                  )}
-                </span>
-                <span className="ad-tabbar-label">{tab.label}</span>
+                {(tab.icon != null || tab.iconSelected != null) && (
+                  <span className="ad-tabbar-icon">
+                    {selected && tab.iconSelected ? tab.iconSelected : tab.icon}
+                    {tab.badge != null && tab.badge !== "" && (
+                      <span className="ad-tabbar-badge">{tab.badge}</span>
+                    )}
+                  </span>
+                )}
+                {tab.label != null && (
+                  <span className="ad-tabbar-label">{tab.label}</span>
+                )}
               </span>
             </button>
           );
@@ -140,8 +120,6 @@ export function TabBar({
       {separateSearch && (
         <button
           type="button"
-          aria-label="Search"
-          aria-pressed={searchSelected}
           className={`ad-tabbar-search ad-glass${
             searchSelected ? " ad-tabbar-search-selected" : ""
           }`}

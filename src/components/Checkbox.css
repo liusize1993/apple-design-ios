@@ -1,5 +1,5 @@
-/* 备注: 24px 圆形，未选中描边 --ad-separator，选中填充 --ad-blue 并显示白色勾 */
 .ad-checkbox {
+  /* 备注: 24px 圆形，未选中描边 --ad-separator，选中填充 --ad-blue 并显示白色勾 */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -8,11 +8,10 @@
   color: var(--ad-label);
   font-size: 15px;
   box-sizing: border-box;
-}
-
-.ad-checkbox.is-disabled {
-  opacity: 0.4;
-  cursor: default;
+  &.is-disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
 }
 
 .ad-checkbox__input {

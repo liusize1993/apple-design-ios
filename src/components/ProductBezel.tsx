@@ -4,8 +4,17 @@ import "./ProductBezel.css";
 /** 机身颜色，对应 kit Product Bezels 页 iPhone 18 Pro 的四种配色。 */
 export type ProductBezelColor = "silver" | "black" | "glacier" | "burgundy";
 
+/** 设备形态，宽高比逐字取 kit Product Bezels 母版帧尺寸。 */
+export type ProductBezelVariant =
+  | "iPhone18Pro" | "iPhone18ProMax" | "iPhoneAir"
+  | "iPhoneDuoInnerPortrait" | "iPhoneDuoInnerLandscape"
+  | "iPhoneDuoOuterPortrait" | "iPhoneDuoOuterLandscape"
+  | "iPadMiniLandscape" | "iPadPro11Landscape" | "iPadPro13Landscape";
+
 export interface ProductBezelProps {
-  /** 屏幕内容，填满 402×874 屏幕区；不传为白屏。 */
+  /** 设备形态，默认 iPhone18Pro（402×874）。 */
+  variant?: ProductBezelVariant;
+  /** 屏幕内容，填满屏幕区；不传为白屏。 */
   children?: ReactNode;
   /** 机身颜色，默认 silver。 */
   color?: ProductBezelColor;
@@ -13,8 +22,6 @@ export interface ProductBezelProps {
   dynamicIsland?: boolean;
   /** 是否显示底部 Home Indicator，默认 true。 */
   homeIndicator?: boolean;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式，如 maxWidth 控制整体大小。 */
@@ -30,28 +37,28 @@ export interface ProductBezelProps {
  * 尺寸位图 JSON 未给出，为目测近似。
  */
 export function ProductBezel({
+  variant = "iPhone18Pro",
   children,
   color = "silver",
   dynamicIsland = true,
   homeIndicator = true,
   className,
   style,
-  ...rest
 }: ProductBezelProps) {
-  const classes = ["ad-productbezel", `ad-productbezel--${color}`, className ?? ""]
+  const classes = ["ad-productbezel", `ad-productbezel--${variant}`, `ad-productbezel--${color}`, className ?? ""]
     .filter(Boolean)
     .join(" ");
   return (
-    <div className={classes} style={style} role="img" aria-label={rest["aria-label"] ?? "iPhone"}>
+    <div className={classes} style={style}>
       <div className="ad-productbezel__frame">
-        <span className="ad-productbezel__button ad-productbezel__button--action" aria-hidden="true" />
-        <span className="ad-productbezel__button ad-productbezel__button--volume-up" aria-hidden="true" />
-        <span className="ad-productbezel__button ad-productbezel__button--volume-down" aria-hidden="true" />
-        <span className="ad-productbezel__button ad-productbezel__button--power" aria-hidden="true" />
+        <span className="ad-productbezel__button ad-productbezel__button--action" />
+        <span className="ad-productbezel__button ad-productbezel__button--volume-up" />
+        <span className="ad-productbezel__button ad-productbezel__button--volume-down" />
+        <span className="ad-productbezel__button ad-productbezel__button--power" />
         <div className="ad-productbezel__screen">
           {children}
-          {dynamicIsland && <span className="ad-productbezel__island" aria-hidden="true" />}
-          {homeIndicator && <span className="ad-productbezel__home" aria-hidden="true" />}
+          {dynamicIsland && <span className="ad-productbezel__island" />}
+          {homeIndicator && <span className="ad-productbezel__home" />}
         </div>
       </div>
     </div>

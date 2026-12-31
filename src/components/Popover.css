@@ -19,7 +19,8 @@
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  border: none; /* kit background has no border; .ad-glass adds one */
+  border: none;
+  /* kit background has no border; .ad-glass adds one */
   border-radius: 13px;
   background: rgb(255 255 255 / 0.84);
   -webkit-backdrop-filter: blur(112.5px) saturate(100%);
@@ -62,8 +63,8 @@
 
 @keyframes ad-popover-in {
   from {
-    opacity: 0;
-    transform: scale(0.94);
+  opacity: 0;
+  transform: scale(0.94);
   }
 }
 
@@ -74,5 +75,27 @@
 }
 
 /* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
-[data-ad-form-factor="macos"] .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
-.ad-popover { box-shadow: 0 10px 100px rgb(0 0 0 / 0.3); } /* kit Shadow group: black 30% blur 100 y10, no inset */
+[data-ad-form-factor="macos"] .ad-popover {
+  border-radius: var(--ad-mac-popover-radius);
+  box-shadow: var(--ad-mac-shadow-menu);
+}
+
+.ad-popover {
+  box-shadow: 0 10px 100px rgb(0 0 0 / 0.3);
+}
+
+/* kit Shadow group: black 30% blur 100 y10, no inset */
+
+/* 左右侧箭头：同一 56x13 cartouche 旋转 90 度，贴卡片左右边。 */
+.ad-popover--side-leading .ad-popover-arrow {
+  top: auto;
+  right: -34px;
+  margin-inline-start: 0;
+  transform: translateY(-50%) rotate(90deg);
+}
+.ad-popover--side-trailing .ad-popover-arrow {
+  top: auto;
+  left: -34px;
+  margin-inline-start: 0;
+  transform: translateY(-50%) rotate(-90deg);
+}

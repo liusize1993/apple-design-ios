@@ -3,9 +3,7 @@ import "./FaceID.css";
 
 export interface FaceIDProps {
   /** 状态：authenticating 为 Face ID 字形，success 为圆圈加对勾。默认 authenticating。 */
-  state?: "authenticating" | "success";
-  /** 无障碍标签；不传按 state 给 Face ID / Face ID success。 */
-  "aria-label"?: string;
+  variant?: "authenticating" | "success";
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -19,17 +17,15 @@ export interface FaceIDProps {
  * 眼鼻嘴 #87fa89；Success 为 70 圆环描边 4.5 #87fa89 加对勾。
  * 页内无文字标签。宽度自适应，Bezel 始终居中。
  */
-export function FaceID({ state = "authenticating", className, style, ...rest }: FaceIDProps) {
-  const classes = ["ad-faceid", `ad-faceid--${state}`, className ?? ""].filter(Boolean).join(" ");
+export function FaceID({ variant = "authenticating", className, style }: FaceIDProps) {
+  const classes = ["ad-faceid", `ad-faceid--${variant}`, className ?? ""].filter(Boolean).join(" ");
   return (
     <div
       className={classes}
       style={style}
-      role="img"
-      aria-label={rest["aria-label"] ?? (state === "success" ? "Face ID success" : "Face ID")}
     >
-      <div className="ad-faceid__bezel" aria-hidden="true">
-        {state === "success" ? (
+      <div className="ad-faceid__bezel">
+        {variant === "success" ? (
           <svg className="ad-faceid__glyph" viewBox="0 0 70 70" fill="none">
             <circle cx="35" cy="35" r="32.75" stroke="#87fa89" strokeWidth="4.5" />
             <path

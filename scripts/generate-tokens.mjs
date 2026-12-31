@@ -160,8 +160,12 @@ function main() {
   for (const [slug, bucket] of bySlug) {
     if (bucket.light.length > 1) fatal.push(`重复 Light slug: ${slug} -> ${bucket.light.map((s) => s.id).join(', ')}`);
     if (bucket.dark.length > 1) fatal.push(`重复 Dark slug: ${slug} -> ${bucket.dark.map((s) => s.id).join(', ')}`);
-    if (bucket.light.length === 0) reports.push(`孤立 Dark（无 Light 对应）: ${slug}`);
-    if (bucket.light.length > 0 && bucket.dark.length === 0) reports.push(`Light 缺少 Dark 对应: ${slug}`);
+    // 备注: 两类 kit 本就单外观，不算配对缺失：x. Kit 辅助色把 Light/Dark
+    // 写在叶子名里（两边都在、slug 不同）且 Canvas Color 只有一份；
+    // Elevated 背景是 iOS 深色独有层级，浅色没有对应 swatch。
+    const singleMode = slug.startsWith('x-kit-') || slug.endsWith('-elevated');
+    if (!singleMode && bucket.light.length === 0) reports.push(`孤立 Dark（无 Light 对应）: ${slug}`);
+    if (!singleMode && bucket.light.length > 0 && bucket.dark.length === 0) reports.push(`Light 缺少 Dark 对应: ${slug}`);
   }
   if (fatal.length) {
     console.error('✗ 致命错误:');

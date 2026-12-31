@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { t } from "../i18n";
 import "./Keyboard.css";
 
 export interface KeyboardProps {
@@ -9,10 +10,8 @@ export interface KeyboardProps {
   suggestions?: string[];
   /** 初始大小写，默认 true（kit Alpha - Upper Case 示例）。 */
   defaultUppercase?: boolean;
-  /** 初始布局，默认 letters；123 与 ABC 键在内部切换。 */
-  defaultLayout?: "letters" | "numbers";
-  /** 无障碍标签。 */
-  "aria-label"?: string;
+  /** 初始布局（kit Keyboards 形态）：letters / numbers / email / url / webSearch。123 与 ABC 键在内部切换。 */
+  variant?: "letters" | "numbers" | "email" | "url" | "webSearch";
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -28,7 +27,7 @@ const NUMBER_ROWS: string[][] = [
 
 function ShiftIcon({ filled }: { filled: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="23" height="23">
       <path
         d="M12 3.5 21 12.5h-5.2V20H8.2v-7.5H3Z"
         fill={filled ? "currentColor" : "none"}
@@ -42,7 +41,7 @@ function ShiftIcon({ filled }: { filled: boolean }) {
 
 function DeleteIcon() {
   return (
-    <svg viewBox="0 0 28 24" width="26" height="22" aria-hidden="true" fill="none">
+    <svg viewBox="0 0 28 24" width="26" height="22" fill="none">
       <path
         d="M9.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-13L3.5 12Z"
         stroke="currentColor"
@@ -56,7 +55,7 @@ function DeleteIcon() {
 
 function ReturnIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
       <path
         d="M20 5v6a4 4 0 0 1-4 4H6.5m0 0 4-4m-4 4 4 4"
         stroke="currentColor"
@@ -70,7 +69,7 @@ function ReturnIcon() {
 
 function EmojiIcon() {
   return (
-    <svg viewBox="0 0 27 27" width="27" height="27" aria-hidden="true" fill="none">
+    <svg viewBox="0 0 27 27" width="27" height="27" fill="none">
       <circle cx="13.5" cy="13.5" r="11.75" stroke="currentColor" strokeWidth="1.7" />
       <circle cx="9.5" cy="10.4" r="1.5" fill="currentColor" />
       <circle cx="17.5" cy="10.4" r="1.5" fill="currentColor" />
@@ -81,7 +80,7 @@ function EmojiIcon() {
 
 function MicIcon() {
   return (
-    <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" fill="none">
+    <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
       <rect x="10.5" y="3" width="7" height="13" rx="3.5" fill="currentColor" />
       <path
         d="M6.5 13a7.5 7.5 0 0 0 15 0M14 20.5V24m-4.5 0h9"
@@ -105,27 +104,25 @@ export function Keyboard({
   onKeyPress,
   suggestions = ["“Design”", "Designs", "Designed"],
   defaultUppercase = true,
-  defaultLayout = "letters",
+  variant = "letters",
   className,
   style,
-  ...rest
 }: KeyboardProps) {
   const [uppercase, setUppercase] = useState(defaultUppercase);
-  const [layout, setLayout] = useState(defaultLayout);
+  const [layout, setLayout] = useState<"letters" | "numbers">(variant === "numbers" ? "numbers" : "letters");
 
   const press = (key: string) => onKeyPress?.(key);
 
   const key = (
     label: ReactNode,
     value: string,
-    opts: { wide?: number; "aria-label"?: string; small?: boolean; onPress?: () => void } = {},
+    opts: { wide?: number; small?: boolean; onPress?: () => void } = {},
   ) => (
     <button
-      key={value + (opts["aria-label"] ?? "")}
+      key={value}
       type="button"
       className={`ad-keyboard__key${opts.small ? " ad-keyboard__key--small" : ""}`}
       style={opts.wide ? { flexGrow: opts.wide } : undefined}
-      aria-label={opts["aria-label"]}
       onClick={() => (opts.onPress ? opts.onPress() : press(value))}
     >
       {label}
@@ -141,8 +138,6 @@ export function Keyboard({
     <div
       className={["ad-keyboard", className ?? ""].filter(Boolean).join(" ")}
       style={style}
-      role="group"
-      aria-label={rest["aria-label"] ?? "Keyboard"}
     >
       {suggestions.length > 0 && (
         <div className="ad-keyboard__suggestions">
@@ -170,7 +165,6 @@ export function Keyboard({
           {layout === "letters"
             ? key(<ShiftIcon filled={uppercase} />, "shift", {
                 wide: 45.7 / 33.5,
-                "aria-label": "Shift",
                 onPress: () => {
                   setUppercase((v) => !v);
                   press("shift");
@@ -178,7 +172,7 @@ export function Keyboard({
               })
             : key("#+=", "#+=", { wide: 45.3 / 33.5, small: true })}
           {rows[2].map((c) => key(c, c, layout === "numbers" ? { wide: 49.3 / 33.5 } : {}))}
-          {key(<DeleteIcon />, "delete", { wide: 45.7 / 33.5, "aria-label": "Delete" })}
+          {key(<DeleteIcon />, "delete", { wide: 45.7 / 33.5 })}
         </div>
         <div className="ad-keyboard__row">
           {layout === "letters"
@@ -198,8 +192,14 @@ export function Keyboard({
                   press("ABC");
                 },
               })}
-          {key("", "space", { wide: 191 / 33.5, "aria-label": "Space" })}
-          {key(<ReturnIcon />, "return", { wide: 93 / 33.5, "aria-label": "Return" })}
+          {layout === "letters" && variant === "email" &&
+            key("@", "@", { wide: 92.7 / 33.5 / 2, small: true })}
+          {layout === "letters" && (variant === "url" || variant === "webSearch") &&
+            key(".com", ".com", { wide: 92.7 / 33.5, small: true })}
+          {key("", "space", {
+            wide: variant === "letters" || layout === "numbers" ? 191 / 33.5 : 191 / 33.5 / 2,
+          })}
+          {key(<ReturnIcon />, "return", { wide: 93 / 33.5 })}
         </div>
       </div>
 
@@ -207,7 +207,6 @@ export function Keyboard({
         <button
           type="button"
           className="ad-keyboard__bottom-button"
-          aria-label="Emoji"
           onClick={() => press("emoji")}
         >
           <EmojiIcon />
@@ -215,7 +214,6 @@ export function Keyboard({
         <button
           type="button"
           className="ad-keyboard__bottom-button"
-          aria-label="Dictation"
           onClick={() => press("mic")}
         >
           <MicIcon />

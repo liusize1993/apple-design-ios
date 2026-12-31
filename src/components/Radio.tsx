@@ -31,7 +31,7 @@ export function Radio({ value = '', checked, defaultChecked = false, onChange, n
         disabled={disabled}
         onChange={() => { setInner(true); onChange?.(value); }}
       />
-      <span className="ad-radio__circle" aria-hidden="true" />
+      <span className="ad-radio__circle" />
       {children ? <span className="ad-radio__label">{children}</span> : null}
     </label>
   );

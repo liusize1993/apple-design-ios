@@ -1,0 +1,12 @@
+# Token --diff 实测证据
+模拟: 旧 summary 改色 117CF35E-A575-4626-B899-FA9637445FFC、删 CB3179CC-FD0F-4ED0-9C4D-324808246F3D、加 FAKE-OLD-ONLY（临时副本 /tmp/token-diff-K1MV2X/old-summary.json，未动仓库 kit JSON）
+命令: node scripts/generate-tokens.mjs --diff <old-summary.json>
+
+新增 1:
+  + CB3179CC-FD0F-4ED0-9C4D-324808246F3D Labels/Light/2 Secondary
+删除 1:
+  - FAKE-OLD-ONLY Fake/Old Only
+变更 1:
+  ~ 117CF35E-A575-4626-B899-FA9637445FFC System Colors/Light/8 Blue: [0.123,0.456,0.789,1] -> [0,0.533333333333333,1,1]
+
+PASS 新增/删除/变更各 1 条与模拟一致

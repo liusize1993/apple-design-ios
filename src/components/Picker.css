@@ -3,7 +3,6 @@
    （Light #747480@0.08 / Dark #767680@0.18），带左右内缩 47.5
    （约宽的 12.1%）；行高 34。轮内文字为 bitmap，无文本读数，
    字号保留既有 20/25。 */
-
 .ad-picker {
   position: relative;
   color: var(--ad-label);
@@ -41,24 +40,11 @@
   -ms-overflow-style: none;
   cursor: grab;
   /* Fade rows out toward the top and bottom edges. */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    var(--ad-label) 32%,
-    var(--ad-label) 68%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    var(--ad-label) 32%,
-    var(--ad-label) 68%,
-    transparent
-  );
-}
-
-.ad-picker__scroller::-webkit-scrollbar {
-  display: none;
+  -webkit-mask-image: linear-gradient( to bottom, transparent, var(--ad-label) 32%, var(--ad-label) 68%, transparent );
+  mask-image: linear-gradient( to bottom, transparent, var(--ad-label) 32%, var(--ad-label) 68%, transparent );
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .ad-picker--dragging .ad-picker__scroller {

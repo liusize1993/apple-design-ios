@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
+import { useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./SegmentedControl.css";
 
 /** 单个分段：文字标签，可选左侧图标。 */
@@ -23,8 +23,6 @@ export interface SegmentedControlProps {
   size?: "large" | "small";
   /** 是否整体禁用。 */
   disabled?: boolean;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -36,7 +34,7 @@ export interface SegmentedControlProps {
  * Sketch 读数：Large 高 48、Small 高 32、pad 2、段间距 4、
  * 底 Fills/Tertiary；选中段白胶囊（Dark 白@0.27）阴影 0 2 20 黑@0.06；
  * 文字 Medium 13.333/18 kern -0.4 Labels/Primary，选中 Semibold。
- * 支持左右方向键切换（roving tabindex）。
+ * 段状态对应 kit 1 - Unselected / 5 - Selected / 3 - Touch（:active）/ 4 - Disabled。
  */
 export function SegmentedControl({
   options,
@@ -47,28 +45,15 @@ export function SegmentedControl({
   disabled = false,
   className,
   style,
-  ...rest
 }: SegmentedControlProps) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
-  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const count = options.length;
 
-  const select = (index: number, focus = false) => {
+  const select = (index: number) => {
     if (disabled || index < 0 || index >= count) return;
     if (value === undefined) setInternal(index);
     if (index !== current) onChange?.(index);
-    if (focus) buttonRefs.current[index]?.focus();
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      select(Math.min(current + 1, count - 1), true);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      select(Math.max(current - 1, 0), true);
-    }
   };
 
   const classes = [
@@ -81,19 +66,14 @@ export function SegmentedControl({
     .join(" ");
 
   const thumbStyle: CSSProperties = {
-    // Track pad 2 + segment gap 4 (kit Small/Large masters).
+    // 轨道 pad 2 + 段间距 4（kit Small/Large 母版）。
     width: `calc((100% - 4px - ${(count - 1) * 4}px) / ${count})`,
     transform: `translateX(calc(${current} * (100% + 4px)))`,
   };
 
   return (
-    <div
-      role="tablist"
-      aria-label={rest["aria-label"]}
-      className={classes}
-      style={style}
-    >
-      <span className="ad-segmented__thumb" style={thumbStyle} aria-hidden="true" />
+    <div className={classes} style={style}>
+      <span className="ad-segmented__thumb" style={thumbStyle} />
       {options.map((segment, index) => {
         const selected = index === current;
         const segmentClasses = [
@@ -105,20 +85,13 @@ export function SegmentedControl({
         return (
           <button
             key={`${segment.label}-${index}`}
-            ref={(el) => {
-              buttonRefs.current[index] = el;
-            }}
             type="button"
-            role="tab"
-            aria-selected={selected}
-            tabIndex={selected ? 0 : -1}
             disabled={disabled}
             className={segmentClasses}
             onClick={() => select(index)}
-            onKeyDown={handleKeyDown}
           >
             {segment.icon !== undefined && segment.icon !== null ? (
-              <span className="ad-segmented__icon" aria-hidden="true">
+              <span className="ad-segmented__icon">
                 {segment.icon}
               </span>
             ) : null}

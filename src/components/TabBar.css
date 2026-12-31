@@ -3,13 +3,13 @@
    Sketch selected capsule 54 high, radius 27, fill #78788029 Light /
    #78788052 Dark; symbol frame 54x28 at 18 Semibold, label Semibold 10/12
    kerning -0.1. Tab width remains flex because 72 is an instance width. */
-
 .ad-tabbar {
   display: flex;
   align-items: stretch;
-  gap: 8px; /* kit Tabs - Search: capsule 276 + gap 8 + search 62 = 346 */
+  gap: 8px;
+  /* kit Tabs - Search: capsule 276 + gap 8 + search 62 = 346 */
   /* Kit iPhone/Default: capsule 360x62 at x21 in 402 (21 side margins),
-     y16 in the 99-high bar (16 top, 21 bottom). */
+       y16 in the 99-high bar (16 top, 21 bottom). */
   margin: 16px 21px calc(21px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -17,10 +17,13 @@
   flex: 1 1 auto;
   display: flex;
   height: var(--ad-tabbar-height);
-  padding: 4px 8px; /* kit tabs y4 h54, first tab x8, pitch = tab width */
+  padding: 4px 8px;
+  /* kit tabs y4 h54, first tab x8, pitch = tab width */
+  /* 清除 ad-glass 边框占位，保证内部高度为 54px (62 - 4 - 4) 且位于 y4 */
+  border: 0;
   border-radius: var(--ad-radius-capsule);
   /* kit glass fills #f8f8f8 20% + white 25% over blur 6 saturate 200;
-     the small regular glass token is the closest measured recipe */
+       the small regular glass token is the closest measured recipe */
   background: var(--ad-glass-regular-small);
   -webkit-backdrop-filter: blur(6px) saturate(200%);
   backdrop-filter: blur(6px) saturate(200%);
@@ -49,12 +52,6 @@
   flex: 0 1 auto;
 }
 
-.ad-tabbar-tab:focus-visible,
-.ad-tabbar-search:focus-visible {
-  outline: 2px solid var(--ad-tint);
-  outline-offset: 2px;
-}
-
 /* Inset selected capsule: tint at 12% over the glass. */
 .ad-tabbar-pill {
   display: flex;
@@ -74,10 +71,10 @@
 
 .ad-tabbar-tab-selected {
   color: var(--ad-tint);
-}
-
-.ad-tabbar-tab-selected .ad-tabbar-pill {
-  background: var(--ad-secondary-fill); /* kit #787880 a=0.16 light / 0.32 dark */
+  & .ad-tabbar-pill {
+    background: var(--ad-secondary-fill);
+    /* kit #787880 a=0.16 light / 0.32 dark */
+  }
 }
 
 .ad-tabbar-icon {
@@ -87,12 +84,11 @@
   justify-content: center;
   height: 28px;
   line-height: 0;
-}
-
-.ad-tabbar-icon svg {
-  /* kit symbol glyph ~26 wide in the 54x28 frame, 18 semibold */
-  width: 25px;
-  height: 25px;
+  & svg {
+    /* kit symbol glyph ~26 wide in the 54x28 frame, 18 semibold */
+    width: 25px;
+    height: 25px;
+  }
 }
 
 .ad-tabbar-label {
@@ -128,19 +124,20 @@
   white-space: nowrap;
 }
 
-/* Minimized: selected tab only, icon and label side by side. */
-.ad-tabbar-minimized .ad-tabbar-pill {
-  flex-direction: row;
-  gap: 7px;
-  padding: 0 18px;
-  border-radius: 28px;
-}
-
-.ad-tabbar-minimized .ad-tabbar-label {
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 600;
-  letter-spacing: -0.24px;
+.ad-tabbar-minimized {
+  /* Minimized: selected tab only, icon and label side by side. */
+  & .ad-tabbar-pill {
+    flex-direction: row;
+    gap: 7px;
+    padding: 0 18px;
+    border-radius: 28px;
+  }
+  & .ad-tabbar-label {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.24px;
+  }
 }
 
 /* Separate circular search button, same height as the capsule. */
@@ -175,15 +172,14 @@
 
 .ad-tabbar-search-selected {
   color: var(--ad-tint);
-}
-
-.ad-tabbar-search-selected .ad-tabbar-search-pill {
-  background: var(--ad-secondary-fill); /* same selection fill as tabs */
+  & .ad-tabbar-search-pill {
+    background: var(--ad-secondary-fill);
+    /* same selection fill as tabs */
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-tabbar-pill,
-  .ad-tabbar-search-pill {
+  .ad-tabbar-pill, .ad-tabbar-search-pill {
     transition: none;
   }
 }
@@ -192,7 +188,20 @@
    on desktop it can sit as a centered floating bar (use Sidebar for
    the full sidebar form factor). */
 @media (min-width: 768px) {
-  .ad-tabbar { max-width: 560px; margin-inline: auto; }
+  .ad-tabbar {
+    max-width: 560px;
+    margin-inline: auto;
+  }
 }
 
-@container (max-width: 430px) { .ad-tabbar { max-width: none; margin-inline: 21px; } }
+@container (max-width: 430px) {
+  .ad-tabbar {
+    max-width: none;
+    margin-inline: 21px;
+  }
+}
+
+/* 纯图标 / 纯文字标签（kit iPad Tab - Symbol / Tab - Label）：内容居中。 */
+.ad-tabbar-tab-icon-only .ad-tabbar-pill, .ad-tabbar-tab-label-only .ad-tabbar-pill {
+  justify-content: center;
+}

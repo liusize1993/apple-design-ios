@@ -4,10 +4,12 @@ import type { CSSProperties, ReactNode } from 'react';
 import './Sidebar.css';
 
 export interface SidebarProps {
+  /** 形态：kit BG Fullscreen / Floating Window。默认 fullscreen。 */
+  variant?: "fullscreen" | "floating";
   header?: ReactNode;
   footer?: ReactNode;
-  searchPlaceholder?: string;
-  onSearchChange?: (value: string) => void;
+  /** 搜索区：占位文字与 onChange(value)；不传不渲染。 */
+  search?: { placeholder?: string; onChange?: (value: string) => void };
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -35,11 +37,11 @@ export interface SidebarItemProps {
   style?: CSSProperties;
 }
 
-export function Sidebar({ header, footer, searchPlaceholder, onSearchChange, children, className, style }: SidebarProps) {
+export function Sidebar({ variant = 'fullscreen', header, footer, search, children, className, style }: SidebarProps) {
   const [query, setQuery] = useState('');
   // 备注: 提供占位符或回调时渲染搜索区域
-  const showSearch = searchPlaceholder !== undefined || onSearchChange !== undefined;
-  const rootClass = ['ad-sidebar', className].filter(Boolean).join(' ');
+  const showSearch = search !== undefined;
+  const rootClass = ['ad-sidebar', `ad-sidebar--${variant}`, className].filter(Boolean).join(' ');
   return (
     <aside className={rootClass} style={style}>
       {header ? <div className="ad-sidebar__header">{header}</div> : null}
@@ -49,10 +51,10 @@ export function Sidebar({ header, footer, searchPlaceholder, onSearchChange, chi
             className="ad-sidebar__search-input"
             type="search"
             value={query}
-            placeholder={searchPlaceholder ?? '搜索'}
+            placeholder={search?.placeholder ?? '搜索'}
             onChange={(event) => {
               setQuery(event.target.value);
-              onSearchChange?.(event.target.value);
+              search?.onChange?.(event.target.value);
             }}
           />
         </div>
@@ -106,15 +108,7 @@ export function SidebarItem({
     <div className={wrapClass} style={style}>
       <div
         className={rowClass}
-        role="button"
-        tabIndex={disabled ? -1 : 0}
         onClick={handleClick}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            handleClick();
-          }
-        }}
       >
         {icon ? <span className="ad-sidebar-item__icon">{icon}</span> : null}
         <span className="ad-sidebar-item__title">{title}</span>

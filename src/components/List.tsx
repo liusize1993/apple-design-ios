@@ -3,10 +3,9 @@ List / ListSection / ListRow — iOS 26 设置风格列表组件，支持行级�
 
 分组模式：灰底 + 圆角白色卡片（左右内缩 16px）；平铺模式：通栏行 + 1px 内容缩进分隔线。
 */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { isValidElement, useCallback, useEffect, useRef, useState } from "react";
 import type {
 CSSProperties,
-KeyboardEvent,
 MouseEvent as ReactMouseEvent,
 PointerEvent as ReactPointerEvent,
 ReactNode,
@@ -69,9 +68,6 @@ export type ListRowAccessory = "chevron" | "checkmark" | "detail" | "none";
 /** 行布局变体。 */
 export type ListRowVariant = "value" | "button";
 
-/** 行高度档位：regular 52px，tall 68px（含副标题时默认 tall）。 */
-export type ListRowHeight = "regular" | "tall";
-
 /** 滑动操作项配置（仅尾侧 revealed 按钮）。 */
 export interface ListRowSwipeAction {
 /* 操作文案。 */
@@ -84,42 +80,48 @@ destructive?: boolean;
 onClick: () => void;
 }
 
-/**
-ListRow 组件参数。
+/** 行首图标：节点，或带背景色的配置对象（iconBackground 已删除并入此处）。 */
+export type ListRowIcon =
+  | ReactNode
+  | { content: ReactNode; background?: string };
 
-注：为保持既有 ListRow API 兼容，在原有属性基础上新增 swipeActions 与 fullSwipe（已达需求最小集）。
+/** 滑动操作组：actions 操作数组，fullSwipe 是否允许全滑触发。 */
+export interface ListRowSwipe {
+  actions: ListRowSwipeAction[];
+  fullSwipe?: boolean;
+}
+
+/**
+ListRow 组件参数（12 个 prop 上限）。
+
+旧 prop 删除清单：iconBackground 并入 icon 配置对象；height 删除（副标题决定 tall）；
+swipeActions/fullSwipe 并入 swipe 对象。value 与 trailing 保持独立，不合并。
 */
 export interface ListRowProps {
-/* 主标题。 */
-title: ReactNode;
-/* 副标题（传入时默认使用 tall 高度）。 */
-subtitle?: ReactNode;
-/* 右侧值文本。 */
-value?: ReactNode;
-/* 左侧图标（渲染于 29×29 圆角方块内）。 */
-icon?: ReactNode;
-/* 左侧图标方块背景色，例如 "var(--ad-blue)"。 */
-iconBackground?: string;
-/* 尾侧辅助指示图标。 */
-accessory?: ListRowAccessory;
-/* 自定义尾侧内容（位于 accessory 之前）。 */
-trailing?: ReactNode;
-/* 行高档位。 */
-height?: ListRowHeight;
-/* 外观布局："value" 常规行，"button" 居中操作按钮行。 */
-variant?: ListRowVariant;
-/* 破坏性文字高亮（红色文字）。 */
-destructive?: boolean;
-/* 禁用状态，同时禁止点击与滑动。 */
-disabled?: boolean;
-/* 整行点击回调。 */
-onClick?: () => void;
-/* 根节点附加类名。 */
-className?: string;
-/* 尾侧滑动操作按钮数组。 */
-swipeActions?: ListRowSwipeAction[];
-/* 是否允许全滑直接触发破坏性操作（无破坏性项时触发首项）。 */
-fullSwipe?: boolean;
+  /* 主标题。 */
+  title: ReactNode;
+  /* 副标题（传入时使用 tall 高度）。 */
+  subtitle?: ReactNode;
+  /* 右侧值文本。 */
+  value?: ReactNode;
+  /* 左侧图标（29×29 圆角方块），或 { content, background } 配置对象。 */
+  icon?: ListRowIcon;
+  /* 尾侧辅助指示图标。 */
+  accessory?: ListRowAccessory;
+  /* 自定义尾侧内容（位于 accessory 之前）。 */
+  trailing?: ReactNode;
+  /* 外观布局："value" 常规行，"button" 居中操作按钮行。 */
+  variant?: ListRowVariant;
+  /* 破坏性文字高亮（红色文字）。 */
+  destructive?: boolean;
+  /* 禁用状态，同时禁止点击与滑动。 */
+  disabled?: boolean;
+  /* 整行点击回调。 */
+  onClick?: () => void;
+  /* 根节点附加类名。 */
+  className?: string;
+  /* 尾侧滑动操作组。 */
+  swipe?: ListRowSwipe;
 }
 
 /* 模块级单例注册表：无需外部 Provider，全局保证同时最多仅有一行处于展开状态。 */
@@ -144,8 +146,12 @@ const SWIPE_CLICK_GUARD_PX = 4; // 超过 4px 位移则视为拖拽，拦截本�
 const SWIPE_VELOCITY_THRESHOLD = 0.3; // 快速轻扫判定阈值（px/ms）
 const SWIPE_ACTION_FALLBACK_WIDTH = 74; // 单按钮兜底宽度（>=44px 触控热区）
 const SWIPE_RUBBER_FACTOR = 0.25; // 非全滑越界阻尼系数
-const SWIPE_FULL_RATIO = 0.55; // 全滑触发占比（相对于行宽）
-const SWIPE_FULL_EXTRA_PX = 72; // 全滑触发最小额外拖出距离
+const SWIPE_PAUSE_RESET_MS = 80; // 停顿超过 80ms 松手，速度清零（豆包物理）
+const SWIPE_EXIT_MS = 280; // 全滑退出动画时长，与 List.css transition 0.28s 一致
+/* 全滑阈值：min(65% 行宽, 操作区宽 + 84)，且至少超出操作区 24（豆包物理）。 */
+function fullSwipeThreshold(actionsWidth: number, rowWidth: number): number {
+  return Math.max(actionsWidth + 24, Math.min(rowWidth * 0.65, actionsWidth + 84));
+}
 
 type GestureLock = "pending" | "horizontal" | "vertical";
 
@@ -183,6 +189,7 @@ const [offsetX, setOffsetX] = useState(0);
 const [dragging, setDragging] = useState(false);
 const [isOpen, setIsOpen] = useState(false);
 const [fullSwipeArmed, setFullSwipeArmed] = useState(false);
+const [exiting, setExiting] = useState(false);
 
 const containerRef = useRef<HTMLDivElement | null>(null);
 const actionsRef = useRef<HTMLDivElement | null>(null);
@@ -190,10 +197,12 @@ const gestureRef = useRef<SwipeGestureState | null>(null);
 const didSwipeRef = useRef(false);
 const fullSwipeCbRef = useRef(onFullSwipe);
 const baseActionsWidthRef = useRef(actionsCount * SWIPE_ACTION_FALLBACK_WIDTH);
+const exitTimerRef = useRef<number | null>(null);
 
 fullSwipeCbRef.current = onFullSwipe;
 
 const closeSelf = useCallback(() => {
+setExiting(false);
 setOffsetX(0);
 setDragging(false);
 setIsOpen(false);
@@ -225,6 +234,7 @@ closeSelf();
 useEffect(() => {
 return () => {
 releaseSwipeRow(closeSelf);
+if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
 };
 }, [closeSelf]);
 
@@ -256,11 +266,16 @@ if (g.lock === "pending") {
 if (Math.abs(dx) < SWIPE_LOCK_PX && Math.abs(dy) < SWIPE_LOCK_PX) return;
 g.lock = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
 if (g.lock === "vertical") return;
+event.currentTarget.setPointerCapture(event.pointerId);
 setDragging(true);
 claimSwipeRow(closeSelf);
 }
 const now = performance.now();
-if (now > g.lastTime) g.velocity = (event.clientX - g.lastX) / (now - g.lastTime);
+if (now > g.lastTime) {
+const instant = (event.clientX - g.lastX) / (now - g.lastTime);
+/* 速度指数平滑：0.6 旧值 + 0.4 瞬时值（豆包物理）。 */
+g.velocity = g.velocity === 0 ? instant : g.velocity * 0.6 + instant * 0.4;
+}
 g.lastX = event.clientX; g.lastTime = now;
 let next = g.startOffset + dx;
 const limit = fullSwipe ? -g.rowWidth : -g.actionsWidth;
@@ -268,7 +283,7 @@ if (next < limit) next = limit + (next - limit) * SWIPE_RUBBER_FACTOR;
 if (next > 0) next = next * SWIPE_RUBBER_FACTOR;
 g.currentOffset = next;
 g.moved = Math.abs(dx) > SWIPE_CLICK_GUARD_PX;
-g.armed = fullSwipe && -next > Math.max(g.actionsWidth + SWIPE_FULL_EXTRA_PX, g.rowWidth * SWIPE_FULL_RATIO);
+g.armed = fullSwipe && -next > fullSwipeThreshold(g.actionsWidth, g.rowWidth);
 setFullSwipeArmed(g.armed);
 setOffsetX(next);
 },
@@ -283,12 +298,26 @@ gestureRef.current = null;
 setDragging(false);
 setFullSwipeArmed(false);
 if (g.moved) didSwipeRef.current = true;
+/* 停顿超过 80ms 再松手，速度视为 0（豆包物理）。 */
+const velocity = performance.now() - g.lastTime > SWIPE_PAUSE_RESET_MS ? 0 : g.velocity;
 if (!cancelled && g.armed) {
+/* 全滑：先播退出动画，reset 定时器到点复位后才回调（豆包物理）。 */
+setExiting(true);
+setOffsetX(-Math.max(g.rowWidth, g.actionsWidth, 1));
+if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
+exitTimerRef.current = window.setTimeout(() => {
+exitTimerRef.current = null;
 closeSelf();
 fullSwipeCbRef.current?.();
+}, SWIPE_EXIT_MS);
 return;
 }
-const shouldOpen = !cancelled && (g.velocity < -SWIPE_VELOCITY_THRESHOLD || -g.currentOffset > g.actionsWidth / 2);
+/* 右滑轻扫（正速度）直接关闭已展开行（豆包物理）。 */
+if (!cancelled && velocity > SWIPE_VELOCITY_THRESHOLD) {
+closeSelf();
+return;
+}
+const shouldOpen = !cancelled && (velocity < -SWIPE_VELOCITY_THRESHOLD || -g.currentOffset > g.actionsWidth / 2);
 if (shouldOpen) openTo(g.actionsWidth);
 else closeSelf();
 },
@@ -335,6 +364,7 @@ offsetX,
 dragging,
 isOpen,
 fullSwipeArmed,
+exiting,
 baseActionsWidth: baseActionsWidthRef.current,
 closeSelf,
 onPointerDown,
@@ -413,22 +443,25 @@ title,
 subtitle,
 value,
 icon,
-iconBackground,
 accessory = "none",
 trailing,
-height,
 variant = "value",
 destructive = false,
 disabled = false,
 onClick,
 className,
-swipeActions,
-fullSwipe = false,
+swipe: swipeConfig,
 }: ListRowProps) {
-const resolvedHeight: ListRowHeight =
-height ?? (subtitle != null ? "tall" : "regular");
+const resolvedHeight = subtitle != null ? "tall" : "regular";
 const interactive = onClick != null && !disabled;
-const actions = swipeActions ?? [];
+const actions = swipeConfig?.actions ?? [];
+const fullSwipe = swipeConfig?.fullSwipe ?? false;
+/* icon 配置对象拆解：{ content, background }，普通节点直接用。 */
+const iconNode =
+icon != null && typeof icon === "object" && !Array.isArray(icon) && !isValidElement(icon) && "content" in icon
+? (icon as { content: ReactNode; background?: string })
+: null;
+const iconContent = iconNode ? iconNode.content : (icon as ReactNode);
 const hasSwipe = !disabled && actions.length > 0;
 
 // 全滑目标：优先取 destructive 操作，否则取首项
@@ -460,7 +493,7 @@ const rowClasses = [
 "ad-list-row",
 `ad-list-row--${variant}`,
 `ad-list-row--${resolvedHeight}`,
-icon != null ? "ad-list-row--has-icon" : null,
+iconContent != null ? "ad-list-row--has-icon" : null,
 destructive ? "ad-list-row--destructive" : null,
 disabled ? "ad-list-row--disabled" : null,
 interactive ? "ad-list-row--interactive" : null,
@@ -469,30 +502,21 @@ interactive ? "ad-list-row--interactive" : null,
 .filter(Boolean)
 .join(" ");
 
-const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-if (!interactive) return;
-if (event.key === "Enter" || event.key === " ") {
-event.preventDefault();
-onClick?.();
-}
-};
-
 const iconStyle: CSSProperties | undefined =
-iconBackground != null ? { background: iconBackground } : undefined;
+iconNode?.background != null ? { background: iconNode.background } : undefined;
 
 const rowNode = (
 <div
 className={rowClasses}
 onClick={interactive ? onClick : undefined}
-onKeyDown={onClick != null ? handleKeyDown : undefined}
 >
 {variant === "button" ? (
 <span className="ad-list-row__button-title">{title}</span>
 ) : (
 <>
-{icon != null && (
+{iconContent != null && (
 <span className="ad-list-row__icon" style={iconStyle}>
-{icon}
+{iconContent}
 </span>
 )}
 <span className="ad-list-row__text">
@@ -550,6 +574,7 @@ transform: `translate3d(${swipe.offsetX}px, 0, 0)`,
 const contentClasses = [
 "ad-list-row-swipe__content",
 swipe.dragging ? "ad-list-row-swipe__content--dragging" : null,
+swipe.exiting ? "ad-list-row-swipe__content--exiting" : null,
 ]
 .filter(Boolean)
 .join(" ");
@@ -602,6 +627,7 @@ onPointerDown={swipe.onPointerDown}
 onPointerMove={swipe.onPointerMove}
 onPointerUp={swipe.onPointerUp}
 onPointerCancel={swipe.onPointerCancel}
+onLostPointerCapture={swipe.onLostPointerCapture}
 onClickCapture={swipe.onClickCapture}
 >
 {rowNode}

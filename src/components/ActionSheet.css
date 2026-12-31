@@ -25,7 +25,8 @@
   margin-bottom: max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 8px; /* Actions 间距8 读数 */
+  gap: 8px;
+  /* Actions 间距8 读数 */
   animation: ad-actionsheet-in 0.35s cubic-bezier(0.32, 0.72, 0.35, 1);
 }
 
@@ -79,21 +80,18 @@
   background: var(--ad-tertiary-fill);
   color: var(--ad-label);
 }
-.ad-actionsheet-header + .ad-actionsheet-row,
-.ad-actionsheet-row + .ad-actionsheet-row {
+
+.ad-actionsheet-header + .ad-actionsheet-row, .ad-actionsheet-row + .ad-actionsheet-row {
   margin-top: 10px;
 }
 
-.ad-actionsheet-row:active,
-.ad-actionsheet-cancel:active {
+.ad-actionsheet-row:active, .ad-actionsheet-cancel:active {
   background: var(--ad-fill);
 }
 
 .ad-actionsheet-row-emphasis {
   /* Kit Primary action: Glass Prominent tint (white 67% over tint). */
-  background:
-    linear-gradient(rgb(255 255 255 / 0.67), rgb(255 255 255 / 0.67)),
-    linear-gradient(var(--ad-tint), var(--ad-tint));
+  background: linear-gradient(rgb(255 255 255 / 0.67), rgb(255 255 255 / 0.67)), linear-gradient(var(--ad-tint), var(--ad-tint));
   background-blend-mode: overlay, normal;
   color: var(--ad-on-tint);
   font-weight: 600;
@@ -107,7 +105,7 @@
 
 .ad-actionsheet-cancel {
   /* Kit: Cancel is a Secondary row (Medium 17, label on gray capsule),
-     not semibold and not a separate card. */
+       not semibold and not a separate card. */
   min-height: 48px;
   padding: 13px 16px;
   font: 500 17px/22px var(--ad-font);
@@ -116,9 +114,9 @@
   text-align: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-.ad-actionsheet-cancel.ad-actionsheet-card {
-  padding: 13px 16px;
+  &.ad-actionsheet-card {
+    padding: 13px 16px;
+  }
 }
 
 @keyframes ad-actionsheet-fade {
@@ -130,8 +128,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-actionsheet-scrim,
-  .ad-actionsheet {
+  .ad-actionsheet-scrim, .ad-actionsheet {
     animation: none;
   }
 }

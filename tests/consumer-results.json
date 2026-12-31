@@ -1,0 +1,27 @@
+[
+  {
+    "name": "main entry Button-only bundle small",
+    "pass": true,
+    "extra": "raw=2777 gzip=1312"
+  },
+  {
+    "name": "main entry Button-only excludes Sheet/Alert/Keyboard",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "button entry exists",
+    "pass": true,
+    "extra": ""
+  },
+  {
+    "name": "button entry bundle small",
+    "pass": true,
+    "extra": "raw=2688 gzip=1275"
+  },
+  {
+    "name": "button entry excludes Sheet/Alert",
+    "pass": true,
+    "extra": ""
+  }
+]

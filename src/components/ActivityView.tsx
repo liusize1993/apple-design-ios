@@ -8,7 +8,7 @@
  * `separator: true` ends the current card and starts a new one.
  */
 import type { ReactNode } from "react";
-import { Sheet, type SheetDetent } from "./Sheet";
+import { Sheet } from "./Sheet";
 import type { MenuItem } from "./Menu";
 import "./ActivityView.css";
 
@@ -36,8 +36,10 @@ export interface ActivityViewProps {
   apps?: ActivityApp[];
   /** Action rows, same item shape as Menu; `separator` splits cards. */
   actions?: MenuItem[];
-  /** Detent shown first. Default `medium`. */
-  initialDetent?: SheetDetent;
+  /** 形态：kit Card - Half Height / Card - Full Height。默认 halfHeight。 */
+  variant?: "halfHeight" | "fullHeight";
+  /** 标题下副标题（kit Headers Title + Subtitle）。 */
+  subtitle?: ReactNode;
   /** Extra class on the sheet card. */
   className?: string;
   /**
@@ -55,7 +57,8 @@ export function ActivityView({
   title,
   apps = [],
   actions = [],
-  initialDetent = "medium",
+  variant = "halfHeight",
+  subtitle,
   className,
   container,
 }: ActivityViewProps) {
@@ -75,9 +78,8 @@ export function ActivityView({
     <Sheet
       open={open}
       onClose={onClose}
-      detents={["medium", "large"]}
-      initialDetent={initialDetent}
-      title={title}
+      detents={{ values: ["medium", "large"], initial: variant === "fullHeight" ? "large" : "medium" }}
+      title={subtitle != null ? <span className="ad-activityview-header"><span>{title}</span><span className="ad-activityview-subtitle">{subtitle}</span></span> : title}
       className={className}
       container={container}
     >
@@ -135,7 +137,7 @@ export function ActivityView({
                   }}
                 >
                   {item.icon != null && (
-                    <span className="ad-activityview-row-icon" aria-hidden="true">
+                    <span className="ad-activityview-row-icon">
                       {item.icon}
                     </span>
                   )}

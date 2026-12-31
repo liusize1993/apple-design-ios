@@ -27,8 +27,8 @@ export function Checkbox({ checked, defaultChecked = false, onChange, disabled =
         disabled={disabled}
         onChange={(event) => { setInner(event.target.checked); onChange?.(event.target.checked); }}
       />
-      <span className="ad-checkbox__circle" aria-hidden="true">
-        <svg className="ad-checkbox__mark" viewBox="0 0 24 24" focusable="false">
+      <span className="ad-checkbox__circle">
+        <svg className="ad-checkbox__mark" viewBox="0 0 24 24">
           <path
             d="M5.5 12.5l4 4 9-9"
             fill="none"

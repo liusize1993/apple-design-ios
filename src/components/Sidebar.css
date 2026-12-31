@@ -82,15 +82,13 @@
   box-sizing: border-box;
   cursor: pointer;
   color: var(--ad-label);
-}
-
-.ad-sidebar-item.is-selected {
-  background: var(--ad-sidebar-selection);
-}
-
-.ad-sidebar-item.is-disabled {
-  opacity: 0.35;
-  cursor: default;
+  &.is-selected {
+    background: var(--ad-sidebar-selection);
+  }
+  &.is-disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
 }
 
 .ad-sidebar-item--level-1 {
@@ -132,8 +130,8 @@
   gap: 2px;
 }
 
-/* 备注: 行尾开关，按钮命中区 52x44，轨道 46x28 */
 .ad-sidebar-switch {
+  /* 备注: 行尾开关，按钮命中区 52x44，轨道 46x28 */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -145,10 +143,9 @@
   cursor: pointer;
   flex-shrink: 0;
   box-sizing: border-box;
-}
-
-.ad-sidebar-switch:disabled {
-  cursor: default;
+  &:disabled {
+    cursor: default;
+  }
 }
 
 .ad-sidebar-switch__track {
@@ -177,4 +174,11 @@
 
 .ad-sidebar-switch.is-on .ad-sidebar-switch__knob {
   inset-inline-start: 21px;
+}
+
+/* Floating Window：圆角复用 Sheet medium 34，边框全周；Fullscreen 通栏无圆角。 */
+.ad-sidebar--floating {
+  border: 1px solid var(--ad-separator);
+  border-radius: 34px;
+  overflow: hidden;
 }

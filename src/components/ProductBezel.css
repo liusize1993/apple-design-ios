@@ -17,18 +17,17 @@
   aspect-ratio: 450 / 920;
   border-radius: 16cqw;
   background: linear-gradient(135deg, #f4f4f6, #c9ccd1 30%, #e8e9ec 55%, #a9adb5 80%, #dfe1e5);
-  box-shadow:
-    inset 0 0 0 0.35cqw rgb(255 255 255 / 0.65),
-    inset 0 0 0 1.1cqw rgb(0 0 0 / 0.14),
-    0 18px 44px rgb(0 0 0 / 0.22);
+  box-shadow: inset 0 0 0 0.35cqw rgb(255 255 255 / 0.65), inset 0 0 0 1.1cqw rgb(0 0 0 / 0.14), 0 18px 44px rgb(0 0 0 / 0.22);
 }
 
 .ad-productbezel--black .ad-productbezel__frame {
   background: linear-gradient(135deg, #55565a, #232325 30%, #3d3e42 55%, #141415 80%, #2c2d30);
 }
+
 .ad-productbezel--glacier .ad-productbezel__frame {
   background: linear-gradient(135deg, #eef6fa, #b9d2e0 30%, #dcecf3 55%, #93b4c6 80%, #c9dde8);
 }
+
 .ad-productbezel--burgundy .ad-productbezel__frame {
   background: linear-gradient(135deg, #8c2438, #4a0f1d 30%, #6e1829 55%, #330a14 80%, #571222);
 }
@@ -86,7 +85,91 @@
   border-radius: 999px;
   background: linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.35), rgb(0 0 0 / 0.28));
 }
-.ad-productbezel__button--action { left: -0.55%; top: 15.5%; height: 3.4%; }
-.ad-productbezel__button--volume-up { left: -0.55%; top: 20.5%; height: 6.2%; }
-.ad-productbezel__button--volume-down { left: -0.55%; top: 27.8%; height: 6.2%; }
-.ad-productbezel__button--power { right: -0.55%; top: 21.5%; height: 9.6%; }
+
+.ad-productbezel__button--action {
+  left: -0.55%;
+  top: 15.5%;
+  height: 3.4%;
+}
+
+.ad-productbezel__button--volume-up {
+  left: -0.55%;
+  top: 20.5%;
+  height: 6.2%;
+}
+
+.ad-productbezel__button--volume-down {
+  left: -0.55%;
+  top: 27.8%;
+  height: 6.2%;
+}
+
+.ad-productbezel__button--power {
+  right: -0.55%;
+  top: 21.5%;
+  height: 9.6%;
+}
+
+.ad-productbezel--iPhone18ProMax {
+  /* 设备形态：宽高比逐字取 kit 母版帧（屏幕符号尺寸），机身边框比例沿用 iPhone 18 Pro 读数。 */
+  max-width: 440px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 440 / 956;
+  }
+}
+
+.ad-productbezel--iPhoneAir {
+  max-width: 420px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 420 / 912;
+  }
+}
+
+.ad-productbezel--iPhoneDuoInnerPortrait {
+  max-width: 669px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 669 / 951;
+  }
+}
+
+.ad-productbezel--iPhoneDuoInnerLandscape {
+  max-width: 951px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 951 / 669;
+  }
+}
+
+.ad-productbezel--iPhoneDuoOuterPortrait {
+  max-width: 466px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 466 / 678;
+  }
+}
+
+.ad-productbezel--iPhoneDuoOuterLandscape {
+  max-width: 678px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 678 / 466;
+  }
+}
+
+.ad-productbezel--iPadMiniLandscape {
+  max-width: 1133px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 1133 / 744;
+  }
+}
+
+.ad-productbezel--iPadPro11Landscape {
+  max-width: 1210px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 1210 / 834;
+  }
+}
+
+.ad-productbezel--iPadPro13Landscape {
+  max-width: 1376px;
+  & .ad-productbezel__frame {
+    aspect-ratio: 1376 / 1034;
+  }
+}

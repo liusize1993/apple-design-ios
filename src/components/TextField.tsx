@@ -9,33 +9,10 @@ import "./TextField.css";
 /** Background style of a {@link TextField}. */
 export type TextFieldStyle = "filled" | "plain";
 
-/** Props for {@link TextField}. */
-export interface TextFieldProps {
-  /**
-   * `"filled"` (default) sits on a tertiary-fill background;
-   * `"plain"` has no background, for use inside a grouped white card.
-   */
-  variant?: TextFieldStyle;
-  /** Leading label inside the field, e.g. 名称 in a form row. */
-  label?: ReactNode;
-  /** Placeholder shown while empty, in the placeholder color. */
-  placeholder?: string;
-  /** Controlled value. Omit for uncontrolled use with `defaultValue`. */
-  value?: string;
-  /** Initial value when uncontrolled. */
-  defaultValue?: string;
-  /** Called with the new text on every change, including clear. */
-  onChange?: (value: string) => void;
+/** 原生 input 属性组（合并为一个对象 prop，守 12 prop 上限）。 */
+export interface TextFieldInput {
   /** Input type, e.g. `"text"`, `"password"`, `"email"`, `"tel"`, `"number"`. */
   type?: string;
-  /** Grays the field out and blocks editing. */
-  disabled?: boolean;
-  /** Shows a gray clear button while the field has text. */
-  clearButton?: boolean;
-  /** Icon node rendered before the input, in secondary label color. */
-  leadingIcon?: ReactNode;
-  /** Focuses the input on mount. */
-  autoFocus?: boolean;
   /** Form field name. */
   name?: string;
   /** Autocomplete hint passed to the input. */
@@ -44,14 +21,34 @@ export interface TextFieldProps {
   inputMode?: "none" | "text" | "decimal" | "numeric" | "tel" | "search" | "email" | "url";
   /** Maximum character count. */
   maxLength?: number;
-  /** Called when the input gains focus. */
-  onFocus?: () => void;
-  /** Called when the input loses focus. */
-  onBlur?: () => void;
+  /** Focuses the input on mount. */
+  autoFocus?: boolean;
+}
+
+/** Props for {@link TextField}. */
+export interface TextFieldProps {
+  /** `"filled"` sits on a tertiary-fill background; `"plain"` (default) has no background. */
+  variant?: TextFieldStyle;
+  /** Leading label inside the field. */
+  label?: ReactNode;
+  /** Placeholder shown while empty. */
+  placeholder?: string;
+  /** Controlled value. Omit for uncontrolled use with `defaultValue`. */
+  value?: string;
+  /** Initial value when uncontrolled. */
+  defaultValue?: string;
+  /** Called with the new text on every change, including clear. */
+  onChange?: (value: string) => void;
+  /** Grays the field out and blocks editing. */
+  disabled?: boolean;
+  /** Shows a gray clear button while the field has text. */
+  clearButton?: boolean;
+  /** Icon node rendered before the input. */
+  leadingIcon?: ReactNode;
+  /** 原生 input 属性组：type/name/autoComplete/inputMode/maxLength/autoFocus。 */
+  input?: TextFieldInput;
   /** Called when Enter is pressed. */
   onSubmit?: (value: string) => void;
-  /** Accessible label for the input. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
@@ -64,23 +61,24 @@ export function TextField({
   value,
   defaultValue,
   onChange,
-  type = "text",
   disabled = false,
   clearButton = false,
   leadingIcon,
-  autoFocus = false,
-  name,
-  autoComplete,
-  inputMode,
-  maxLength,
-  onFocus,
-  onBlur,
+  input,
   onSubmit,
-  "aria-label": ariaLabel,
   className,
 }: TextFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
+  /* 键盘避让：visualViewport 缩小后把聚焦输入框滚入可见区（局部更新，不触发整页重渲染）。 */
+  const keepAboveKeyboard = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => {
+      inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    vv.addEventListener("resize", onResize, { once: true });
+  };
   const text = value ?? innerValue;
 
   const setText = (next: string) => {
@@ -101,26 +99,24 @@ export function TextField({
     <div className={classes}>
       {label != null && <span className="ad-text-field__label">{label}</span>}
       {leadingIcon != null && (
-        <span className="ad-text-field__leading-icon" aria-hidden="true">
+        <span className="ad-text-field__leading-icon">
           {leadingIcon}
         </span>
       )}
       <input
         ref={inputRef}
         className="ad-text-field__input"
-        type={type}
+        type={input?.type ?? "text"}
         value={text}
         placeholder={placeholder}
         disabled={disabled}
-        autoFocus={autoFocus}
-        name={name}
-        autoComplete={autoComplete}
-        inputMode={inputMode}
-        maxLength={maxLength}
-        aria-label={ariaLabel}
+        autoFocus={input?.autoFocus}
+        name={input?.name}
+        autoComplete={input?.autoComplete}
+        inputMode={input?.inputMode}
+        maxLength={input?.maxLength}
         onChange={(event) => setText(event.target.value)}
-        onFocus={onFocus}
-        onBlur={onBlur}
+        onFocus={keepAboveKeyboard}
         onKeyDown={(event) => {
           if (event.key === "Enter") onSubmit?.(text);
         }}
@@ -129,14 +125,13 @@ export function TextField({
         <button
           type="button"
           className="ad-text-field__clear"
-          aria-label="Clear"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             setText("");
             inputRef.current?.focus();
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
             <path
               d="M7 7l6 6m0-6l-6 6"

@@ -40,9 +40,11 @@
 .ad-datetime__button--date {
   min-width: 120px;
 }
+
 .ad-datetime__button--time {
   min-width: 90px;
 }
+
 .ad-datetime__button--selected {
   color: var(--ad-blue);
 }
@@ -79,20 +81,19 @@
   display: flex;
   justify-content: space-between;
   width: 56px;
-}
-
-.ad-datetime__arrows button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #1a1a1a;
-  cursor: pointer;
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #1a1a1a;
+    cursor: pointer;
+  }
 }
 
 /* 月份区 */
@@ -129,11 +130,10 @@
   color: inherit;
   font: 400 20px/38px var(--ad-font);
   cursor: pointer;
-}
-
-/* 38 圆落在 44 行高内 */
-.ad-datetime__day:not(.ad-datetime__day--empty) {
-  background-clip: padding-box;
+  /* 38 圆落在 44 行高内 */
+  &:not(.ad-datetime__day--empty) {
+    background-clip: padding-box;
+  }
 }
 
 .ad-datetime__day--today {
@@ -177,8 +177,8 @@
   gap: 10px;
 }
 
-/* 时间框 67×36：时 22、冒号 5、分 22 */
 .ad-datetime__time-field {
+  /* 时间框 67×36：时 22、冒号 5、分 22 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,27 +187,25 @@
   border-radius: 8px;
   background: rgb(118 118 128 / 0.12);
   font: 400 17px/22px var(--ad-font);
+  & input {
+    width: 22px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    outline: none;
+  }
+  & span {
+    width: 5px;
+    text-align: center;
+  }
 }
 
-.ad-datetime__time-field input {
-  width: 22px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-  outline: none;
-}
-
-.ad-datetime__time-field span {
-  width: 5px;
-  text-align: center;
-}
-
-/* AM/PM 100×36，选项 44×28、左右内边距 6 */
 .ad-datetime__ampm {
+  /* AM/PM 100×36，选项 44×28、左右内边距 6 */
   display: flex;
   align-items: center;
   gap: 2px;
@@ -217,73 +215,70 @@
   box-sizing: border-box;
   border-radius: 8px;
   background: rgb(118 118 128 / 0.12);
+  & button {
+    flex: 1 1 0;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font: 500 14px/18px var(--ad-font);
+    cursor: pointer;
+  }
+  & button.ad-datetime__ampm--active {
+    background: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 2px 20px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  }
 }
 
-.ad-datetime__ampm button {
-  flex: 1 1 0;
-  height: 28px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: inherit;
-  font: 500 14px/18px var(--ad-font);
-  cursor: pointer;
-}
-
-.ad-datetime__ampm button.ad-datetime__ampm--active {
-  background: #ffffff;
-  font-weight: 600;
-  box-shadow: 0 2px 20px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.04);
-}
-
-.ad-datetime button:focus-visible,
-.ad-datetime__time-field:focus-within {
-  outline: 2px solid var(--ad-tint);
-  outline-offset: 1px;
-}
-
-/* 深色：选中白底黑字、AM/PM 选中 #6c6c71、填充 #767680@0.24（Dark 读数） */
-[data-ad-appearance="dark"] .ad-datetime__day--selected {
-  background: #ffffff;
-  color: #000000;
-}
-[data-ad-appearance="dark"] .ad-datetime__day--today.ad-datetime__day--selected {
-  background: var(--ad-blue);
-  color: #ffffff;
-}
-[data-ad-appearance="dark"] .ad-datetime__arrows button {
-  color: #ededed;
-}
-[data-ad-appearance="dark"] .ad-datetime__button,
-[data-ad-appearance="dark"] .ad-datetime__time-field,
-[data-ad-appearance="dark"] .ad-datetime__ampm {
-  background: rgb(118 118 128 / 0.24);
-}
-[data-ad-appearance="dark"] .ad-datetime__ampm button.ad-datetime__ampm--active {
-  background: #6c6c71;
-  color: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-datetime__day--selected {
+[data-ad-appearance="dark"] {
+  /* 深色：选中白底黑字、AM/PM 选中 #6c6c71、填充 #767680@0.24（Dark 读数） */
+  & .ad-datetime__day--selected {
     background: #ffffff;
     color: #000000;
   }
-  [data-ad-appearance="auto"] .ad-datetime__day--today.ad-datetime__day--selected {
+  & .ad-datetime__day--today.ad-datetime__day--selected {
     background: var(--ad-blue);
     color: #ffffff;
   }
-  [data-ad-appearance="auto"] .ad-datetime__arrows button {
+  & .ad-datetime__arrows button {
     color: #ededed;
   }
-  [data-ad-appearance="auto"] .ad-datetime__button,
-  [data-ad-appearance="auto"] .ad-datetime__time-field,
-  [data-ad-appearance="auto"] .ad-datetime__ampm {
+  & .ad-datetime__button, & .ad-datetime__time-field, & .ad-datetime__ampm {
     background: rgb(118 118 128 / 0.24);
   }
-  [data-ad-appearance="auto"] .ad-datetime__ampm button.ad-datetime__ampm--active {
+  & .ad-datetime__ampm button.ad-datetime__ampm--active {
     background: #6c6c71;
     color: #ffffff;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] {
+    & .ad-datetime__day--selected {
+      background: #ffffff;
+      color: #000000;
+    }
+    & .ad-datetime__day--today.ad-datetime__day--selected {
+      background: var(--ad-blue);
+      color: #ffffff;
+    }
+    & .ad-datetime__arrows button {
+      color: #ededed;
+    }
+    & .ad-datetime__button, & .ad-datetime__time-field, & .ad-datetime__ampm {
+      background: rgb(118 118 128 / 0.24);
+    }
+    & .ad-datetime__ampm button.ad-datetime__ampm--active {
+      background: #6c6c71;
+      color: #ffffff;
+    }
+  }
+}
+
+/* Wheel 三列等宽排布，行高沿用 Picker 34。 */
+.ad-datetime__wheel { display: flex; }
+.ad-datetime__wheel > * { flex: 1 1 0; min-width: 0; }

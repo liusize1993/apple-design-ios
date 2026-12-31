@@ -106,7 +106,6 @@ export function Notification({
   return createPortal(
     <div
       className={`ad-notification ad-glass${className ? ` ${className}` : ""}`}
-      role="alert"
       style={{
         transform: dragY ? `translateY(${dragY}px)` : undefined,
         transition: drag.current

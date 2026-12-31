@@ -11,4 +11,10 @@ export default () => (
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
-| "aria-label" | 否 | `string` |
+| count | 是 | `number` |
+| value | 是 | `number` |
+| onChange | 否 | `(index: number) => void` |
+| tint | 否 | `string` |
+| background | 否 | `boolean` |
+| className | 否 | `string` |
+| style | 否 | `CSSProperties` |

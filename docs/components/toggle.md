@@ -4,8 +4,8 @@
 import { Toggle } from "@liusize1993/apple-design-ios";
 export default () => (
   <div style={{ display: "flex", gap: 16 }}>
-    <Toggle defaultChecked aria-label="Toggles" />
-    <Toggle aria-label="Toggles" />
+    <Toggle defaultChecked />
+    <Toggle />
   </div>
 );
 ```
@@ -14,4 +14,9 @@ export default () => (
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
-| "aria-label" | 否 | `string` |
+| checked | 否 | `boolean` |
+| defaultChecked | 否 | `boolean` |
+| onChange | 否 | `(checked: boolean) => void` |
+| disabled | 否 | `boolean` |
+| className | 否 | `string` |
+| style | 否 | `CSSProperties` |

@@ -12,8 +12,6 @@ export interface PageControlProps {
   tint?: string;
   /** 显示 kit Background 变体的 Ultrathin 胶囊底（高 24、r12）。 */
   background?: boolean;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -34,7 +32,6 @@ export function PageControl({
   background = false,
   className,
   style,
-  ...rest
 }: PageControlProps) {
   if (count <= 1) return null;
 
@@ -46,8 +43,7 @@ export function PageControl({
     .filter(Boolean)
     .join(" ");
 
-  // Kit 8+ masters show a 9-dot window; edge dots shrink to 6/4
-  // on the side where more pages exist beyond the window.
+  // kit 8+ 母版显示 9 点窗口；窗口外还有页的一侧边缘点缩为 6/4。
   const windowSize = Math.min(count, 9);
   const start = Math.min(
     Math.max(value - Math.floor(windowSize / 2), 0),
@@ -61,12 +57,7 @@ export function PageControl({
   };
 
   return (
-    <div
-      className={classes}
-      style={mergedStyle}
-      role="tablist"
-      aria-label={rest["aria-label"]}
-    >
+    <div className={classes} style={mergedStyle}>
       {visible.map((index, position) => {
         const current = index === value;
         const fromStart = position;
@@ -92,14 +83,11 @@ export function PageControl({
           <button
             key={index}
             type="button"
-            role="tab"
-            aria-selected={current}
-            aria-label={`Page ${index + 1} of ${count}`}
             className={dotClasses}
             disabled={!onChange}
             onClick={() => onChange?.(index)}
           >
-            <span className="ad-page-control__pip" aria-hidden="true" />
+            <span className="ad-page-control__pip" />
           </button>
         );
       })}

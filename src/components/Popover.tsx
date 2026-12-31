@@ -26,6 +26,14 @@ export interface PopoverAnchorRect {
   height: number;
 }
 
+/** 箭头位置，逐字对应 kit Popovers 12 个母版（Bottom/Top/Leading/Trailing × Leading/Middle/Trailing 或 Top/Middle/Bottom）；auto 按空间翻转。 */
+export type PopoverVariant =
+  | "auto"
+  | "bottomLeading" | "bottomMiddle" | "bottomTrailing"
+  | "topLeading" | "topMiddle" | "topTrailing"
+  | "leadingTop" | "leadingMiddle" | "leadingBottom"
+  | "trailingTop" | "trailingMiddle" | "trailingBottom";
+
 /** Props for {@link Popover}. */
 export interface PopoverProps {
   /** Popover content. */
@@ -43,6 +51,8 @@ export interface PopoverProps {
   anchorRect?: PopoverAnchorRect;
   /** Card width. Default 320. */
   width?: number;
+  /** 箭头位置形态，默认 auto。 */
+  variant?: PopoverVariant;
   /** Whether tapping outside dismisses. Default `true`. */
   maskClosable?: boolean;
   /** Extra class on the card. */
@@ -60,7 +70,10 @@ interface Placement {
   left: number;
   /** Arrow center offset from the card's left edge. */
   arrowLeft: number;
+  /** Arrow center offset from the card's top edge（左右侧箭头用）。 */
+  arrowTop: number;
   above: boolean;
+  side: "bottom" | "top" | "leading" | "trailing";
 }
 
 /** Anchored popover presented in a portal on `document.body`. */
@@ -71,6 +84,7 @@ export function Popover({
   onClose,
   anchorRect,
   width: widthProp = 320,
+  variant = "auto",
   maskClosable = true,
   className,
   container,
@@ -96,21 +110,66 @@ export function Popover({
       anchorRect ?? triggerRef.current?.getBoundingClientRect() ?? null;
     if (!rect) return;
     const cardHeight = cardRef.current?.offsetHeight ?? 200;
+    const anchorCenterX = rect.left + rect.width / 2;
+    const anchorCenterY = rect.top + rect.height / 2;
+    const clampX = (x: number) =>
+      Math.max(8, Math.min(x, window.innerWidth - width - 8));
+    const clampY = (y: number) =>
+      Math.max(8, Math.min(y, window.innerHeight - cardHeight - 8));
+    if (variant !== "auto") {
+      const side = variant.startsWith("bottom")
+        ? "bottom"
+        : variant.startsWith("top")
+          ? "top"
+          : variant.startsWith("leading")
+            ? "leading"
+            : "trailing";
+      const align = variant.replace(/^(bottom|top|leading|trailing)/, "").toLowerCase();
+      let top = 0;
+      let left = 0;
+      if (side === "bottom" || side === "top") {
+        top = side === "bottom" ? rect.bottom + 14 : rect.top - 14 - cardHeight;
+        left = clampX(
+          align === "leading"
+            ? rect.left
+            : align === "trailing"
+              ? rect.right - width
+              : anchorCenterX - width / 2,
+        );
+      } else {
+        left = side === "leading" ? rect.left - 14 - width : rect.right + 14;
+        left = clampX(left);
+        top = clampY(
+          align === "top"
+            ? rect.top
+            : align === "bottom"
+              ? rect.bottom - cardHeight
+              : anchorCenterY - cardHeight / 2,
+        );
+      }
+      setPlacement({
+        top: clampY(top),
+        left,
+        arrowLeft: Math.max(24, Math.min(anchorCenterX - left, width - 24)),
+        arrowTop: Math.max(24, Math.min(anchorCenterY - clampY(top), cardHeight - 24)),
+        above: side === "top",
+        side,
+      });
+      return;
+    }
     const above =
       rect.bottom + 14 + cardHeight > window.innerHeight &&
       rect.top > cardHeight + 14;
-    const anchorCenter = rect.left + rect.width / 2;
-    const left = Math.max(
-      8,
-      Math.min(anchorCenter - width / 2, window.innerWidth - width - 8),
-    );
+    const left = clampX(anchorCenterX - width / 2);
     setPlacement({
       top: above ? rect.top - 14 - cardHeight : rect.bottom + 14,
       left,
-      arrowLeft: Math.max(24, Math.min(anchorCenter - left, width - 24)),
+      arrowLeft: Math.max(24, Math.min(anchorCenterX - left, width - 24)),
+      arrowTop: 0,
       above,
+      side: above ? "top" : "bottom",
     });
-  }, [anchorRect, width]);
+  }, [anchorRect, width, variant]);
 
   useEffect(() => {
     if (!open) return;
@@ -151,15 +210,13 @@ export function Popover({
           >
             <div
               ref={cardRef}
-              className={`ad-popover ad-glass${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
-              role="dialog"
+              className={`ad-popover ad-glass ad-popover--side-${placement.side}${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
               style={{ top: placement.top, left: placement.left, width }}
               onClick={(e) => e.stopPropagation()}
             >
               <div
                 className="ad-popover-arrow"
-                style={{ left: placement.arrowLeft }}
-                aria-hidden="true"
+                style={placement.side === "leading" || placement.side === "trailing" ? { top: placement.arrowTop } : { left: placement.arrowLeft }}
               />
               <div className="ad-popover-content">{children}</div>
             </div>

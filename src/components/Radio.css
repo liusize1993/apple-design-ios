@@ -1,5 +1,5 @@
-/* 备注: 24px 圆形，选中时 --ad-blue 描边加中心圆点 */
 .ad-radio {
+  /* 备注: 24px 圆形，选中时 --ad-blue 描边加中心圆点 */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -8,11 +8,10 @@
   color: var(--ad-label);
   font-size: 15px;
   box-sizing: border-box;
-}
-
-.ad-radio.is-disabled {
-  opacity: 0.4;
-  cursor: default;
+  &.is-disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
 }
 
 .ad-radio__input {
@@ -36,19 +35,18 @@
 
 .ad-radio.is-checked .ad-radio__circle {
   border-color: var(--ad-blue);
-}
-
-.ad-radio.is-checked .ad-radio__circle::after {
-  content: '';
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 12px;
-  block-size: 12px;
-  margin-block-start: -6px;
-  margin-inline-start: -6px;
-  border-radius: 50%;
-  background: var(--ad-blue);
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 12px;
+    block-size: 12px;
+    margin-block-start: -6px;
+    margin-inline-start: -6px;
+    border-radius: 50%;
+    background: var(--ad-blue);
+  }
 }
 
 .ad-radio__label {

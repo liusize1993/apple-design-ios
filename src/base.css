@@ -2,17 +2,16 @@
  * Base layer: font, text styles, Liquid Glass material utilities.
  * Components import their own CSS; this file is pulled in by index.ts.
  */
-/* MiSans online font from Xiaomi's official CDN, for devices without
-   SF/PingFang (Android, Windows). External import: bundlers keep the
-   URL as-is, the browser loads sliced woff2 on demand. Must stay first. */
-@import url("https://cdn-font.hyperos.mi.com/font/css?family=MiSans:400,500,600,700:Chinese_Simplify,Latin&display=swap");
+/* 备注: 不再 @import MiSans CDN——CDN 不可达时整站 CSS chunk 加载失败白屏。
+   字体栈仍命名 MiSans（见 tokens.css --ad-font）；需要在线字体的消费方/空间
+   自己在页面 <head> 声明字体 <link>，组件库不绑外部请求。 */
 @import "./tokens.primitives.css";
+
 @import "./tokens.semantic.css";
+
 @import "./tokens.css";
 
-.ad-root,
-[class^="ad-"],
-[class*=" ad-"] {
+.ad-root, [class^="ad-"], [class*=" ad-"] {
   box-sizing: border-box;
   font-family: var(--ad-font);
   -webkit-font-smoothing: antialiased;
@@ -20,17 +19,70 @@
 }
 
 /* Text styles (Figma Text Styles and Dynamic Type, Large size) */
-.ad-large-title { font: var(--ad-text-large-title); letter-spacing: 0.4px; color: var(--ad-label); }
-.ad-title1 { font: var(--ad-text-title1); letter-spacing: 0.38px; color: var(--ad-label); }
-.ad-title2 { font: var(--ad-text-title2); letter-spacing: -0.26px; color: var(--ad-label); }
-.ad-title3 { font: var(--ad-text-title3); letter-spacing: -0.45px; color: var(--ad-label); }
-.ad-headline { font: var(--ad-text-headline); letter-spacing: -0.43px; color: var(--ad-label); }
-.ad-body { font: var(--ad-text-body); letter-spacing: -0.43px; color: var(--ad-label); }
-.ad-callout { font: var(--ad-text-callout); letter-spacing: -0.32px; color: var(--ad-label); }
-.ad-subhead { font: var(--ad-text-subhead); letter-spacing: -0.24px; color: var(--ad-label); }
-.ad-footnote { font: var(--ad-text-footnote); letter-spacing: -0.08px; color: var(--ad-secondary-label); }
-.ad-caption1 { font: var(--ad-text-caption1); color: var(--ad-secondary-label); }
-.ad-caption2 { font: var(--ad-text-caption2); letter-spacing: 0.06px; color: var(--ad-secondary-label); }
+.ad-large-title {
+  font: var(--ad-text-large-title);
+  letter-spacing: 0.4px;
+  color: var(--ad-label);
+}
+
+.ad-title1 {
+  font: var(--ad-text-title1);
+  letter-spacing: 0.38px;
+  color: var(--ad-label);
+}
+
+.ad-title2 {
+  font: var(--ad-text-title2);
+  letter-spacing: -0.26px;
+  color: var(--ad-label);
+}
+
+.ad-title3 {
+  font: var(--ad-text-title3);
+  letter-spacing: -0.45px;
+  color: var(--ad-label);
+}
+
+.ad-headline {
+  font: var(--ad-text-headline);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+}
+
+.ad-body {
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+}
+
+.ad-callout {
+  font: var(--ad-text-callout);
+  letter-spacing: -0.32px;
+  color: var(--ad-label);
+}
+
+.ad-subhead {
+  font: var(--ad-text-subhead);
+  letter-spacing: -0.24px;
+  color: var(--ad-label);
+}
+
+.ad-footnote {
+  font: var(--ad-text-footnote);
+  letter-spacing: -0.08px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-caption1 {
+  font: var(--ad-text-caption1);
+  color: var(--ad-secondary-label);
+}
+
+.ad-caption2 {
+  font: var(--ad-text-caption2);
+  letter-spacing: 0.06px;
+  color: var(--ad-secondary-label);
+}
 
 /**
  * Liquid Glass — regular variant. Functional layer only (bars, floating
@@ -57,15 +109,36 @@
 }
 
 /* Standard materials, content-layer separation. */
-.ad-material-ultra-thin { background: var(--ad-material-ultra-thin); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate)); backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate)); }
-.ad-material-thin { background: var(--ad-material-thin); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate)); backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate)); }
-.ad-material-regular { background: var(--ad-material-regular); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate)); backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate)); }
-.ad-material-thick { background: var(--ad-material-thick); background-blend-mode: var(--ad-material-blend); -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate)); backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate)); }
+.ad-material-ultra-thin {
+  background: var(--ad-material-ultra-thin);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate));
+  backdrop-filter: blur(var(--ad-material-ultra-thin-blur)) saturate(var(--ad-material-ultra-thin-saturate));
+}
+
+.ad-material-thin {
+  background: var(--ad-material-thin);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate));
+  backdrop-filter: blur(var(--ad-material-thin-blur)) saturate(var(--ad-material-thin-saturate));
+}
+
+.ad-material-regular {
+  background: var(--ad-material-regular);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate));
+  backdrop-filter: blur(var(--ad-material-regular-blur)) saturate(var(--ad-material-regular-saturate));
+}
+
+.ad-material-thick {
+  background: var(--ad-material-thick);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+}
 
 @media (prefers-reduced-transparency: reduce) {
-  .ad-glass, .ad-glass-clear,
-  .ad-material-ultra-thin, .ad-material-thin,
-  .ad-material-regular, .ad-material-thick {
+  .ad-glass, .ad-glass-clear, .ad-material-ultra-thin, .ad-material-thin, .ad-material-regular, .ad-material-thick {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--ad-secondary-grouped-background);
@@ -81,7 +154,9 @@
    data-ad-form-factor="macos" on a wrapper — on <html>/<body> if
    portalled overlays (Sheet, Alert, Menu, Popover, Notification)
    should use macOS metrics too. Default is iOS at every width. */
-.ad-container { container-type: inline-size; }
+.ad-container {
+  container-type: inline-size;
+}
 
 /* 安全区变量：读系统 env()，非全屏浮层内用 .ad-no-safe-areas 重置，
    避免 Sheet/Popover 里重复吃刘海和底部横条（Konsta 同款做法）。 */
@@ -91,6 +166,7 @@
   --ad-safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --ad-safe-area-left: env(safe-area-inset-left, 0px);
 }
+
 .ad-no-safe-areas {
   --ad-safe-area-top: 0px;
   --ad-safe-area-right: 0px;
@@ -100,8 +176,7 @@
 
 /* Hairline 真细线：伪元素 + DPR 缩放，2x 屏 0.5px、3x 屏 0.33px。
    用法：元素加 .ad-hairline-bottom（或 -top），元素需 position:relative。 */
-.ad-hairline-top::before,
-.ad-hairline-bottom::after {
+.ad-hairline-top::before, .ad-hairline-bottom::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -109,18 +184,34 @@
   background: var(--ad-separator);
   pointer-events: none;
 }
-.ad-hairline-top::before { top: 0; transform-origin: top; }
-.ad-hairline-bottom::after { bottom: 0; transform-origin: bottom; }
-@media (min-resolution: 2dppx) {
-  .ad-hairline-top::before, .ad-hairline-bottom::after { transform: scaleY(0.5); }
+
+.ad-hairline-top::before {
+  top: 0;
+  transform-origin: top;
 }
+
+.ad-hairline-bottom::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+@media (min-resolution: 2dppx) {
+  .ad-hairline-top::before, .ad-hairline-bottom::after {
+    transform: scaleY(0.5);
+  }
+}
+
 @media (min-resolution: 3dppx) {
-  .ad-hairline-top::before, .ad-hairline-bottom::after { transform: scaleY(0.334); }
+  .ad-hairline-top::before, .ad-hairline-bottom::after {
+    transform: scaleY(0.334);
+  }
 }
 
 /* 统一按压反馈：按下变暗不缩放（iOS 按钮口径），松手回弹。
    组件各自的 :active 优先；新组件直接挂这个类。 */
 .ad-pressable {
   transition: opacity 120ms ease;
-  &:active { opacity: 0.6; }
+  &:active {
+    opacity: 0.6;
+  }
 }

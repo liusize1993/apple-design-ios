@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from "react";
 import type {
   CSSProperties,
-  KeyboardEvent,
   PointerEvent as ReactPointerEvent,
+  ReactNode,
 } from "react";
 import "./Slider.css";
 
@@ -15,16 +15,18 @@ export interface SliderProps {
   min?: number;
   /** 最大值，默认 1。 */
   max?: number;
-  /** 步长；不传为连续值，键盘方向键按 (max-min)/100 步进。 */
+  /** 步长；不传为连续值。 */
   step?: number;
-  /** 值变化回调（拖动中与键盘步进时都会触发）。 */
+  /** 值变化回调，拖动中触发，参数为新值。 */
   onChange?: (value: number) => void;
   /** 是否禁用。 */
   disabled?: boolean;
   /** 填充色，默认系统蓝 --ad-blue。 */
   tint?: string;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
+  /** 左端符号（kit Glyphs 变体）；传了即 Glyphs，不传为 No Glyphs。 */
+  leadingGlyph?: ReactNode;
+  /** 右端符号（kit Glyphs 变体）。 */
+  trailingGlyph?: ReactNode;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -46,8 +48,8 @@ function snap(v: number, min: number, max: number, step?: number): number {
  * 母版高 52、左右 margin 16；轨道 6 高 r3 Fills/Primary，填充 tint
  * 宽为 ratio×全宽；白色 37×24 胶囊滑块，行程 ratio×(宽-37)，
  * 按下变 57×38 玻璃 knob；轨道下方 9 个 4pt tick，填充覆盖处隐藏。
- * 指针拖动（pointer capture）+ 方向键/Home/End/PageUp/PageDown，
- * role=slider。
+ * Glyphs 变体在轨道两端各放一个符号（leadingGlyph/trailingGlyph）。
+ * 指针拖动（pointer capture）。
  */
 export function Slider({
   value,
@@ -58,9 +60,10 @@ export function Slider({
   onChange,
   disabled = false,
   tint,
+  leadingGlyph,
+  trailingGlyph,
   className,
   style,
-  ...rest
 }: SliderProps) {
   const [internal, setInternal] = useState(() =>
     snap(defaultValue ?? min, min, max, step),
@@ -100,40 +103,6 @@ export function Slider({
 
   const endDrag = () => setDragging(false);
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    const unit = step && step > 0 ? step : (max - min) / 100;
-    switch (event.key) {
-      case "ArrowRight":
-      case "ArrowUp":
-        event.preventDefault();
-        commit(current + unit);
-        break;
-      case "ArrowLeft":
-      case "ArrowDown":
-        event.preventDefault();
-        commit(current - unit);
-        break;
-      case "PageUp":
-        event.preventDefault();
-        commit(current + unit * 10);
-        break;
-      case "PageDown":
-        event.preventDefault();
-        commit(current - unit * 10);
-        break;
-      case "Home":
-        event.preventDefault();
-        commit(min);
-        break;
-      case "End":
-        event.preventDefault();
-        commit(max);
-        break;
-      default:
-        break;
-    }
-  };
 
   const classes = [
     "ad-slider",
@@ -149,22 +118,13 @@ export function Slider({
     ...style,
   };
 
-  return (
+  const control = (
     <div
-      role="slider"
-      aria-label={rest["aria-label"]}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuenow={current}
-      aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : 0}
-      className={classes}
-      style={mergedStyle}
+      className="ad-slider__control"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      onKeyDown={handleKeyDown}
     >
       <div className="ad-slider__track" ref={trackRef}>
         <div
@@ -174,8 +134,7 @@ export function Slider({
       </div>
       {Array.from({ length: 9 }, (_, i) => {
         const tickRatio = i / 8;
-        // Kit ticks sit at centers 18..352 on the 370-wide track and
-        // the ones under the filled portion are hidden.
+        // kit tick 中心在 370 宽轨道上为 18..352，填充覆盖到的隐藏。
         const center = `calc(18px + (100% - 36px) * ${tickRatio})`;
         const covered = tickRatio < ratio && ratio > 0;
         return (
@@ -183,7 +142,6 @@ export function Slider({
             key={i}
             className="ad-slider__tick"
             style={{ left: center, visibility: covered ? "hidden" : undefined }}
-            aria-hidden="true"
           />
         );
       })}
@@ -192,8 +150,19 @@ export function Slider({
         style={{
           left: `calc((100% - var(--ad-slider-thumb-w, 37px)) * ${ratio})`,
         }}
-        aria-hidden="true"
       />
+    </div>
+  );
+
+  return (
+    <div className={classes} style={mergedStyle}>
+      {leadingGlyph != null && (
+        <span className="ad-slider__glyph">{leadingGlyph}</span>
+      )}
+      {control}
+      {trailingGlyph != null && (
+        <span className="ad-slider__glyph">{trailingGlyph}</span>
+      )}
     </div>
   );
 }

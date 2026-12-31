@@ -39,10 +39,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
-}
-
-.ad-keyboard__suggestion + .ad-keyboard__suggestion {
-  border-inline-start: 1px solid rgb(0 0 0 / 0.22);
+  & + .ad-keyboard__suggestion {
+    border-inline-start: 1px solid rgb(0 0 0 / 0.22);
+  }
 }
 
 /* 键区 */
@@ -90,13 +89,6 @@
   background: rgb(255 255 255 / 0.35);
 }
 
-.ad-keyboard__key:focus-visible,
-.ad-keyboard__suggestion:focus-visible,
-.ad-keyboard__bottom-button:focus-visible {
-  outline: 2px solid var(--ad-tint);
-  outline-offset: 1px;
-}
-
 /* 底部 Emoji / Mic：78 高，图标左右内边距 32 */
 .ad-keyboard__bottom {
   display: flex;
@@ -121,34 +113,39 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 深色：底 #262626@0.90、键 #ededed@0.17、字 #ffffff（Dark Alpha 读数） */
-[data-ad-appearance="dark"] .ad-keyboard {
-  background: rgb(38 38 38 / 0.9);
-  color: #ffffff;
-}
-[data-ad-appearance="dark"] .ad-keyboard__key {
-  background: rgb(237 237 237 / 0.17);
-  box-shadow: none;
-}
-[data-ad-appearance="dark"] .ad-keyboard__key:active {
-  background: rgb(237 237 237 / 0.32);
-}
-[data-ad-appearance="dark"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
-  border-inline-start-color: rgb(255 255 255 / 0.22);
-}
-@media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-keyboard {
+[data-ad-appearance="dark"] {
+  /* 深色：底 #262626@0.90、键 #ededed@0.17、字 #ffffff（Dark Alpha 读数） */
+  & .ad-keyboard {
     background: rgb(38 38 38 / 0.9);
     color: #ffffff;
   }
-  [data-ad-appearance="auto"] .ad-keyboard__key {
+  & .ad-keyboard__key {
     background: rgb(237 237 237 / 0.17);
     box-shadow: none;
   }
-  [data-ad-appearance="auto"] .ad-keyboard__key:active {
+  & .ad-keyboard__key:active {
     background: rgb(237 237 237 / 0.32);
   }
-  [data-ad-appearance="auto"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
+  & .ad-keyboard__suggestion + .ad-keyboard__suggestion {
     border-inline-start-color: rgb(255 255 255 / 0.22);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] {
+    & .ad-keyboard {
+      background: rgb(38 38 38 / 0.9);
+      color: #ffffff;
+    }
+    & .ad-keyboard__key {
+      background: rgb(237 237 237 / 0.17);
+      box-shadow: none;
+    }
+    & .ad-keyboard__key:active {
+      background: rgb(237 237 237 / 0.32);
+    }
+    & .ad-keyboard__suggestion + .ad-keyboard__suggestion {
+      border-inline-start-color: rgb(255 255 255 / 0.22);
+    }
   }
 }

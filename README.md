@@ -15,6 +15,10 @@ import { Button, List, ListRow, TabBar } from "@liusize1993/apple-design-ios";
 import "@liusize1993/apple-design-ios/style.css";
 ```
 
+字体栈命名 MiSans，但组件库不 `@import` 在线字体（CDN 不可达会白屏）；
+无 SF/PingFang 的设备需要 MiSans 时，宿主页面自己在 `<head>` 声明字体
+`<link>`（如小米官方 CDN 的 MiSans CSS），组件会自动用上。
+
 ## 弹窗：默认函数式调用
 
 弹窗不用预先埋进页面、不用在根部套 Provider，点击的地方直接调用，
