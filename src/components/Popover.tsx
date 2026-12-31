@@ -46,6 +46,12 @@ export interface PopoverProps {
   maskClosable?: boolean;
   /** Extra class on the card. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 interface Placement {
@@ -66,6 +72,7 @@ export function Popover({
   width: widthProp = 320,
   maskClosable = true,
   className,
+  container,
 }: PopoverProps) {
   const [openState, setOpenState] = useState(false);
   // Responsive: never wider than the viewport minus 8pt margins.
@@ -156,7 +163,7 @@ export function Popover({
               <div className="ad-popover-content">{children}</div>
             </div>
           </div>,
-          document.body,
+          container ?? document.body,
         )}
     </>
   );

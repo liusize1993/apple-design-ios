@@ -9,7 +9,7 @@
   box-sizing: border-box;
   padding-top: var(--ad-host-top-inset, env(safe-area-inset-top, 0px));
   padding-bottom: var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px));
-  z-index: 900;
+  z-index: var(--ad-overlay-z, 900);
   display: flex;
   align-items: flex-end;
   justify-content: center;

@@ -39,6 +39,12 @@ export interface ActivityViewProps {
   initialDetent?: SheetDetent;
   /** Extra class on the sheet card. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 /** Share sheet built on {@link Sheet}. */
@@ -50,6 +56,7 @@ export function ActivityView({
   actions = [],
   initialDetent = "medium",
   className,
+  container,
 }: ActivityViewProps) {
   // Split actions into grouped cards at separator items.
   const groups: MenuItem[][] = [];
@@ -71,6 +78,7 @@ export function ActivityView({
       initialDetent={initialDetent}
       title={title}
       className={className}
+      container={container}
     >
       <div className="ad-activityview">
         {apps.length > 0 && (

@@ -42,6 +42,12 @@ export interface ActionSheetProps {
   maskClosable?: boolean;
   /** Extra class on the container. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 /** Bottom action sheet presented in a portal on `document.body`. */
@@ -53,6 +59,7 @@ export function ActionSheet({
   onClose,
   maskClosable = true,
   className,
+  container,
 }: ActionSheetProps) {
   useEffect(() => {
     if (!open) return;
@@ -119,6 +126,6 @@ export function ActionSheet({
         </div>
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

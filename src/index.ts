@@ -69,3 +69,27 @@ export type { NavigationBarProps } from "./components/NavigationBar";
 
 export { useResource, mutateResource, setResourceData, invalidateResource } from "./data";
 export type { ResourceState, UseResourceOptions } from "./data";
+
+// Imperative overlays: the default popup usage — call from the click
+// site, no pre-mounted component, no root provider. The declarative
+// components above remain available as the alternative.
+export {
+  showAlert,
+  showActionSheet,
+  showSheet,
+  showActivityView,
+  notify,
+  showMenu,
+  showPopover,
+} from "./overlay/show";
+export type {
+  CloseablePromise,
+  ShowAlertOptions,
+  ShowActionSheetOptions,
+  ShowSheetOptions,
+  ShowActivityViewOptions,
+  NotifyOptions,
+  ShowMenuOptions,
+  ShowPopoverOptions,
+} from "./overlay/show";
+export type { OverlayHandle } from "./overlay/mount";

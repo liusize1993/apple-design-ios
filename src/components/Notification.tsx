@@ -40,6 +40,12 @@ export interface NotificationProps {
   onClick?: () => void;
   /** Extra class on the banner. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 /** Top banner presented in a portal on `document.body`. */
@@ -54,6 +60,7 @@ export function Notification({
   onClose,
   onClick,
   className,
+  container,
 }: NotificationProps) {
   /** Upward drag offset while flicking the banner away. */
   const [dragY, setDragY] = useState(0);
@@ -131,6 +138,6 @@ export function Notification({
         )}
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

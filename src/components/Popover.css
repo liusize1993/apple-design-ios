@@ -11,7 +11,7 @@
 .ad-popover-scrim {
   position: fixed;
   inset: 0;
-  z-index: 1100;
+  z-index: var(--ad-overlay-z, 1100);
 }
 
 .ad-popover {

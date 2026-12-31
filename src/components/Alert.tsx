@@ -41,6 +41,12 @@ export interface AlertProps {
   maskClosable?: boolean;
   /** Extra class on the card. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 /** Modal alert presented in a portal on `document.body`. */
@@ -52,6 +58,7 @@ export function Alert({
   onClose,
   maskClosable = false,
   className,
+  container,
 }: AlertProps) {
   useEffect(() => {
     if (!open) return;
@@ -110,6 +117,6 @@ export function Alert({
         </div>
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

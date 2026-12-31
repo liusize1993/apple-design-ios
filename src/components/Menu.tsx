@@ -68,6 +68,12 @@ export interface MenuProps {
   width?: number;
   /** Extra class on the card. */
   className?: string;
+  /**
+   * Portal target. Default `document.body`. The imperative show*
+   * functions pass their mount slot so appearance attributes and
+   * stacking order inherit into the portal.
+   */
+  container?: HTMLElement | null;
 }
 
 interface Placement {
@@ -85,6 +91,7 @@ export function Menu({
   anchorRect,
   width: widthProp,
   className,
+  container,
 }: MenuProps) {
   const baseWidth =
     widthProp ??
@@ -216,7 +223,7 @@ export function Menu({
               ))}
             </div>
           </div>,
-          document.body,
+          container ?? document.body,
         )}
     </>
   );
