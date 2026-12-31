@@ -10,7 +10,12 @@
 import type { ReactNode } from "react";
 import { mountOverlay, type OverlayHandle } from "./mount";
 import { Toast, type ToastProps } from "../components/Toast";
-import { Dialog, type DialogAction, type DialogProps } from "../components/Dialog";
+import {
+  Dialog,
+  DIALOG_ANIMATION_MS,
+  type DialogAction,
+  type DialogProps,
+} from "../components/Dialog";
 import {
   Actions,
   type ActionsAction,
@@ -28,6 +33,7 @@ import {
   Popover,
   type PopoverAnchorRect,
   type PopoverProps,
+  POPOVER_EXIT_MS,
 } from "../components/Popover";
 
 /**
@@ -193,9 +199,9 @@ export function showDialog(
   let selectedAction: DialogAction | null = null;
 
   const handle = mountOverlay<OverlayResult<DialogAction>>(
-    (close, container) => (
+    (close, container, closing) => (
       <Dialog
-        open
+        open={!closing}
         {...rest}
         actions={rest.actions.map((action) => ({
           ...action,
@@ -218,6 +224,8 @@ export function showDialog(
       canDismiss,
       onWillDismiss,
       onDidDismiss,
+      // 退出动画播完才卸载、resolve（照 Konsta Dialog duration-400）。
+      exitDurationMs: DIALOG_ANIMATION_MS,
     },
   );
 
@@ -444,10 +452,11 @@ export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
   const popoverContent = children ?? content;
 
   const handle = mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Popover
-        open
+        open={!closing}
         anchorRect={anchorRect}
+        anchorElement={anchorElement}
         width={width}
         maskClosable={maskClosable}
         className={className}
@@ -463,6 +472,8 @@ export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
       escapeResult: ESCAPE_SENTINEL,
       canDismiss,
       ...voidCallbacks(onWillDismiss, onDidDismiss, "mask"),
+      // 退出动画播完才卸载、resolve（Framework7 out 300ms）。
+      exitDurationMs: POPOVER_EXIT_MS,
     },
   );
 

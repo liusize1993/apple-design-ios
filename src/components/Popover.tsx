@@ -16,6 +16,18 @@ import {
 import { createPortal } from "react-dom";
 import "./Popover.css";
 
+/** Popover 退出动画时长（ms）：照 Framework7 iOS popover out 300ms（进 400ms）。 */
+export const POPOVER_EXIT_MS = 300;
+
+/** 是否要求减少动态效果（此时进出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /** Viewport rect the popover anchors to (e.g. from `getBoundingClientRect`). */
 export interface PopoverAnchorRect {
   top: number;
@@ -49,6 +61,8 @@ export interface PopoverProps {
   onClose?: () => void;
   /** Anchor rect for controlled use without a trigger. */
   anchorRect?: PopoverAnchorRect;
+  /** 活锚点元素：滚动/缩放时实时读其矩形跟随（优先于 anchorRect）。 */
+  anchorElement?: Element | null;
   /** Card width. Default 320. */
   width?: number;
   /** 箭头位置形态，默认 auto。 */
@@ -83,6 +97,7 @@ export function Popover({
   open: openProp,
   onClose,
   anchorRect,
+  anchorElement,
   width: widthProp = 320,
   variant = "auto",
   maskClosable = true,
@@ -99,6 +114,45 @@ export function Popover({
   const triggerRef = useRef<HTMLSpanElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [placement, setPlacement] = useState<Placement | null>(null);
+  // 动画阶段：照 Konsta UI（MIT）/Framework7 iOS Popover——关闭态 scale(0)，
+  // 进 400ms cubic-bezier(0,1,0.2,1.05)，出 300ms。rendered 控挂载，entered 控关闭态。
+  const [rendered, setRendered] = useState(open);
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    setEntered(false);
+    const timer = setTimeout(
+      () => {
+        setRendered(false);
+        setPlacement(null);
+      },
+      prefersReducedMotion() ? 0 : POPOVER_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !placement) return;
+    // 先强制回流让关闭态（scale 0、原点在箭头尖）真正生效，
+    // 再 rAF 翻打开态，否则翻转在首帧绘制前、transition 不跑。
+    void cardRef.current?.offsetHeight;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      void cardRef.current?.offsetHeight;
+      inner = requestAnimationFrame(() => setEntered(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [open, placement]);
 
   const close = useCallback(() => {
     setOpenState(false);
@@ -107,7 +161,10 @@ export function Popover({
 
   const measure = useCallback(() => {
     const rect =
-      anchorRect ?? triggerRef.current?.getBoundingClientRect() ?? null;
+      anchorElement?.getBoundingClientRect() ??
+      anchorRect ??
+      triggerRef.current?.getBoundingClientRect() ??
+      null;
     if (!rect) return;
     const cardHeight = cardRef.current?.offsetHeight ?? 200;
     const anchorCenterX = rect.left + rect.width / 2;
@@ -169,7 +226,7 @@ export function Popover({
       above,
       side: above ? "top" : "bottom",
     });
-  }, [anchorRect, width, variant]);
+  }, [anchorRect, anchorElement, width, variant]);
 
   useEffect(() => {
     if (!open) return;
@@ -201,23 +258,42 @@ export function Popover({
           {trigger}
         </span>
       )}
-      {open &&
-        placement &&
+      {rendered &&
         createPortal(
           <div
-            className="ad-popover-scrim"
-            onClick={maskClosable ? close : undefined}
+            className={`ad-popover-scrim${entered ? "" : " ad-popover-scrim-closed"}`}
+            onClick={open && maskClosable ? close : undefined}
           >
             <div
               ref={cardRef}
-              className={`ad-popover ad-glass ad-popover--side-${placement.side}${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
-              style={{ top: placement.top, left: placement.left, width }}
+              className={`ad-popover ad-glass${placement ? ` ad-popover--side-${placement.side}` : ""}${placement?.above ? " ad-popover-above" : ""}${entered ? "" : " ad-popover-closed"}${className ? ` ${className}` : ""}`}
+              style={
+                placement
+                  ? {
+                      top: placement.top,
+                      left: placement.left,
+                      width,
+                      // 缩放原点在箭头尖，照 Framework7 按箭头边定 origin。
+                      transformOrigin:
+                        placement.side === "bottom"
+                          ? `${placement.arrowLeft}px -13px`
+                          : placement.side === "top"
+                            ? `${placement.arrowLeft}px calc(100% + 13px)`
+                            : placement.side === "leading"
+                              ? `calc(100% + 13px) ${placement.arrowTop}px`
+                              : `-13px ${placement.arrowTop}px`,
+                    }
+                  : // 首帧测量：隐藏渲染拿真实高度，避免估算高度跳位。
+                    { top: 0, left: 0, width, visibility: "hidden" }
+              }
               onClick={(e) => e.stopPropagation()}
             >
-              <div
-                className="ad-popover-arrow"
-                style={placement.side === "leading" || placement.side === "trailing" ? { top: placement.arrowTop } : { left: placement.arrowLeft }}
-              />
+              {placement && (
+                <div
+                  className="ad-popover-arrow"
+                  style={placement.side === "leading" || placement.side === "trailing" ? { top: placement.arrowTop } : { left: placement.arrowLeft }}
+                />
+              )}
               <div className="ad-popover-content">{children}</div>
             </div>
           </div>,

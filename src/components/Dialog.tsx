@@ -4,9 +4,21 @@
  * Centered 300pt card, radius 34, left-aligned title/message, capsule
  * actions: two sit side by side (132x48, gap 8), others stack (gap 12).
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./Dialog.css";
+
+/** Dialog 进出动画时长（ms）：照 Konsta UI（MIT）Dialog 的 duration-400。 */
+export const DIALOG_ANIMATION_MS = 400;
+
+/** 是否要求减少动态效果（此时进出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /** Semantic role of an dialog action. */
 export type DialogActionRole = "default" | "cancel" | "destructive";
@@ -78,6 +90,40 @@ export function Dialog({
   className,
   container,
 }: DialogProps) {
+  // 动画阶段：照 Konsta UI（MIT）Dialog——关闭态 scale(0.85)+opacity 0，
+  // 遮罩 opacity 0，进出同为 400ms transition。rendered 控制挂载，
+  // entered 控制关闭态 class；open 变 false 后先播退出再卸载。
+  const [rendered, setRendered] = useState(open);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      // 先强制回流让关闭态样式真正生效，再 rAF 翻到打开态，
+      // 否则翻转发生在首帧绘制前，transition 不会跑。
+      void cardRef.current?.offsetHeight;
+      let inner = 0;
+      const outer = requestAnimationFrame(() => {
+        void cardRef.current?.offsetHeight;
+        inner = requestAnimationFrame(() => setEntered(true));
+      });
+      return () => {
+        cancelAnimationFrame(outer);
+        cancelAnimationFrame(inner);
+      };
+    }
+    if (!rendered) return;
+    setEntered(false);
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : DIALOG_ANIMATION_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作进入退出阶段的门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -87,17 +133,18 @@ export function Dialog({
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const sideBySide = actions.length === 2;
 
   return createPortal(
     <div
-      className="ad-dialog-scrim"
-      onClick={maskClosable ? onClose : undefined}
+      className={`ad-dialog-scrim${entered ? "" : " ad-dialog-scrim-closed"}`}
+      onClick={open && maskClosable ? onClose : undefined}
     >
       <div
-        className={`ad-dialog ad-glass${className ? ` ${className}` : ""}`}
+        ref={cardRef}
+        className={`ad-dialog ad-glass${entered ? "" : " ad-dialog-closed"}${className ? ` ${className}` : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ad-dialog-text">

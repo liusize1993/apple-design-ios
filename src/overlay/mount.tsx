@@ -34,6 +34,11 @@ export interface MountOverlayOptions<T = unknown> {
   onWillDismiss?: (result: T) => void;
   /** 卸载且 slot 从 DOM 移除后触发一次：在 closed resolve 前。回调异常不影响关闭。 */
   onDidDismiss?: (result: T) => void;
+  /**
+   * 退出动画时长（ms）：关闭时先以 closing=true 重渲染、等满时长再卸载，
+   * closed 在卸载后 resolve。默认 0（立即卸载）。减少动态效果时自动为 0。
+   */
+  exitDurationMs?: number;
 }
 
 interface StackEntry {
@@ -193,7 +198,11 @@ function noop(): void {}
  * resolves immediately instead of throwing.
  */
 export function mountOverlay<T>(
-  render: (close: (result?: T) => void, container: HTMLElement) => ReactNode,
+  render: (
+    close: (result?: T) => void,
+    container: HTMLElement,
+    closing: boolean,
+  ) => ReactNode,
   options?: MountOverlayOptions<T>,
 ): OverlayHandle<T> {
   if (typeof document === "undefined" || !document.body) {
@@ -277,9 +286,22 @@ export function mountOverlay<T>(
     }
 
     const rootToUnmount = root;
-    // Defer unmount so closing from inside an overlay click handler
-    // never tears down the React tree mid-event.
-    queueMicrotask(() => {
+    // 退出动画：先以 closing=true 重渲染播退出，等满时长再卸载；
+    // 无退出动画时仍用微任务推迟卸载，避免点击处理中途拆树。
+    const exitMs =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : (options?.exitDurationMs ?? 0);
+    if (exitMs > 0 && rootToUnmount) {
+      rootToUnmount.render(render(close, slot, true));
+    }
+    const scheduleUnmount =
+      exitMs > 0
+        ? (fn: () => void) => setTimeout(fn, exitMs)
+        : queueMicrotask;
+    scheduleUnmount(() => {
       try {
         rootToUnmount?.unmount();
       } finally {
@@ -307,7 +329,7 @@ export function mountOverlay<T>(
 
   try {
     root = createRoot(slot);
-    const element = render(close, slot);
+    const element = render(close, slot, false);
     if (!isClosed) {
       root.render(element);
     }
