@@ -21,7 +21,7 @@ group:
 import { Tabbar } from "@apple-design/ios";
 
 export default () => (
-  <Tabbar value={0} onChange={() => {}} tabs={[{ label: "Label" }, { label: "Label" }]} />
+  <Tabbar defaultValue={0} tabs={[{ label: "Label" }, { label: "Label" }]} />
 );
 ```
 
@@ -32,8 +32,9 @@ export default () => (
 | 属性 | 必填 | 类型 |
 |---|---|---|
 | tabs | 是 | `TabItem[]` |
-| value | 是 | `number` |
-| onChange | 是 | `(index: number) => void` |
+| value | 否 | `number` |
+| defaultValue | 否 | `number` |
+| onChange | 否 | `(index: number) => void` |
 | separateSearch | 否 | `boolean` |
 | onSearch | 否 | `() => void` |
 | searchSelected | 否 | `boolean` |

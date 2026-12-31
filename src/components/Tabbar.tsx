@@ -5,7 +5,7 @@
  * 可选独立圆形搜索按钮在胶囊右侧。图标由调用方传 ReactNode（通常 26pt SVG），
  * 只有搜索放大镜内置。标签可纯图标（kit Tab - Symbol）或纯文字（kit Tab - Label）。
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import "./Tabbar.css";
 
 /** Tabbar 的一个标签；label 与 icon 至少传一个。 */
@@ -27,10 +27,12 @@ export type TabbarLink = TabItem;
 export interface TabbarProps {
   /** 2–5 个标签（kit Tabs 2/3/4/5）。 */
   tabs: TabItem[];
-  /** 选中标签下标；searchSelected 时视觉上忽略。 */
-  value: number;
+  /** 选中标签下标（受控）；searchSelected 时视觉上忽略。 */
+  value?: number;
+  /** 非受控初始选中下标，默认 0。 */
+  defaultValue?: number;
   /** 点击回调，参数为标签下标。 */
-  onChange: (index: number) => void;
+  onChange?: (index: number) => void;
   /** 在胶囊右侧渲染独立圆形玻璃搜索按钮（kit Tabs - Search）。 */
   separateSearch?: boolean;
   /** 独立搜索按钮点击回调。 */
@@ -66,7 +68,8 @@ function SearchIcon(): ReactNode {
 /** iOS 27 浮动玻璃标签栏；自带边距与底部安全区间距。 */
 export function Tabbar({
   tabs,
-  value,
+  value: valueProp,
+  defaultValue = 0,
   onChange,
   separateSearch = false,
   onSearch,
@@ -75,6 +78,13 @@ export function Tabbar({
   className,
   style,
 }: TabbarProps): ReactNode {
+  // 备注: 受控/非受控一对，不传 value 时内部状态切换
+  const [innerValue, setInnerValue] = useState(defaultValue);
+  const value = valueProp ?? innerValue;
+  const select = (index: number) => {
+    if (valueProp === undefined) setInnerValue(index);
+    onChange?.(index);
+  };
   const visibleTabs = minimized
     ? tabs
         .map((tab, index) => ({ tab, index }))
@@ -98,7 +108,7 @@ export function Tabbar({
               className={`ad-tabbar-tab${selected ? " ad-tabbar-tab-selected" : ""}${
                 tab.label == null ? " ad-tabbar-tab-icon-only" : ""
               }${tab.icon == null && tab.iconSelected == null ? " ad-tabbar-tab-label-only" : ""}`}
-              onClick={() => onChange(index)}
+              onClick={() => select(index)}
             >
               <span className="ad-tabbar-pill">
                 {(tab.icon != null || tab.iconSelected != null) && (

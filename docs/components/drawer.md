@@ -1,37 +1,54 @@
 ---
-title: Panel 侧边栏
+title: Drawer 侧边栏
 group:
   title: 导航
   order: 3
 ---
 
-# Panel 侧边栏
+# Drawer 侧边栏
 
-悬浮侧边栏导航，分组与选中态照套件。
+侧边栏导航，按钮弹出滑入，点遮罩或 Esc 关闭。
 
 ## 何时使用
 
-悬浮侧边栏导航，分组与选中态照套件。
+侧边栏导航，按钮弹出滑入，点遮罩或 Esc 关闭。
 
 ## 示例
 
 ### 基本用法
 
 ```tsx
-import { Panel, PanelSection, PanelItem } from "@apple-design/ios";
+import { useState } from "react";
+import { Button, Drawer, DrawerSection, DrawerItem } from "@apple-design/ios";
 
-export default () => (
-  <Panel><PanelSection title="Header"><PanelItem title="Title" selected /><PanelItem title="Title" /></PanelSection></Panel>
-);
+export default () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Play</Button>
+      <Drawer open={open} onChange={setOpen}>
+        <DrawerSection title="Header">
+          <DrawerItem title="Title" selected />
+          <DrawerItem title="Title" />
+        </DrawerSection>
+      </Drawer>
+    </>
+  );
+};
 ```
 
 ## 属性
 
-### PanelProps
+### DrawerProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
 | variant | 否 | `"fullscreen" \| "floating"` |
+| open | 否 | `boolean` |
+| defaultOpen | 否 | `boolean` |
+| onChange | 否 | `(open: boolean) => void` |
+| side | 否 | `"left" \| "right"` |
+| maskClosable | 否 | `boolean` |
 | header | 否 | `ReactNode` |
 | footer | 否 | `ReactNode` |
 | search | 否 | `{ placeholder?: string; onChange?: (value: string) => void }` |
@@ -39,7 +56,7 @@ export default () => (
 | className | 否 | `string` |
 | style | 否 | `CSSProperties` |
 
-### PanelSectionProps
+### DrawerSectionProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
@@ -48,7 +65,7 @@ export default () => (
 | className | 否 | `string` |
 | style | 否 | `CSSProperties` |
 
-### PanelItemProps
+### DrawerItemProps
 
 | 属性 | 必填 | 类型 |
 |---|---|---|
@@ -57,7 +74,7 @@ export default () => (
 | selected | 否 | `boolean` |
 | disabled | 否 | `boolean` |
 | level | 否 | `0 \| 1 \| 2` |
-| trailing | 否 | `PanelTrailing` |
+| trailing | 否 | `DrawerTrailing` |
 | onClick | 否 | `() => void` |
 | children | 否 | `ReactNode` |
 | className | 否 | `string` |
@@ -68,10 +85,12 @@ export default () => (
 | 变量 | 默认值 |
 |---|---|
 | `--ad-blue` | `var(--ad-swatch-system-colors-8-blue)` |
+| `--ad-drawer-icon` | `#0088ff` |
+| `--ad-drawer-selection` | `#00000014` |
 | `--ad-fill` | `var(--ad-swatch-fills-1-primary-vibrant)` |
 | `--ad-grouped-background` | `var(--ad-swatch-backgrounds-grouped-primary-elevated)` |
 | `--ad-label` | `var(--ad-swatch-labels-1-primary-vibrant)` |
-| `--ad-panel-icon` | `#0088ff` |
-| `--ad-panel-selection` | `#00000014` |
+| `--ad-overlay-z` | `组件内定义` |
+| `--ad-scrim` | `rgb(41 41 58 / 0.23)` |
 | `--ad-secondary-label` | `var(--ad-swatch-labels-2-secondary-vibrant)` |
 | `--ad-separator` | `var(--ad-swatch-separators-non-opaque)` |

@@ -75,10 +75,6 @@
       "types": "./dist-lib/types/components/Notification.d.ts",
       "import": "./dist-lib/notification.js"
     },
-    "./page-control": {
-      "types": "./dist-lib/types/components/PageControl.d.ts",
-      "import": "./dist-lib/page-control.js"
-    },
     "./picker": {
       "types": "./dist-lib/types/components/Picker.d.ts",
       "import": "./dist-lib/picker.js"
@@ -107,9 +103,9 @@
       "types": "./dist-lib/types/components/Sheet.d.ts",
       "import": "./dist-lib/sheet.js"
     },
-    "./panel": {
-      "types": "./dist-lib/types/components/Panel.d.ts",
-      "import": "./dist-lib/panel.js"
+    "./drawer": {
+      "types": "./dist-lib/types/components/Drawer.d.ts",
+      "import": "./dist-lib/drawer.js"
     },
     "./range": {
       "types": "./dist-lib/types/components/Range.d.ts",

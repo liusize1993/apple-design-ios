@@ -10,8 +10,8 @@
   /* Miscellaneous (Figma Colors / Miscellaneous, Light) */
   --ad-buttons-tinted: #0088ff26;
   --ad-toggle-knob: #ffffff;
-  --ad-panel-selection: #00000014;
-  --ad-panel-icon: #0088ff;
+  --ad-drawer-selection: #00000014;
+  --ad-drawer-icon: #0088ff;
   /* Tint: system blue is the default accent */
   --ad-tint: var(--ad-blue);
   --ad-on-tint: #ffffff;
@@ -120,7 +120,7 @@
        symbol is 370 wide. Distinct from Layout Margin 20. */
   --ad-list-margin: 16px;
   --ad-readable-width: 672px;
-  --ad-panel-width: 320px;
+  --ad-drawer-width: 320px;
   --ad-tabbar-height: 62px;
   --ad-toolbar-height: 54px;
   --ad-navbar-height: 54px;
@@ -149,8 +149,8 @@
 [data-ad-appearance="dark"] {
   --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
-  --ad-panel-selection: #ffffff1a;
-  --ad-panel-icon: #0091ff;
+  --ad-drawer-selection: #ffffff1a;
+  --ad-drawer-icon: #0091ff;
   --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));
   --ad-glass-regular: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1a4c, #1a1a1a4c), linear-gradient(#1a1a1a4c, #1a1a1a4c);
   --ad-glass-regular-large: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1ae6, #1a1a1ae6), linear-gradient(#1a1a1a80, #1a1a1a80);
@@ -188,8 +188,8 @@
   [data-ad-appearance="auto"] {
     --ad-buttons-tinted: #0091ff33;
     --ad-toggle-knob: #ffffff;
-    --ad-panel-selection: #ffffff1a;
-    --ad-panel-icon: #0091ff;
+    --ad-drawer-selection: #ffffff1a;
+    --ad-drawer-icon: #0091ff;
     --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));
     --ad-glass-regular: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1a4c, #1a1a1a4c), linear-gradient(#1a1a1a4c, #1a1a1a4c);
     --ad-glass-regular-large: linear-gradient(#1a1a1a, #1a1a1a), linear-gradient(#1a1a1ae6, #1a1a1ae6), linear-gradient(#1a1a1a80, #1a1a1a80);

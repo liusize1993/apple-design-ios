@@ -46,9 +46,9 @@ Promise；`showSheet` / `showPopover` / `notify`
 深色 `data-ad-appearance="dark"` 设在 `<html>` 或任意外层元素都会跟随。
 组件式写法（`<Dialog open onClose />` 等）仍然可用，作为备选。
 
-## 组件（28 个）
+## 组件（27 个）
 
-移动端专有：Tabbar、Navbar、Actions、PageControl。
+移动端专有：Tabbar、Navbar、Actions。
 通用：Dialog、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
 List、Menu、Notification、Picker、Popover、Progressbar、
 Searchbar、Segmented、Sheet、Range、Stepper、Input、

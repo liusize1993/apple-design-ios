@@ -10,7 +10,9 @@
   /* kit Tabs - Search: capsule 276 + gap 8 + search 62 = 346 */
   /* Kit iPhone/Default: capsule 360x62 at x21 in 402 (21 side margins),
        y16 in the 99-high bar (16 top, 21 bottom). */
-  margin: 16px 21px calc(21px + env(safe-area-inset-bottom, 0px));
+  /* kit 胶囊宽 346（402 屏左右各 28），窄屏保留 21 边距 */
+  inline-size: min(346px, calc(100% - 42px));
+  margin: 16px auto calc(21px + env(safe-area-inset-bottom, 0px));
 }
 
 .ad-tabbar-capsule {
@@ -185,7 +187,7 @@
 }
 
 /* Responsive: floating tab bar caps width and centers on iPad;
-   on desktop it can sit as a centered floating bar (use Panel for
+   on desktop it can sit as a centered floating bar (use Drawer for
    the full panel form factor). */
 @media (min-width: 768px) {
   .ad-tabbar {

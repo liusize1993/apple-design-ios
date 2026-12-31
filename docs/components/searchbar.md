@@ -21,7 +21,7 @@ group:
 import { Searchbar } from "@apple-design/ios";
 
 export default () => (
-  <Searchbar placeholder="Search" />
+  <Searchbar cancel={{ show: true }} />
 );
 ```
 
@@ -53,4 +53,3 @@ export default () => (
 | `--ad-radius-capsule` | `1000px` |
 | `--ad-tertiary-label` | `var(--ad-swatch-labels-3-tertiary-vibrant)` |
 | `--ad-text-body` | `400 17px/22px var(--ad-font)` |
-| `--ad-tint` | `var(--ad-blue)` |

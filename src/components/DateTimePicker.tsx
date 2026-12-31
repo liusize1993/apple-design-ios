@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { monthName, t, weekdayNames } from "../i18n";
+import { dateLabel, monthYearLabel, t, weekdayNames } from "../i18n";
 import { Picker } from "./Picker";
 import "./DateTimePicker.css";
 
@@ -96,14 +96,14 @@ export function DateTimePicker({
     commit(next);
   };
 
-  const dateText = `${monthName(current.getMonth())} ${current.getDate()}, ${current.getFullYear()}`;
-  const timeText = `${hour12}:${String(current.getMinutes()).padStart(2, "0")} ${isPM ? "PM" : "AM"}`;
+  const dateText = dateLabel(current);
+  const timeText = `${hour12}:${String(current.getMinutes()).padStart(2, "0")} ${isPM ? t("pm") : t("am")}`;
 
   const calendar = (
     <>
       <div className="ad-datetime__header">
         <button type="button" className="ad-datetime__title">
-          {monthName(viewMonth)} {viewYear}
+          {monthYearLabel(viewYear, viewMonth)}
           <span className="ad-datetime__title-chevron">
             <Chevron dir="down" size={13} />
           </span>
@@ -192,7 +192,7 @@ export function DateTimePicker({
                 className={active ? "ad-datetime__ampm--active" : ""}
                 onClick={() => setHour12(hour12, label === "PM")}
               >
-                {label}
+                {label === "PM" ? t("pm") : t("am")}
               </button>
             );
           })}
@@ -224,8 +224,8 @@ export function DateTimePicker({
       />
       <Picker
         options={[
-          { label: "AM", value: "AM" },
-          { label: "PM", value: "PM" },
+          { label: t("am"), value: "AM" },
+          { label: t("pm"), value: "PM" },
         ]}
         value={isPM ? "PM" : "AM"}
         onChange={(label) => setHour12(hour12, label === "PM")}
