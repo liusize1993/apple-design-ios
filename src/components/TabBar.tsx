@@ -85,7 +85,7 @@ export function TabBar({
   onSearch,
   searchSelected = false,
   minimized = false,
-  "aria-label": ariaLabel = "Tab bar",
+  "aria-label": ariaLabel = "Tab Bars",
   className,
   style,
 }: TabBarProps): ReactNode {

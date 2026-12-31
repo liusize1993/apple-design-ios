@@ -142,7 +142,7 @@ export function Toggle({
         style={
           dragX != null
             ? {
-                transform: `translateX(calc(${dragX}px - var(--ad-toggle-expand-shift)))`,
+                transform: `translateX(${dragX}px) scale(var(--ad-toggle-expand-scale-x), var(--ad-toggle-expand-scale-y))`,
               }
             : undefined
         }

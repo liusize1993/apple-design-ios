@@ -124,19 +124,18 @@
 .ad-navbar-title-large {
   font: var(--ad-text-large-title);
   letter-spacing: 0.4px;
-  color: var(--ad-label);
+  color: var(--ad-liquid-glass-label-primary); /* kit title #1a1a1a / #ededed */
   margin: 0;
   padding: 0 16px 10px; /* kit large title x16, bottom 10 in 105 bar */
 }
 
 .ad-navbar-title-inline {
   flex: 0 1 auto;
-  margin-top: 13px; /* kit title y13 */
   font: var(--ad-text-headline);
   letter-spacing: -0.43px;
-  color: var(--ad-label);
+  color: var(--ad-liquid-glass-label-primary);
   text-align: center;
-  margin: 0;
+  margin: 13px 0 0;
   padding: 0 8px;
   white-space: nowrap;
   overflow: hidden;

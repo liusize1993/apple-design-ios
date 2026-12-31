@@ -5,7 +5,7 @@
    Labels/Primary，选中 Semibold、白底（Dark 白@0.27）、
    阴影 0 2 20 黑@0.06、胶囊；段间无分隔线；
    Touch 段为玻璃 knob（100×42，相对段偏移 -10,-7）；
-   Disabled 与 Enabled 完全相同（无透明度）。 */
+   Disabled 整件 opacity 0.5（Small/Large Disabled 母版）。 */
 .ad-segmented {
   position: relative;
   display: flex;
@@ -105,6 +105,7 @@
 }
 
 .ad-segmented--disabled {
+  opacity: 0.5; /* kit Disabled master opacity */
   pointer-events: none;
 }
 

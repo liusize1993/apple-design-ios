@@ -21,7 +21,7 @@
   width: 143px;
   max-width: 100%;
   height: 145px;
-  border-radius: 30px;
+  border-radius: 40px; /* kit bezel corners 40 */
   background: #000000;
 }
 

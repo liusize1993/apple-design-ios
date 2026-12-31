@@ -60,7 +60,7 @@
 }
 
 .ad-menu-item:disabled {
-  color: var(--ad-tertiary-label);
+  color: var(--ad-vibrant-label-tertiary); /* kit disabled #bfbfbf / #404040 */
   cursor: default;
 }
 

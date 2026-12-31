@@ -7,7 +7,7 @@
    Ticks 9 个 4×4 Labels/Quaternary，中心 x=18..352 等距，
    位于轨道下方（母版 y=33），填充覆盖到的 tick 隐藏
    （No Glyphs 变体 override 隐藏左侧 4 个）。
-   Disabled 与 Enabled 完全相同（无透明度）。 */
+   Disabled 整件 opacity 0.5（Disabled 母版）。 */
 .ad-slider {
   --ad-slider-tint: var(--ad-tint);
   --ad-slider-thumb-w: 37px;
@@ -87,6 +87,7 @@
 }
 
 .ad-slider--disabled {
+  opacity: 0.5; /* kit Disabled master opacity */
   cursor: default;
   pointer-events: none;
 }

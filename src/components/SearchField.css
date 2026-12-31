@@ -76,7 +76,7 @@
 /* Clear: kit xmark.circle.fill 字形，Liquid Glass Secondary。 */
 .ad-search-field__clear {
   flex: none;
-  width: 20px;
+  width: 18px; /* kit trailing glyph frame 18x22 */
   height: 22px;
   margin: 0;
   padding: 0;

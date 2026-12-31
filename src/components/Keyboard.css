@@ -3,14 +3,14 @@
    底部 Emoji/Mic y254 高78；键行内边距 6.67、键距 6、字母键 33.5×43。
    浅色键填充 #ffffff@0.67、字 #000000、字母 23 / 123 键 19；
    深色键填充 #ededed@0.17、字 #ffffff，底 #262626@0.90。
-   键圆角与浅色底 Sketch JSON 未给出（浅色 Alpha master 不在本页），
-   圆角取 8.5、浅色底取 #cfd2d8。 */
+   浅色底 Stack 分层填充含 #e6e9ed（luminosity）；键圆角 JSON
+   未给出，取 8.5。 */
 .ad-keyboard {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   padding-top: 24px;
-  background: #cfd2d8;
+  background: #e6e9ed;
   color: #000000;
   font-family: var(--ad-font);
   user-select: none;

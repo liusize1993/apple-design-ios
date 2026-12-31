@@ -40,11 +40,11 @@
   --ad-placeholder: #3c3c434c; /* Sketch Text Fields/Light/Placeholder: alpha 0.3 */
 
   /* Separators */
-  --ad-separator: #3c3c432e;
+  --ad-separator: rgb(0 0 0 / 0.12); /* kit Separators/Light/Non-Opaque */
   --ad-opaque-separator: #c6c6c8;
 
   /* Fills */
-  --ad-fill: #78788033;
+  --ad-fill: rgb(120 120 120 / 0.2); /* kit Fills/Light/Primary #787878@0.2 */
   --ad-secondary-fill: #78788029;
   --ad-tertiary-fill: #7676801f;
   --ad-quaternary-fill: #74748014;
@@ -130,7 +130,7 @@
   --ad-liquid-glass-label-secondary: #727272;
   --ad-liquid-glass-label-tertiary: #bfbfbf;
   --ad-liquid-glass-label-quaternary: #d9d9d9;
-  --ad-scrim: rgb(0 0 0 / 0.32);
+  --ad-scrim: rgb(41 41 58 / 0.23); /* kit Alert/Menu overlay #29293a@0.23 */
   --ad-sheet-scrim: rgb(0 0 0 / 0.2); /* kit Sheets Overlay/Light */
 
   /* Typography — SF on Apple devices, MiSans (online font, see base.css)
@@ -186,9 +186,9 @@
   --ad-tabbar-height: 62px;
   --ad-toolbar-height: 54px;
   --ad-navbar-height: 54px;
-  --ad-statusbar-height: 54px;
+  --ad-statusbar-height: 62px; /* kit iPhone status bar 402x62 */
   --ad-home-indicator-height: 34px;
-  --ad-keyboard-height: 336px;
+  --ad-keyboard-height: 332px; /* kit Keyboard Stack 402x332 */
   --ad-sheet-radius: 38px;
   --ad-alert-width: 300px; /* Sketch/Figma Alert 本体均为 300 宽；Figma Dimensions 变量 270 为旧规格，见读数冲突记录 */
   --ad-menu-width: 250px;
@@ -199,10 +199,10 @@
   --ad-separator-height: 0.5px;
   --ad-icon-size: 24px;
   --ad-avatar-size: 40px;
-  /* Tab Bar iPhone 变体内边距（第二批读数）：左25 右25 上16 下25 */
-  --ad-tabbar-inset-x: 25px;
+  /* Tab Bar Default 母版：胶囊 360x62 于 x21 y16（402x99） */
+  --ad-tabbar-inset-x: 21px;
   --ad-tabbar-inset-top: 16px;
-  --ad-tabbar-inset-bottom: 25px;
+  --ad-tabbar-inset-bottom: 21px;
 
   /* macOS 27 Sizes 变量 Medium 档读数（figma-27-readings.md）。
      桌面档组件用这组；Sketch 五档高 16/20/24/28/36 已补，见下。 */
@@ -407,7 +407,7 @@
   --ad-quaternary-label: #ebebf52e;
   --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
 
-  --ad-separator: #54545899;
+  --ad-separator: rgb(255 255 255 / 0.12); /* kit Separators/Dark/Non-Opaque */
   --ad-opaque-separator: #38383a;
 
   --ad-fill: #7878805c;
@@ -481,7 +481,7 @@
   --ad-mac-vibrant-fill-tertiary: #ffffff0d;
   --ad-mac-vibrant-fill-quaternary: #ffffff0a;
   --ad-mac-vibrant-fill-quinary: #ffffff08;
-  --ad-scrim: rgb(0 0 0 / 0.5);
+  --ad-scrim: rgb(18 18 18 / 0.56); /* kit Alert overlay Dark #121212@0.56 */
   --ad-sheet-scrim: rgb(0 0 0 / 0.48); /* kit Sheets Overlay/Dark */
 }
 
@@ -509,7 +509,7 @@
     --ad-tertiary-label: #ebebf54d;
     --ad-quaternary-label: #ebebf52e;
     --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
-    --ad-separator: #54545899;
+    --ad-separator: rgb(255 255 255 / 0.12); /* kit Separators/Dark/Non-Opaque */
     --ad-opaque-separator: #38383a;
     --ad-fill: #7878805c;
     --ad-secondary-fill: #78788052;
@@ -579,7 +579,7 @@
     --ad-mac-vibrant-fill-tertiary: #ffffff0d;
     --ad-mac-vibrant-fill-quaternary: #ffffff0a;
     --ad-mac-vibrant-fill-quinary: #ffffff08;
-    --ad-scrim: rgb(0 0 0 / 0.5);
+    --ad-scrim: rgb(18 18 18 / 0.56); /* kit Alert overlay Dark #121212@0.56 */
   --ad-sheet-scrim: rgb(0 0 0 / 0.48); /* kit Sheets Overlay/Dark */
   }
 }

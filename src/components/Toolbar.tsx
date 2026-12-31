@@ -111,7 +111,7 @@ export function Toolbar({
   items,
   children,
   placement = "bottom",
-  "aria-label": ariaLabel = "Toolbar",
+  "aria-label": ariaLabel = "Toolbars",
   className,
   style,
 }: ToolbarProps): ReactNode {

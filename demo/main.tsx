@@ -7,14 +7,14 @@ import "./demo.css";
 function Demo() {
   return (
     <div className="ad-root">
-      <NavigationBar title="iOS 组件库" />
+      <NavigationBar title="Title" />
       <List>
-        <ListSection header="示例">
-          <ListRow title="列表行" subtitle="移动端密度" />
+        <ListSection header="Header">
+          <ListRow title="Title" subtitle="Subtitle" />
         </ListSection>
       </List>
-      <Button>按钮</Button>
-      <TabBar tabs={[{ label: "首页", icon: null }, { label: "我的", icon: null }]} value={0} onChange={() => {}} />
+      <Button>Play</Button>
+      <TabBar tabs={[{ label: "Tab 1", icon: null }, { label: "Tab 2", icon: null }]} value={0} onChange={() => {}} />
     </div>
   );
 }

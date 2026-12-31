@@ -11,10 +11,10 @@
   width: 100%;
   max-width: 100%;
   padding: 14px 16px 16px;
-  border-radius: 34px;
+  border-radius: 32px 32px 58px 58px; /* kit panel corners [32,32,58,58] */
   background: rgb(255 255 255 / 0.7);
-  -webkit-backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
-  backdrop-filter: blur(var(--ad-glass-blur)) saturate(var(--ad-glass-saturate));
+  -webkit-backdrop-filter: blur(30px) saturate(140%); /* kit panel blur 30 sat 1.4 */
+  backdrop-filter: blur(30px) saturate(140%);
   box-shadow: var(--ad-glass-shadow);
   color: var(--ad-label);
   font-family: var(--ad-font);

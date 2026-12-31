@@ -50,7 +50,7 @@ export function SearchField({
   placeholder = "Search",
   autoFocus = false,
   showCancel = false,
-  cancelLabel = "取消",
+  cancelLabel = "Cancel",
   onCancel,
   onFocus,
   onBlur,
@@ -122,7 +122,7 @@ export function SearchField({
           <button
             type="button"
             className="ad-search-field__clear"
-            aria-label="清除"
+            aria-label="Clear"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               setText("");

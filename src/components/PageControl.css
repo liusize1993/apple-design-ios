@@ -54,8 +54,8 @@
 
 /* 8+ 边缘小点步距 16 */
 .ad-page-control__dot--small {
-  flex-basis: 16px;
-  width: 16px;
+  flex-basis: 18px; /* kit 8+ dots pitch 18 */
+  width: 18px;
 }
 
 .ad-page-control__pip {

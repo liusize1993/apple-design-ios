@@ -1,6 +1,7 @@
 /* Popover — width retains Figma Dimensions 320. Sketch iPad example
-   background is 102x102 radius 13 with Material Thick fills, unlike
-   Menu Liquid Glass; component radius uses that Sketch reading. */
+   background is 102x102 radius 13, fills white@0.84 over white@0.34
+   plus-lighter, blur 112.5 saturation ~1, shadow 0 10 100 black@0.3;
+   width 320 is retained (no full-width popover master in kit). */
 .ad-popover-trigger {
   display: inline-flex;
   cursor: pointer;
@@ -20,10 +21,10 @@
   overflow-y: auto;
   border: none; /* kit background has no border; .ad-glass adds one */
   border-radius: 13px;
-  background: var(--ad-material-thick);
-  background-blend-mode: var(--ad-material-blend);
-  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
-  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  background: rgb(255 255 255 / 0.84);
+  -webkit-backdrop-filter: blur(112.5px) saturate(100%);
+  backdrop-filter: blur(112.5px) saturate(100%);
+  box-shadow: 0 10px 100px rgb(0 0 0 / 0.3);
   color: var(--ad-label);
   transform-origin: top center;
   animation: ad-popover-in 0.25s cubic-bezier(0.32, 0.72, 0.35, 1);
@@ -47,9 +48,9 @@
   width: 56px;
   height: 13px;
   margin-left: -28px;
-  background: var(--ad-material-thick);
-  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
-  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  background: rgb(255 255 255 / 0.84);
+  -webkit-backdrop-filter: blur(112.5px) saturate(100%);
+  backdrop-filter: blur(112.5px) saturate(100%);
   clip-path: path("M0 13 C14 13 20 0 28 0 C36 0 42 13 56 13 Z");
 }
 
