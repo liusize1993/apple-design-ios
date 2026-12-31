@@ -1,0 +1,47 @@
+/* Toast：底部胶囊轻提示，量值为非 kit 取值，颜色材质全走 :root 变量。 */
+@keyframes ad-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ad-toast {
+  position: fixed;
+  inset-block-end: calc(24px + var(--ad-safe-area-bottom, 0px));
+  inset-inline: 16px;
+  z-index: var(--ad-overlay-z, 2000);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  & .ad-toast__pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-inline-size: min(420px, 100%);
+    min-block-size: 44px;
+    padding-block: 10px;
+    padding-inline: 20px;
+    border-radius: 9999px;
+    color: var(--ad-label);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    animation: ad-toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.ad-toast--destructive .ad-toast__pill {
+  color: var(--ad-red);
+  background: color-mix(in srgb, var(--ad-red) 14%, transparent);
+}
+
+.ad-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ad-toast__text { text-align: center; }

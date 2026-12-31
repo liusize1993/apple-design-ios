@@ -1,0 +1,53 @@
+/* 备注: 24px 圆形，未选中描边 --ad-separator，选中填充 --ad-blue 并显示白色勾 */
+.ad-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  cursor: pointer;
+  color: var(--ad-label);
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.ad-checkbox.is-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ad-checkbox__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.ad-checkbox__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid var(--ad-separator);
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.ad-checkbox.is-checked .ad-checkbox__circle {
+  background: var(--ad-blue);
+  border-color: var(--ad-blue);
+  color: #fff;
+}
+
+.ad-checkbox__mark {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ad-checkbox__label {
+  line-height: 1.3;
+}

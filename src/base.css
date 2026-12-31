@@ -6,6 +6,8 @@
    SF/PingFang (Android, Windows). External import: bundlers keep the
    URL as-is, the browser loads sliced woff2 on demand. Must stay first. */
 @import url("https://cdn-font.hyperos.mi.com/font/css?family=MiSans:400,500,600,700:Chinese_Simplify,Latin&display=swap");
+@import "./tokens.primitives.css";
+@import "./tokens.semantic.css";
 @import "./tokens.css";
 
 .ad-root,
@@ -80,3 +82,45 @@
    portalled overlays (Sheet, Alert, Menu, Popover, Notification)
    should use macOS metrics too. Default is iOS at every width. */
 .ad-container { container-type: inline-size; }
+
+/* 安全区变量：读系统 env()，非全屏浮层内用 .ad-no-safe-areas 重置，
+   避免 Sheet/Popover 里重复吃刘海和底部横条（Konsta 同款做法）。 */
+:root {
+  --ad-safe-area-top: env(safe-area-inset-top, 0px);
+  --ad-safe-area-right: env(safe-area-inset-right, 0px);
+  --ad-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --ad-safe-area-left: env(safe-area-inset-left, 0px);
+}
+.ad-no-safe-areas {
+  --ad-safe-area-top: 0px;
+  --ad-safe-area-right: 0px;
+  --ad-safe-area-bottom: 0px;
+  --ad-safe-area-left: 0px;
+}
+
+/* Hairline 真细线：伪元素 + DPR 缩放，2x 屏 0.5px、3x 屏 0.33px。
+   用法：元素加 .ad-hairline-bottom（或 -top），元素需 position:relative。 */
+.ad-hairline-top::before,
+.ad-hairline-bottom::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--ad-separator);
+  pointer-events: none;
+}
+.ad-hairline-top::before { top: 0; transform-origin: top; }
+.ad-hairline-bottom::after { bottom: 0; transform-origin: bottom; }
+@media (min-resolution: 2dppx) {
+  .ad-hairline-top::before, .ad-hairline-bottom::after { transform: scaleY(0.5); }
+}
+@media (min-resolution: 3dppx) {
+  .ad-hairline-top::before, .ad-hairline-bottom::after { transform: scaleY(0.334); }
+}
+
+/* 统一按压反馈：按下变暗不缩放（iOS 按钮口径），松手回弹。
+   组件各自的 :active 优先；新组件直接挂这个类。 */
+.ad-pressable {
+  transition: opacity 120ms ease;
+  &:active { opacity: 0.6; }
+}

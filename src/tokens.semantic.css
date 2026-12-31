@@ -1,0 +1,40 @@
+/* 备注: 自动生成，勿手改 — scripts/generate-tokens.mjs */
+/* 备注: 语义变量仅引用 primitive，不复制色值 */
+
+:root {
+  --ad-red: var(--ad-swatch-system-colors-1-red);
+  --ad-orange: var(--ad-swatch-system-colors-2-orange);
+  --ad-yellow: var(--ad-swatch-system-colors-3-yellow);
+  --ad-green: var(--ad-swatch-system-colors-4-green);
+  --ad-mint: var(--ad-swatch-system-colors-5-mint);
+  --ad-teal: var(--ad-swatch-system-colors-6-teal);
+  --ad-cyan: var(--ad-swatch-system-colors-7-cyan);
+  --ad-blue: var(--ad-swatch-system-colors-8-blue);
+  --ad-indigo: var(--ad-swatch-system-colors-9-indigo);
+  --ad-purple: var(--ad-swatch-system-colors-10-purple);
+  --ad-pink: var(--ad-swatch-system-colors-11-pink);
+  --ad-brown: var(--ad-swatch-system-colors-12-brown);
+  --ad-gray: var(--ad-swatch-grays-gray);
+  --ad-gray2: var(--ad-swatch-grays-gray-2);
+  --ad-gray3: var(--ad-swatch-grays-gray-3);
+  --ad-gray4: var(--ad-swatch-grays-gray-4);
+  --ad-gray5: var(--ad-swatch-grays-gray-5);
+  --ad-gray6: var(--ad-swatch-grays-gray-6);
+  --ad-label: var(--ad-swatch-labels-1-primary-vibrant);
+  --ad-secondary-label: var(--ad-swatch-labels-2-secondary-vibrant);
+  --ad-tertiary-label: var(--ad-swatch-labels-3-tertiary-vibrant);
+  --ad-quaternary-label: var(--ad-swatch-labels-4-quaternary-vibrant);
+  --ad-placeholder: var(--ad-swatch-labels-3-tertiary-vibrant);
+  --ad-separator: var(--ad-swatch-separators-non-opaque);
+  --ad-opaque-separator: var(--ad-swatch-separators-opaque);
+  --ad-fill: var(--ad-swatch-fills-1-primary-vibrant);
+  --ad-secondary-fill: var(--ad-swatch-fills-2-secondary-vibrant);
+  --ad-tertiary-fill: var(--ad-swatch-fills-3-tertiary-vibrant);
+  --ad-quaternary-fill: var(--ad-swatch-fills-4-quaternary);
+  --ad-background: var(--ad-swatch-backgrounds-primary-elevated);
+  --ad-secondary-background: var(--ad-swatch-backgrounds-secondary-elevated);
+  --ad-tertiary-background: var(--ad-swatch-backgrounds-tertiary-elevated);
+  --ad-grouped-background: var(--ad-swatch-backgrounds-grouped-primary-elevated);
+  --ad-secondary-grouped-background: var(--ad-swatch-backgrounds-grouped-secondary-elevated);
+  --ad-tertiary-grouped-background: var(--ad-swatch-backgrounds-grouped-tertiary-elevated);
+}

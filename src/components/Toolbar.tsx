@@ -1,3 +1,4 @@
+/** Toolbar 工具栏：底部/顶部玻璃条，条目数组驱动。 */
 /**
  * Toolbar — iOS 26 Liquid Glass toolbar.
  *

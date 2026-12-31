@@ -10,14 +10,14 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-left: 16px; /* kit top leading x16 */
-  margin-right: 16px;
+  margin-inline-start: 16px; /* kit top leading x16 */
+  margin-inline-end: 16px;
   max-width: calc(100vw - 32px);
 }
 
 .ad-toolbar-bottom {
-  margin-left: 28px; /* kit bottom groups x28 */
-  margin-right: 28px;
+  margin-inline-start: 28px; /* kit bottom groups x28 */
+  margin-inline-end: 28px;
   max-width: calc(100vw - 56px);
   margin-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
 }

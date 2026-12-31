@@ -1,0 +1,180 @@
+/* 备注: 侧边栏布局，宽度 260，头部 54，搜索区最小高度 44 */
+.ad-sidebar {
+  inline-size: 260px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ad-grouped-background);
+  color: var(--ad-label);
+  font-size: 15px;
+  box-sizing: border-box;
+  border-inline-end: 1px solid var(--ad-separator);
+}
+
+.ad-sidebar__header {
+  display: flex;
+  align-items: center;
+  min-block-size: 54px;
+  padding-inline: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.ad-sidebar__search {
+  padding-inline: 12px;
+  padding-block-end: 8px;
+}
+
+.ad-sidebar__search-input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ad-fill);
+  color: var(--ad-label);
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.ad-sidebar__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 8px;
+  overflow-y: auto;
+}
+
+.ad-sidebar__footer {
+  padding-block: 8px;
+  padding-inline: 8px;
+  border-block-start: 1px solid var(--ad-separator);
+}
+
+.ad-sidebar-section__title {
+  padding-block: 6px;
+  padding-inline: 16px;
+  font-size: 13px;
+  color: var(--ad-secondary-label);
+}
+
+.ad-sidebar-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-sidebar-item-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+  color: var(--ad-label);
+}
+
+.ad-sidebar-item.is-selected {
+  background: var(--ad-sidebar-selection);
+}
+
+.ad-sidebar-item.is-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ad-sidebar-item--level-1 {
+  padding-inline-start: 32px;
+}
+
+.ad-sidebar-item--level-2 {
+  padding-inline-start: 48px;
+}
+
+.ad-sidebar-item__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ad-sidebar-icon);
+  flex-shrink: 0;
+}
+
+.ad-sidebar-item__title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-sidebar-item__trailing {
+  font-size: 13px;
+  color: var(--ad-secondary-label);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.ad-sidebar-item__chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.ad-sidebar-item__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 备注: 行尾开关，按钮命中区 52x44，轨道 46x28 */
+.ad-sidebar-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.ad-sidebar-switch:disabled {
+  cursor: default;
+}
+
+.ad-sidebar-switch__track {
+  position: relative;
+  inline-size: 46px;
+  block-size: 28px;
+  border-radius: 999px;
+  background: var(--ad-fill);
+  box-sizing: border-box;
+}
+
+.ad-sidebar-switch.is-on .ad-sidebar-switch__track {
+  background: var(--ad-blue);
+}
+
+.ad-sidebar-switch__knob {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: inset-inline-start 0.15s ease;
+}
+
+.ad-sidebar-switch.is-on .ad-sidebar-switch__knob {
+  inset-inline-start: 21px;
+}

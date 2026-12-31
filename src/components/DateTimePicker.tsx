@@ -12,7 +12,7 @@ export interface DateTimePickerProps {
   /** 显示内容：date-time 日期加时间行、date 仅日历、time 仅时间行。默认 date-time。 */
   mode?: "date-time" | "date" | "time";
   /** inline 直接展开日历；compact 先显示日期/时间按钮（120×36 / 90×36），点按展开。默认 inline。 */
-  type?: "inline" | "compact";
+  variant?: "inline" | "compact";
   /** 时间行左侧标签，默认 kit 的 Time。 */
   timeLabel?: string;
   /** 无障碍标签。 */
@@ -57,7 +57,7 @@ export function DateTimePicker({
   defaultValue,
   onChange,
   mode = "date-time",
-  type = "inline",
+  variant = "inline",
   timeLabel = "Time",
   className,
   style,
@@ -69,7 +69,7 @@ export function DateTimePicker({
   const current = value ?? internal;
   const [viewYear, setViewYear] = useState(current.getFullYear());
   const [viewMonth, setViewMonth] = useState(current.getMonth());
-  const [open, setOpen] = useState(type === "inline");
+  const [open, setOpen] = useState(variant === "inline");
   const [openPart, setOpenPart] = useState<"date" | "time">("date");
 
   const commit = (next: Date) => {
@@ -213,8 +213,8 @@ export function DateTimePicker({
     </div>
   );
 
-  const showCalendar = mode !== "time" && (type === "inline" || (open && openPart === "date"));
-  const showTime = mode !== "date" && (type === "inline" || (open && openPart === "time"));
+  const showCalendar = mode !== "time" && (variant === "inline" || (open && openPart === "date"));
+  const showTime = mode !== "date" && (variant === "inline" || (open && openPart === "time"));
 
   return (
     <div
@@ -223,7 +223,7 @@ export function DateTimePicker({
       role="group"
       aria-label={rest["aria-label"] ?? "Date and time picker"}
     >
-      {type === "compact" && (
+      {variant === "compact" && (
         <div className="ad-datetime__buttons">
           {mode !== "time" && (
             <button

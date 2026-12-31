@@ -33,7 +33,7 @@
   /* Kit: text inset 8 inside the 14 card padding; title y22, message
      10 below title, buttons 24 below message. Left-aligned (align=0). */
   padding: 8px 8px 24px;
-  text-align: left;
+  text-align: start;
 }
 
 .ad-alert-title {

@@ -1,3 +1,4 @@
+/** ActionSheet 操作表：函数式 showActionSheet 优先，结果 {action, reason}。 */
 /**
  * ActionSheet — iOS 27 action sheet (UIAlertController .actionSheet).
  * One Liquid Glass card (radius 34, padding 14) with left-aligned

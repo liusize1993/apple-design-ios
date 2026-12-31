@@ -28,6 +28,8 @@ export interface MountOverlayOptions {
   escapeClosable?: boolean;
   /** Result used when closed via Escape. */
   escapeResult?: unknown;
+  /** 关闭守卫：返回 false 或 resolve(false) 时阻止一切关闭路径（mask/Escape/close）。 */
+  canDismiss?: () => boolean | Promise<boolean>;
 }
 
 interface StackEntry {
@@ -199,6 +201,28 @@ export function mountOverlay<T>(
   };
 
   const close = (result?: T): void => {
+    if (isClosed) {
+      return;
+    }
+    // canDismiss 守卫走所有关闭路径；异步守卫期间防重入。
+    if (options?.canDismiss) {
+      if (dismissCheckPending) return;
+      dismissCheckPending = true;
+      Promise.resolve()
+        .then(() => options.canDismiss!())
+        .then((allowed) => {
+          dismissCheckPending = false;
+          if (allowed) forceClose(result);
+        })
+        .catch(() => { dismissCheckPending = false; });
+      return;
+    }
+    forceClose(result);
+  };
+
+  let dismissCheckPending = false;
+
+  const forceClose = (result?: T): void => {
     if (isClosed) {
       return;
     }

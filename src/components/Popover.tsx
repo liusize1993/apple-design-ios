@@ -1,3 +1,4 @@
+/** Popover 气泡弹窗：锚点定位，函数式 showPopover 优先。 */
 /**
  * Popover — iOS 27 popover (UIPopoverPresentationController, iPad).
  * Material-thick card, radius 13, with a 56x13 cartouche arrow at the

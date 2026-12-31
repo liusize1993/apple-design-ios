@@ -40,7 +40,9 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm run build:lib",
     "docs:dev": "dumi dev",
-    "docs:build": "dumi build"
+    "docs:build": "dumi build",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "tokens:check": "node scripts/generate-tokens.mjs --check"
   },
   "type": "module",
   "types": "./dist-lib/types/index.d.ts",

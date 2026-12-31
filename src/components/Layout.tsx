@@ -1,3 +1,4 @@
+/** Layout 页面布局容器：安全区与分组背景。 */
 /**
  * Layout — outermost page wrapper, from the iOS 27 kit's Layout
  * Guides page. Wrap a whole page in it and the distances come

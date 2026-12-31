@@ -1,3 +1,4 @@
+/** Sheet 底部弹窗：拖拽吸附 detents，下拉关闭，函数式 showSheet 优先。 */
 /**
  * Sheet — iOS 27 sheet (UISheetPresentationController).
  * Large detent: full width, 38pt top corners, 62pt top strip, white.

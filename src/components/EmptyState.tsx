@@ -1,3 +1,4 @@
+/** EmptyState 空状态：图标、标题、说明与可选动作。 */
 /**
  * EmptyState — iOS 27 content-unavailable view
  * (UIContentUnavailableView). Centered 40pt symbol, Bold 22 title,

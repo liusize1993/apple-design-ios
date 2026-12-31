@@ -15,7 +15,7 @@ export interface ButtonProps {
   /** 按钮文字内容；只传 icon 不传 children 时为圆形图标按钮。 */
   children?: ReactNode;
   /** 视觉样式，默认 "prominent"。 */
-  type?: ButtonVariant;
+  variant?: ButtonVariant;
   /** 尺寸，默认 "regular"。 */
   size?: ButtonSize;
   /**
@@ -31,8 +31,8 @@ export interface ButtonProps {
   disabled?: boolean;
   /** 点击回调。 */
   onClick?: MouseEventHandler<HTMLButtonElement>;
-  /** 原生 button type，默认 "button"。 */
-  htmlType?: "button" | "submit" | "reset";
+  /** 原生 button type（type 归原生，视觉样式用 variant），默认 "button"。 */
+  type?: "button" | "submit" | "reset";
   /** 是否撑满容器宽度。 */
   fullWidth?: boolean;
   /** 无障碍标签，纯图标按钮时必填。 */
@@ -50,14 +50,14 @@ export interface ButtonProps {
  */
 export function Button({
   children,
-  type = "prominent",
+  variant = "prominent",
   size = "regular",
   role,
   tint,
   icon,
   disabled = false,
   onClick,
-  htmlType = "button",
+  type = "button",
   fullWidth = false,
   className,
   style,
@@ -67,16 +67,16 @@ export function Button({
   // Destructive is red text, never a solid red fill: it must not feed the
   // tint slot that prominent/glass-tinted paint as a filled background.
   const effectiveTint = destructive ? undefined : tint;
-  const glassTinted = type === "glass" && effectiveTint !== undefined;
+  const glassTinted = variant === "glass" && effectiveTint !== undefined;
   const iconOnly = children === undefined || children === null;
 
   const classes = [
     "ad-button",
-    `ad-button--${type}`,
+    `ad-button--${variant}`,
     `ad-button--${size}`,
     glassTinted ? "ad-button--glass-tinted" : "",
     destructive ? "ad-button--destructive" : "",
-    type === "glass" ? "ad-glass" : "",
+    variant === "glass" ? "ad-glass" : "",
     fullWidth ? "ad-button--full-width" : "",
     iconOnly ? "ad-button--icon-only" : "",
     className ?? "",
@@ -93,7 +93,7 @@ export function Button({
 
   return (
     <button
-      type={htmlType}
+      type={type}
       className={classes}
       style={mergedStyle}
       disabled={disabled}

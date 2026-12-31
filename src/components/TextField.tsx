@@ -15,7 +15,7 @@ export interface TextFieldProps {
    * `"filled"` (default) sits on a tertiary-fill background;
    * `"plain"` has no background, for use inside a grouped white card.
    */
-  style?: TextFieldStyle;
+  variant?: TextFieldStyle;
   /** Leading label inside the field, e.g. 名称 in a form row. */
   label?: ReactNode;
   /** Placeholder shown while empty, in the placeholder color. */
@@ -58,7 +58,7 @@ export interface TextFieldProps {
 
 /** An iOS text field, controlled or uncontrolled. */
 export function TextField({
-  style = "plain",
+  variant = "plain",
   label,
   placeholder,
   value,
@@ -90,7 +90,7 @@ export function TextField({
 
   const classes = [
     "ad-text-field",
-    `ad-text-field--${style}`,
+    `ad-text-field--${variant}`,
     disabled ? "ad-text-field--disabled" : null,
     className,
   ]

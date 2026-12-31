@@ -1,3 +1,4 @@
+/** NavigationBar 导航栏：大标题与内联两种形态，滚动折叠见组件内说明。 */
 /**
  * NavigationBar — iOS 26 navigation bar.
  *

@@ -1,3 +1,4 @@
+/** Notification 顶部通知横幅：函数式 notify 优先。 */
 /**
  * Notification — iOS 27 banner notification. Liquid Glass banner
  * (radius 22, 370 wide on iPhone) sliding in from the top: 38.333pt

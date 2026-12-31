@@ -9,6 +9,7 @@
  */
 import type { ReactNode } from "react";
 import { mountOverlay, type OverlayHandle } from "./mount";
+import { Toast, type ToastProps } from "../components/Toast";
 
 import {
   Alert,
@@ -57,6 +58,17 @@ export type CloseablePromise<T> = Promise<T> & {
   close: (result?: T) => void;
 };
 
+/** 浮层关闭原因：选中 / 点遮罩 / Escape / 程序关闭。 */
+export type OverlayCloseReason = "selected" | "mask" | "escape" | "close";
+
+/** 选择型浮层（Alert/ActionSheet/Menu）的统一结果形状。 */
+export interface OverlayResult<A> {
+  /** 选中的动作/条目，未选为 null。 */
+  action: A | null;
+  /** 关闭原因。 */
+  reason: OverlayCloseReason;
+}
+
 export type ShowAlertOptions = Omit<AlertProps, "open" | "onClose" | "container"> & {
   anchor?: Element | null;
 };
@@ -100,11 +112,11 @@ function isElement(value: unknown): value is Element {
 /**
  * Show an alert and resolve with the selected action or null on dismiss.
  */
-export function showAlert(options: ShowAlertOptions): CloseablePromise<AlertAction | null> {
+export function showAlert(options: ShowAlertOptions): CloseablePromise<OverlayResult<AlertAction>> {
   const { anchor, ...rest } = options;
   let selectedAction: AlertAction | null = null;
 
-  const handle = mountOverlay<AlertAction | null>(
+  const handle = mountOverlay<OverlayResult<AlertAction>>(
     (close, container) => (
       <Alert
         open
@@ -118,19 +130,22 @@ export function showAlert(options: ShowAlertOptions): CloseablePromise<AlertActi
         }))}
         container={container}
         onClose={(action?: AlertAction | null) => {
-          close(selectedAction ?? action ?? null);
+          const chosen = selectedAction ?? action ?? null;
+          close({ action: chosen, reason: chosen ? "selected" : "mask" });
         }}
       />
     ),
     {
       anchor: anchor ?? null,
       escapeClosable: true,
-      escapeResult: null,
+      escapeResult: { action: null, reason: "escape" },
     },
   );
 
-  const closeable = handle.closed as CloseablePromise<AlertAction | null>;
-  closeable.close = (result: AlertAction | null = null) => {
+  const closeable = handle.closed as CloseablePromise<OverlayResult<AlertAction>>;
+  closeable.close = (
+    result: OverlayResult<AlertAction> = { action: null, reason: "close" },
+  ) => {
     handle.close(result);
   };
 
@@ -142,11 +157,11 @@ export function showAlert(options: ShowAlertOptions): CloseablePromise<AlertActi
  */
 export function showActionSheet(
   options: ShowActionSheetOptions,
-): CloseablePromise<ActionSheetAction | null> {
+): CloseablePromise<OverlayResult<ActionSheetAction>> {
   const { anchor, ...rest } = options;
   let selectedAction: ActionSheetAction | null = null;
 
-  const handle = mountOverlay<ActionSheetAction | null>(
+  const handle = mountOverlay<OverlayResult<ActionSheetAction>>(
     (close, container) => (
       <ActionSheet
         open
@@ -160,19 +175,22 @@ export function showActionSheet(
         }))}
         container={container}
         onClose={(action?: ActionSheetAction | null) => {
-          close(selectedAction ?? action ?? null);
+          const chosen = selectedAction ?? action ?? null;
+          close({ action: chosen, reason: chosen ? "selected" : "mask" });
         }}
       />
     ),
     {
       anchor: anchor ?? null,
       escapeClosable: true,
-      escapeResult: null,
+      escapeResult: { action: null, reason: "escape" },
     },
   );
 
-  const closeable = handle.closed as CloseablePromise<ActionSheetAction | null>;
-  closeable.close = (result: ActionSheetAction | null = null) => {
+  const closeable = handle.closed as CloseablePromise<OverlayResult<ActionSheetAction>>;
+  closeable.close = (
+    result: OverlayResult<ActionSheetAction> = { action: null, reason: "close" },
+  ) => {
     handle.close(result);
   };
 
@@ -249,7 +267,7 @@ export function notify(options: NotifyOptions): OverlayHandle<void> {
  * Show a Menu imperatively. If `anchor` is an Element, its bounding rect is
  * captured immediately and used for appearance detection.
  */
-export function showMenu(options: ShowMenuOptions): CloseablePromise<MenuItem | null> {
+export function showMenu(options: ShowMenuOptions): CloseablePromise<OverlayResult<MenuItem>> {
   const { anchor, items, width, className } = options;
   const anchorElement = isElement(anchor) ? anchor : null;
   const anchorRect: MenuAnchorRect = isElement(anchor)
@@ -268,7 +286,7 @@ export function showMenu(options: ShowMenuOptions): CloseablePromise<MenuItem | 
 
   let selectedItem: MenuItem | null = null;
 
-  const handle = mountOverlay<MenuItem | null>(
+  const handle = mountOverlay<OverlayResult<MenuItem>>(
     (close, container) => (
       <Menu
         open
@@ -290,19 +308,22 @@ export function showMenu(options: ShowMenuOptions): CloseablePromise<MenuItem | 
         className={className}
         container={container}
         onClose={(item?: MenuItem | null) => {
-          close(selectedItem ?? item ?? null);
+          const chosen = selectedItem ?? item ?? null;
+          close({ action: chosen, reason: chosen ? "selected" : "mask" });
         }}
       />
     ),
     {
       anchor: anchorElement,
       escapeClosable: true,
-      escapeResult: null,
+      escapeResult: { action: null, reason: "escape" },
     },
   );
 
-  const closeable = handle.closed as CloseablePromise<MenuItem | null>;
-  closeable.close = (result: MenuItem | null = null) => {
+  const closeable = handle.closed as CloseablePromise<OverlayResult<MenuItem>>;
+  closeable.close = (
+    result: OverlayResult<MenuItem> = { action: null, reason: "close" },
+  ) => {
     handle.close(result);
   };
 
@@ -359,4 +380,42 @@ export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
       escapeClosable: true,
     },
   );
+}
+
+/** toast() 选项。 */
+export type ToastOptions = Omit<ToastProps, "open" | "children" | "onClose" | "container"> & {
+  anchor?: Element | null;
+};
+
+// Toast 队列：同一时间只显示一条，后来排队（FIFO）。
+let toastQueue: Promise<void> = Promise.resolve();
+
+/**
+ * 函数式轻提示：toast("已保存") 一行调用，自动消失，进浮层栈。
+ * 返回句柄可提前 close()，closed 在消失后 resolve。
+ */
+export function toast(
+  message: ReactNode,
+  options: ToastOptions = {},
+): OverlayHandle<void> {
+  const { anchor, ...rest } = options;
+  let handle: OverlayHandle<void> | null = null;
+  let resolveClosed!: () => void;
+  const closed = new Promise<void>((resolve) => { resolveClosed = resolve; });
+  toastQueue = toastQueue.then(async () => {
+    handle = mountOverlay<void>(
+      (close, container) => (
+        <Toast open {...rest} container={container} onClose={() => close()}>
+          {message}
+        </Toast>
+      ),
+      { anchor: anchor ?? null, escapeClosable: false },
+    );
+    await handle.closed;
+    resolveClosed();
+  });
+  return {
+    close: () => handle?.close(),
+    closed,
+  };
 }

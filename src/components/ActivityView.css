@@ -97,7 +97,7 @@
   font: 400 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
   color: var(--ad-label);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }

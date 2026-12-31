@@ -1,3 +1,4 @@
+/** ActivityView 分享面板：函数式 showActivityView 优先。 */
 /**
  * ActivityView — iOS 27 share sheet (UIActivityViewController).
  * Presented as a Sheet: a horizontally scrolling row of apps (66pt

@@ -1,3 +1,4 @@
+/** Alert 警告弹窗：函数式 showAlert 优先，声明式保留；结果 {action, reason}。 */
 /**
  * Alert — iOS 27 alert (UIAlertController .alert), Liquid Glass regular.
  * Centered 300pt card, radius 34, left-aligned title/message, capsule

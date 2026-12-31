@@ -1,260 +1,356 @@
-/* List / ListSection / ListRow — iOS 27 Sketch Lists 页读数：
-   Grouped 母版 402 宽、margin 16、内容 370、section 间距 20、
-   卡片 r26（corners:26）Backgrounds Grouped Secondary；
-   Row 高 52 / Large 68、pad 0/16、gap 16、Title Regular 17/22
-   Primary、Subtitle Regular 15/18 Secondary（Large 中
-   Title y=14、Subtitle y=36）、Detail Regular 17/22 Secondary、
-   Chevron Semibold 17 Tertiary、Checkmark Semibold 17 Primary、
-   Info Blue；分隔线为内容 Stack 底边框 1px
-   Separators/Non-Opaque（Light 黑@0.12 / Dark 白@0.12），
-   左起于内容、右内缩 16；
-   Header（Nested）pad 10/16、Semibold 17/22 Secondary，
-   Footer pad 8/16/6、Regular 13/16 Secondary。
-   Leading 图标方块 29×29 r7 非 kit 元素（kit Leading 为
-   52×52 Placeholder / 34×36 Symbol），保留既有 API 并注明。 */
+/* List / ListSection / ListRow — iOS 风格列表与行级滑动操作样式 */
 
 .ad-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px; /* Sketch grouped example: section gap 20 */
-  padding: 20px 0;
-  color: var(--ad-label);
+display: flex;
+flex-direction: column;
+gap: 20px;
+padding-block: 20px;
+padding-inline: 0;
+color: var(--ad-label);
 }
 
 .ad-list--grouped,
 .ad-list--insetGrouped {
-  background: var(--ad-grouped-background);
+background: var(--ad-grouped-background);
 }
 
 .ad-list--plain {
-  background: var(--ad-background);
-  gap: 0;
-  padding: 0 0 20px;
+background: var(--ad-background);
+gap: 0;
+padding-block: 0 20px;
 }
 
-/* Section */
+/* 分组 Header / Footer */
 
 .ad-list-section__header,
 .ad-list-section__footer {
-  color: var(--ad-secondary-label);
-  /* Sketch Header/Footer symbols: text x=16 within the 370-wide
-     section, aligned with row content padding 16. */
-  padding: 0 16px;
-  overflow-wrap: anywhere;
+color: var(--ad-secondary-label);
+padding-inline: 16px;
+overflow-wrap: anywhere;
 }
 
-/* Header = kit Nested header: pad 10/16, Semibold 17/22 Secondary. */
 .ad-list-section__header {
-  font: 600 17px/22px var(--ad-font);
-  letter-spacing: -0.43px;
-  padding: 10px 16px;
+font: 600 17px/22px var(--ad-font);
+letter-spacing: -0.43px;
+padding-block: 10px;
 }
 
 .ad-list-section__footer {
-  font: 400 13px/16px var(--ad-font);
-  letter-spacing: -0.08px;
-  padding: 8px 16px 6px;
+font: 400 13px/16px var(--ad-font);
+letter-spacing: -0.08px;
+padding-block: 8px 6px;
 }
 
 .ad-list--grouped .ad-list-section,
 .ad-list--insetGrouped .ad-list-section {
-  margin: 0 var(--ad-list-margin);
+margin-inline: var(--ad-list-margin);
 }
 
 .ad-list--grouped .ad-list-section__card,
 .ad-list--insetGrouped .ad-list-section__card {
-  background: var(--ad-secondary-grouped-background);
-  border-radius: 26px;
-  overflow: hidden;
+background: var(--ad-secondary-grouped-background);
+border-radius: 26px;
+overflow: hidden;
 }
 
 .ad-list--plain .ad-list-section__card {
-  background: var(--ad-background);
+background: var(--ad-background);
 }
 
-/* Plain 无 kit 母版，header/footer 沿用 Nested/Footer 读数。 */
-
-/* Row */
+/* 列表行主体 */
 
 .ad-list-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 8px 16px; /* List Row 内边距左右16 读数; vertical padding lets wrapped text breathe */
-  color: var(--ad-label);
-  user-select: none;
-  -webkit-user-select: none;
+position: relative;
+display: flex;
+align-items: center;
+gap: 16px;
+padding-block: 8px;
+padding-inline: 16px;
+color: var(--ad-label);
+user-select: none;
+-webkit-user-select: none;
 }
 
 .ad-list-row--regular {
-  min-height: var(--ad-row-height);
+min-block-size: var(--ad-row-height);
 }
 
 .ad-list-row--tall {
-  min-height: var(--ad-row-height-tall);
+min-block-size: var(--ad-row-height-tall);
 }
 
-/* Separator: 1px Separators/Non-Opaque, content-inset. */
+/* 1px 内容缩进分隔线 */
 .ad-list-row::after {
-  content: "";
-  position: absolute;
-  /* Left = content start (row pad 16, or past the icon tile). */
-  left: 16px;
-  right: 16px;
-  bottom: 0;
-  height: 1px;
-  background: rgb(0 0 0 / 0.12);
+content: "";
+position: absolute;
+inset-inline-start: 16px;
+inset-inline-end: 16px;
+inset-block-end: 0;
+block-size: 1px;
+background: rgb(0 0 0 / 0.12);
 }
 
 .ad-list-row--has-icon::after {
-  left: 61px; /* 16 内边距 + 29 图标 + 16 gap */
+inset-inline-start: 61px;
 }
 
-.ad-list-section__card > .ad-list-row:last-child::after {
-  display: none;
+.ad-list-section__card > .ad-list-row:last-child::after,
+.ad-list-section__card > .ad-list-row-swipe:last-child .ad-list-row::after {
+display: none;
 }
 
 .ad-list-row--interactive {
-  cursor: pointer;
-  outline: none;
+cursor: pointer;
+outline: none;
 }
 
 .ad-list-row--interactive:active {
-  background: var(--ad-gray5);
+background: var(--ad-gray5);
+}
+
+/* 拖拽滑动过程中抑制点击按压高亮 */
+.ad-list-row-swipe__content--dragging .ad-list-row--interactive:active {
+background: transparent;
 }
 
 .ad-list-row--disabled {
-  color: var(--ad-tertiary-label);
-  pointer-events: none;
+color: var(--ad-tertiary-label);
+pointer-events: none;
 }
 
-/* Icon square retained at 29pt; Sketch 22x22/r11 is a placeholder accessory. */
 .ad-list-row__icon {
-  flex: none;
-  width: 29px;
-  height: 29px;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  color: var(--ad-on-tint);
-  background: var(--ad-gray);
-  overflow: hidden;
+flex: none;
+inline-size: 29px;
+block-size: 29px;
+border-radius: 7px;
+display: grid;
+place-items: center;
+color: var(--ad-on-tint);
+background: var(--ad-gray);
+overflow: hidden;
 }
 
 .ad-list-row__icon svg {
-  width: 18px;
-  height: 18px;
-  display: block;
+inline-size: 18px;
+block-size: 18px;
+display: block;
 }
 
 .ad-list-row__text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0;
+flex: 1;
+min-inline-size: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 0;
 }
 
-/* Long titles wrap fully; a detail row must never hide text behind an
-   ellipsis (2026-12-27 task-detail screenshot). */
 .ad-list-row__title {
-  font: var(--ad-text-body);
-  letter-spacing: -0.43px;
-  white-space: normal;
-  overflow-wrap: anywhere;
+font: var(--ad-text-body);
+letter-spacing: -0.43px;
+white-space: normal;
+overflow-wrap: anywhere;
 }
 
 .ad-list-row__subtitle {
-  font: 400 15px/18px var(--ad-font); /* kit Large row Subtitle 15/18 */
-  letter-spacing: -0.24px;
-  color: var(--ad-secondary-label);
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+font: 400 15px/18px var(--ad-font);
+letter-spacing: -0.24px;
+color: var(--ad-secondary-label);
+white-space: pre-line;
+overflow-wrap: anywhere;
 }
 
-/* Content column takes the available width; the value is a trailing
-   label at natural width, capped so a long detail value wraps
-   balanced instead of squeezing the label. The earlier rule capped
-   the text column at 40% whenever a value existed, which squeezed
-   title+subtitle task rows into a narrow left column with a huge
-   blank middle (Liu screenshot 2026-12-27). Konsta/Framework7 list
-   items do the same: inner content flexes, the after/value label
-   stays natural width before the chevron. */
 .ad-list-row__value {
-  flex: 0 1 auto;
-  max-width: 62%;
-  min-width: 0;
-  font: var(--ad-text-body);
-  letter-spacing: -0.43px;
-  color: var(--ad-secondary-label);
-  text-align: right;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+flex: 0 1 auto;
+max-inline-size: 62%;
+min-inline-size: 0;
+font: var(--ad-text-body);
+letter-spacing: -0.43px;
+color: var(--ad-secondary-label);
+text-align: end;
+white-space: normal;
+overflow-wrap: anywhere;
+text-wrap: balance;
 }
 
 .ad-list-row__trailing {
-  flex: none;
-  display: flex;
-  align-items: center;
+flex: none;
+display: flex;
+align-items: center;
 }
 
 .ad-list-row__accessory {
-  flex: none;
-  display: flex;
-  align-items: center;
-  color: var(--ad-tertiary-label);
+flex: none;
+display: flex;
+align-items: center;
+color: var(--ad-tertiary-label);
 }
 
 .ad-list-row__accessory-icon {
-  display: block;
+display: block;
 }
 
 .ad-list-row__accessory-icon--check {
-  color: var(--ad-label); /* kit Checkmark Semibold 17 Primary */
+color: var(--ad-label);
 }
 
 .ad-list-row__accessory-icon--detail {
-  color: var(--ad-tint);
+color: var(--ad-tint);
 }
 
-/* Destructive + button variants */
+/* 破坏性行与按钮行变体 */
 
 .ad-list-row--destructive .ad-list-row__title,
 .ad-list-row--destructive .ad-list-row__button-title {
-  color: var(--ad-red);
+color: var(--ad-red);
 }
 
 .ad-list-row--button {
-  justify-content: center;
+justify-content: center;
 }
 
 .ad-list-row__button-title {
-  font: var(--ad-text-body);
-  letter-spacing: -0.43px;
-  color: var(--ad-tint);
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: anywhere;
+font: var(--ad-text-body);
+letter-spacing: -0.43px;
+color: var(--ad-tint);
+text-align: center;
+white-space: normal;
+overflow-wrap: anywhere;
 }
 
 .ad-list-row--disabled .ad-list-row__subtitle,
 .ad-list-row--disabled .ad-list-row__value,
 .ad-list-row--disabled .ad-list-row__button-title {
-  color: var(--ad-tertiary-label);
+color: var(--ad-tertiary-label);
 }
 
-/* Responsive: grouped list caps width and centers on iPad/desktop. */
+/* 尾侧滑动操作（iOS Swipe Actions） */
+
+.ad-list-row-swipe {
+position: relative;
+overflow: hidden;
+}
+
+.ad-list-row-swipe__content {
+position: relative;
+z-index: 1;
+background: var(--ad-secondary-grouped-background);
+touch-action: pan-y;
+will-change: transform;
+transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ad-list--plain .ad-list-row-swipe__content {
+background: var(--ad-background);
+}
+
+.ad-list-row-swipe__content--dragging {
+transition: none;
+}
+
+.ad-list-row-swipe__actions {
+position: absolute;
+inset-block: 0;
+inset-inline-end: 0;
+display: flex;
+align-items: stretch;
+justify-content: flex-end;
+}
+
+.ad-list-row-swipe__action {
+appearance: none;
+border: 0;
+margin: 0;
+flex: 1 0 auto;
+min-inline-size: 74px;
+min-block-size: 44px;
+padding-inline: 12px;
+padding-block: 8px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 4px;
+color: var(--ad-on-tint);
+font: 500 13px/16px var(--ad-font);
+letter-spacing: -0.08px;
+white-space: nowrap;
+cursor: pointer;
+user-select: none;
+-webkit-user-select: none;
+transition: flex-grow 0.16s ease, opacity 0.12s ease;
+}
+
+.ad-list-row-swipe__action:active {
+filter: brightness(0.92);
+}
+
+.ad-list-row-swipe__action--primary {
+background: var(--ad-tint);
+}
+
+.ad-list-row-swipe__action--secondary {
+background: var(--ad-gray);
+}
+
+/* iOS 滑动删除例外：使用 --ad-red 实色背景 + 白色文字 */
+.ad-list-row-swipe__action--destructive {
+background: var(--ad-red);
+}
+
+.ad-list-row-swipe__action--armed {
+flex: 1 1 auto;
+}
+
+.ad-list-row-swipe__action--hidden {
+flex: 0 0 0;
+min-inline-size: 0;
+padding-inline: 0;
+opacity: 0;
+overflow: hidden;
+pointer-events: none;
+}
+
+.ad-list-row-swipe__action-icon {
+display: grid;
+place-items: center;
+inline-size: 20px;
+block-size: 20px;
+}
+
+.ad-list-row-swipe__action-icon svg {
+inline-size: 100%;
+block-size: 100%;
+display: block;
+}
+
+.ad-list-row-swipe__action-label {
+display: block;
+}
+
+/* 响应式宽度上限 */
+
 @container (min-width: 768px) {
-  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; width: 100%; }
+.ad-list {
+max-inline-size: var(--ad-readable-width);
+margin-inline: auto;
+inline-size: 100%;
 }
-@media (min-width: 768px) {
-  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; }
 }
 
-[data-ad-appearance="dark"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+@media (min-width: 768px) {
+.ad-list {
+max-inline-size: var(--ad-readable-width);
+margin-inline: auto;
+}
+}
+
+[data-ad-appearance="dark"] .ad-list-row::after {
+background: rgb(255 255 255 / 0.12);
+}
+
 @media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+[data-ad-appearance="auto"] .ad-list-row::after {
+background: rgb(255 255 255 / 0.12);
+}
 }

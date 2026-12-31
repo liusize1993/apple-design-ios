@@ -1,3 +1,4 @@
+/** Menu 菜单：锚点弹出，条目数组驱动，结果 {action, reason}。 */
 /**
  * Menu — iOS 27 menu (UIMenu). Liquid Glass card, radius 32, 250 wide
  * on iPhone (238 on iPad), 42pt rows with the symbol leading and the

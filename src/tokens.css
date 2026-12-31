@@ -1,3 +1,4 @@
+/* 颜色语义变量已迁到生成文件 tokens.primitives.css + tokens.semantic.css（引用不拍扁，源头 design/kit-extraction）。本文件只剩非 swatch 变量：玻璃/材质/字阶/尺寸等，逐项标注来源。 */
 /**
  * Apple Design tokens — 1:1 from Apple iOS/iPadOS 27 UI Kit (Figma, Apple Design Resources,
  * updated 2026-10-28) Colors / Text Styles pages. Color and type values
@@ -11,53 +12,18 @@
  */
 :root {
   /* Accents (Figma Colors / Accents, Light) */
-  --ad-red: #ff383c;
-  --ad-orange: #ff8d28;
-  --ad-yellow: #ffcc00;
-  --ad-green: #34c759;
-  --ad-mint: #00c8b3;
-  --ad-teal: #00c3d0;
-  --ad-cyan: #00c0e8;
-  --ad-blue: #0088ff;
-  --ad-indigo: #6155f5;
-  --ad-purple: #cb30e0;
-  --ad-pink: #ff2d55;
-  --ad-brown: #ac7f5e;
 
   /* Grays (Figma Colors / Grays, Light) */
-  --ad-gray: #8e8e93;
-  --ad-gray2: #aeaeb2;
-  --ad-gray3: #c7c7cc;
-  --ad-gray4: #d1d1d6;
-  --ad-gray5: #e5e5ea;
-  --ad-gray6: #f2f2f7;
 
   /* Labels */
-  --ad-label: #000000;
-  --ad-secondary-label: #3c3c4399;
-  --ad-tertiary-label: #3c3c434d;
-  --ad-quaternary-label: #3c3c432e;
-  --ad-placeholder: #3c3c434c; /* Sketch Text Fields/Light/Placeholder: alpha 0.3 */
 
   /* Separators */
-  --ad-separator: rgb(0 0 0 / 0.12); /* kit Separators/Light/Non-Opaque */
-  --ad-opaque-separator: #c6c6c8;
 
   /* Fills */
-  --ad-fill: rgb(120 120 120 / 0.2); /* kit Fills/Light/Primary #787878@0.2 */
-  --ad-secondary-fill: #78788029;
-  --ad-tertiary-fill: #7676801f;
-  --ad-quaternary-fill: #74748014;
 
   /* Backgrounds — system set */
-  --ad-background: #ffffff;
-  --ad-secondary-background: #f2f2f7;
-  --ad-tertiary-background: #ffffff;
 
   /* Backgrounds — grouped set */
-  --ad-grouped-background: #f2f2f7;
-  --ad-secondary-grouped-background: #ffffff;
-  --ad-tertiary-grouped-background: #f2f2f7;
 
   /* Miscellaneous (Figma Colors / Miscellaneous, Light) */
   --ad-buttons-tinted: #0088ff26;
@@ -381,47 +347,12 @@
 
 /* Dark appearance (Figma Colors, Dark mode) */
 [data-ad-appearance="dark"] {
-  --ad-red: #ff4245;
-  --ad-orange: #ff9230;
-  --ad-yellow: #ffd600;
-  --ad-green: #30d158;
-  --ad-mint: #00dac3;
-  --ad-teal: #00d2e0;
-  --ad-cyan: #3cd3fe;
-  --ad-blue: #0091ff;
-  --ad-indigo: #6d7cff;
-  --ad-purple: #db34f2;
-  --ad-pink: #ff375f;
-  --ad-brown: #b78a66;
 
-  --ad-gray: #8e8e93;
-  --ad-gray2: #636366;
-  --ad-gray3: #48484a;
-  --ad-gray4: #3a3a3c;
-  --ad-gray5: #2c2c2e;
-  --ad-gray6: #1c1c1e;
 
-  --ad-label: #ffffff;
-  --ad-secondary-label: #ebebf599;
-  --ad-tertiary-label: #ebebf54d;
-  --ad-quaternary-label: #ebebf52e;
-  --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
 
-  --ad-separator: rgb(255 255 255 / 0.12); /* kit Separators/Dark/Non-Opaque */
-  --ad-opaque-separator: #38383a;
 
-  --ad-fill: #7878805c;
-  --ad-secondary-fill: #78788052;
-  --ad-tertiary-fill: #7676803d;
-  --ad-quaternary-fill: #7676802e;
 
-  --ad-background: #000000;
-  --ad-secondary-background: #1c1c1e;
-  --ad-tertiary-background: #2c2c2e;
 
-  --ad-grouped-background: #000000;
-  --ad-secondary-grouped-background: #1c1c1e;
-  --ad-tertiary-grouped-background: #2c2c2e;
 
   --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
@@ -487,40 +418,6 @@
 
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] {
-    --ad-red: #ff4245;
-    --ad-orange: #ff9230;
-    --ad-yellow: #ffd600;
-    --ad-green: #30d158;
-    --ad-mint: #00dac3;
-    --ad-teal: #00d2e0;
-    --ad-cyan: #3cd3fe;
-    --ad-blue: #0091ff;
-    --ad-indigo: #6d7cff;
-    --ad-purple: #db34f2;
-    --ad-pink: #ff375f;
-    --ad-brown: #b78a66;
-    --ad-gray2: #636366;
-    --ad-gray3: #48484a;
-    --ad-gray4: #3a3a3c;
-    --ad-gray5: #2c2c2e;
-    --ad-gray6: #1c1c1e;
-    --ad-label: #ffffff;
-    --ad-secondary-label: #ebebf599;
-    --ad-tertiary-label: #ebebf54d;
-    --ad-quaternary-label: #ebebf52e;
-    --ad-placeholder: #ebebf54c; /* Sketch Dark alpha 0.3 */
-    --ad-separator: rgb(255 255 255 / 0.12); /* kit Separators/Dark/Non-Opaque */
-    --ad-opaque-separator: #38383a;
-    --ad-fill: #7878805c;
-    --ad-secondary-fill: #78788052;
-    --ad-tertiary-fill: #7676803d;
-    --ad-quaternary-fill: #7676802e;
-    --ad-background: #000000;
-    --ad-secondary-background: #1c1c1e;
-    --ad-tertiary-background: #2c2c2e;
-    --ad-grouped-background: #000000;
-    --ad-secondary-grouped-background: #1c1c1e;
-    --ad-tertiary-grouped-background: #2c2c2e;
     --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
     --ad-sidebar-selection: #ffffff1a;

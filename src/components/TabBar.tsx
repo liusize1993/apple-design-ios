@@ -1,3 +1,4 @@
+/** TabBar 底部标签栏：玻璃胶囊，角标走 Badge。 */
 /**
  * TabBar — iOS 26 floating Liquid Glass tab bar.
  *

@@ -42,7 +42,7 @@
 }
 
 .ad-keyboard__suggestion + .ad-keyboard__suggestion {
-  border-left: 1px solid rgb(0 0 0 / 0.22);
+  border-inline-start: 1px solid rgb(0 0 0 / 0.22);
 }
 
 /* 键区 */
@@ -134,7 +134,7 @@
   background: rgb(237 237 237 / 0.32);
 }
 [data-ad-appearance="dark"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
-  border-left-color: rgb(255 255 255 / 0.22);
+  border-inline-start-color: rgb(255 255 255 / 0.22);
 }
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-keyboard {
@@ -149,6 +149,6 @@
     background: rgb(237 237 237 / 0.32);
   }
   [data-ad-appearance="auto"] .ad-keyboard__suggestion + .ad-keyboard__suggestion {
-    border-left-color: rgb(255 255 255 / 0.22);
+    border-inline-start-color: rgb(255 255 255 / 0.22);
   }
 }

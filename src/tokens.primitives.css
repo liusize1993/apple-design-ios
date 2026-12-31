@@ -1,0 +1,245 @@
+/* 备注: 自动生成，勿手改 — scripts/generate-tokens.mjs */
+
+:root {
+  /* 6574E07C-F025-4EC2-8929-B9C519DFE246 Backgrounds Grouped/Light/Primary */
+  --ad-swatch-backgrounds-grouped-primary: rgb(242 242 247 / 1);
+  /* 4A1417FB-578D-42BC-B3FC-7FCBB1C6EAAC Backgrounds Grouped/Light/Secondary */
+  --ad-swatch-backgrounds-grouped-secondary: rgb(255 255 255 / 1);
+  /* E0B5FC6A-E4F4-43E0-A456-ED5C5CFC2B0A Backgrounds Grouped/Light/Tertiary */
+  --ad-swatch-backgrounds-grouped-tertiary: rgb(242 242 247 / 1);
+  /* F3A2D3E3-3BA1-426C-9932-CE01DDF2284A Backgrounds/Light/Primary */
+  --ad-swatch-backgrounds-primary: rgb(255 255 255 / 1);
+  /* A24BCA84-B102-47AE-AAEC-38E61B6119B6 Backgrounds/Light/Secondary */
+  --ad-swatch-backgrounds-secondary: rgb(242 242 247 / 1);
+  /* 278BB6C1-FF70-42E4-B2A9-7BE4E4FEB043 Backgrounds/Light/Tertiary */
+  --ad-swatch-backgrounds-tertiary: rgb(255 255 255 / 1);
+  /* FCBAD928-F1D7-4414-B032-65DA451F227A Fills/Light/1 Primary */
+  /* base rgb(120 120 120 / 1); alt color-mix(in srgb, rgb(120 120 120 / 1) 20%, transparent) */
+  --ad-swatch-fills-1-primary: rgb(120 120 120 / 0.2);
+  /* BB64AC33-5FBF-4F22-B47A-59DC513F1EF6 Fills/Light - Vibrant/1 Primary */
+  --ad-swatch-fills-1-primary-vibrant: rgb(204 204 204 / 1);
+  /* 685E9063-1CF0-473F-8445-8BCA28E3D166 Fills/Light/2 Secondary */
+  /* base rgb(120 120 128 / 1); alt color-mix(in srgb, rgb(120 120 128 / 1) 16%, transparent) */
+  --ad-swatch-fills-2-secondary: rgb(120 120 128 / 0.16);
+  /* 00A7A81F-C590-4CAB-8E95-8BB4CB92B207 Fills/Light - Vibrant/2 Secondary */
+  --ad-swatch-fills-2-secondary-vibrant: rgb(224 224 224 / 1);
+  /* FCB79DE3-BA43-4DBB-A8A9-D81CD086E79E Fills/Light/3 Tertiary */
+  /* base rgb(118 118 128 / 1); alt color-mix(in srgb, rgb(118 118 128 / 1) 12%, transparent) */
+  --ad-swatch-fills-3-tertiary: rgb(118 118 128 / 0.12);
+  /* 2EEC6824-8EA8-4822-8848-E50BAFB10560 Fills/Light - Vibrant/3 Tertiary */
+  --ad-swatch-fills-3-tertiary-vibrant: rgb(237 237 237 / 1);
+  /* 85C1ACFA-BB28-40FC-A5CE-E4E3144D145B Fills/Light/4 Quaternary */
+  /* base rgb(116 116 128 / 1); alt color-mix(in srgb, rgb(116 116 128 / 1) 8%, transparent) */
+  --ad-swatch-fills-4-quaternary: rgb(116 116 128 / 0.08);
+  /* F54A20B9-346F-4247-8477-5577C1DC5733 Fills/Light/5 Quinary */
+  /* base rgb(0 0 0 / 1); alt color-mix(in srgb, rgb(0 0 0 / 1) 2%, transparent) */
+  --ad-swatch-fills-5-quinary: rgb(0 0 0 / 0.02);
+  /* DDD957CA-6AD2-4498-8818-280A7E0DF035 Grays/Light/Gray */
+  --ad-swatch-grays-gray: rgb(142 142 147 / 1);
+  /* 190BC552-2AF8-466A-9562-20F0B3C05356 Grays/Light/Gray 2 */
+  --ad-swatch-grays-gray-2: rgb(174 174 178 / 1);
+  /* 7D663A4B-DFCE-44D8-9512-F517B03C7FC2 Grays/Light/Gray 3 */
+  --ad-swatch-grays-gray-3: rgb(199 199 204 / 1);
+  /* 61A16CC8-36E2-493E-8AE9-CB26B0139A43 Grays/Light/Gray 4 */
+  --ad-swatch-grays-gray-4: rgb(209 209 214 / 1);
+  /* AA946135-A624-4431-A0D6-4E967CC48322 Grays/Light/Gray 5 */
+  --ad-swatch-grays-gray-5: rgb(229 229 234 / 1);
+  /* 2E6E25E5-067A-4BCE-BE6C-724862F1DAD4 Grays/Light/Gray 6 */
+  --ad-swatch-grays-gray-6: rgb(242 242 247 / 1);
+  /* 5941701F-DDE9-4318-ADDE-068451F0E822 Labels/Light/1 Primary */
+  --ad-swatch-labels-1-primary: rgb(0 0 0 / 1);
+  /* 7845CD46-6A22-4335-9A59-5DB7C51C5D45 Labels/Light - Vibrant/1 Primary */
+  --ad-swatch-labels-1-primary-vibrant: rgb(0 0 0 / 1);
+  /* CB3179CC-FD0F-4ED0-9C4D-324808246F3D Labels/Light/2 Secondary */
+  /* base rgb(60 60 67 / 1); alt color-mix(in srgb, rgb(60 60 67 / 1) 60%, transparent) */
+  --ad-swatch-labels-2-secondary: rgb(60 60 67 / 0.6);
+  /* 45F28740-7297-4423-8823-1EF9AEAA7F87 Labels/Light - Vibrant/2 Secondary */
+  --ad-swatch-labels-2-secondary-vibrant: rgb(153 153 153 / 1);
+  /* 4F668764-9637-4565-92F4-9CB689B4A08D Labels/Light/3 Tertiary */
+  /* base rgb(60 60 67 / 1); alt color-mix(in srgb, rgb(60 60 67 / 1) 30%, transparent) */
+  --ad-swatch-labels-3-tertiary: rgb(60 60 67 / 0.3);
+  /* 9C7D04E7-61B5-4FBC-A434-7AFE5544E16E Labels/Light - Vibrant/3 Tertiary */
+  --ad-swatch-labels-3-tertiary-vibrant: rgb(191 191 191 / 1);
+  /* 966D5EC0-F270-452A-B0F5-2C14C25AE3D5 Labels/Light/4 Quaternary */
+  /* base rgb(60 60 67 / 1); alt color-mix(in srgb, rgb(60 60 67 / 1) 18%, transparent) */
+  --ad-swatch-labels-4-quaternary: rgb(60 60 67 / 0.18);
+  /* BE5E2D3D-7A77-48EB-B249-0762F9A3FFDB Labels/Light - Vibrant/4 Quaternary */
+  --ad-swatch-labels-4-quaternary-vibrant: rgb(217 217 217 / 1);
+  /* 45F89F76-4AC5-4924-B0DF-966B5954B1D2 Labels/Light/5 Quinary */
+  /* base rgb(60 60 67 / 1); alt color-mix(in srgb, rgb(60 60 67 / 1) 9%, transparent) */
+  --ad-swatch-labels-5-quinary: rgb(60 60 67 / 0.09);
+  /* B127E6E3-3644-43CA-99EF-4A8EA965C1E5 Labels - Liquid Glass/Light/1 Primary */
+  --ad-swatch-labels-liquid-glass-1-primary: rgb(26 26 26 / 1);
+  /* 312192C1-FDF3-40DD-B4F4-03E907BB4043 Labels - Liquid Glass/Light/2 Secondary */
+  --ad-swatch-labels-liquid-glass-2-secondary: rgb(114 114 114 / 1);
+  /* 36F564B4-55DC-40A2-8A15-F67D65BDEEAB Labels - Liquid Glass/Light/3 Tertiary */
+  --ad-swatch-labels-liquid-glass-3-tertiary: rgb(191 191 191 / 1);
+  /* 75436F55-EAD8-4681-9C90-3FE0C09DA10B Labels - Liquid Glass/Light/4 Quaternary */
+  --ad-swatch-labels-liquid-glass-4-quaternary: rgb(217 217 217 / 1);
+  /* 9F88A02C-A625-4C1B-B17E-70674E39CDEA Separators/Light/Non-Opaque */
+  /* base rgb(0 0 0 / 1); alt color-mix(in srgb, rgb(0 0 0 / 1) 12%, transparent) */
+  --ad-swatch-separators-non-opaque: rgb(0 0 0 / 0.12);
+  /* 3CC115D0-F015-4840-82D5-E02C694C44DB Separators/Light/Opaque */
+  --ad-swatch-separators-opaque: rgb(198 198 200 / 1);
+  /* 9E35581F-47EA-4144-843C-8993B5E61045 Separators/Light/Vibrant */
+  --ad-swatch-separators-vibrant: rgb(230 230 230 / 1);
+  /* F6E825EF-B7D7-487A-932C-986C84C8E323 System Colors/Light/1 Red */
+  --ad-swatch-system-colors-1-red: rgb(255 56 60 / 1);
+  /* 565D5936-9913-46F7-B020-EB9CD8FD66B9 System Colors/Light/10 Purple */
+  --ad-swatch-system-colors-10-purple: rgb(203 48 224 / 1);
+  /* EC41E3B8-9682-4969-A92F-EEF61389D585 System Colors/Light/11 Pink */
+  --ad-swatch-system-colors-11-pink: rgb(255 45 85 / 1);
+  /* 1F2CA37F-5B76-4873-A388-64C860F77489 System Colors/Light/12 Brown */
+  --ad-swatch-system-colors-12-brown: rgb(172 127 94 / 1);
+  /* FD26791E-9A15-448B-AFF3-1FC2DDFF2349 System Colors/Light/2 Orange */
+  --ad-swatch-system-colors-2-orange: rgb(255 141 40 / 1);
+  /* 9EE96618-9A34-4990-98B1-D96E43A95920 System Colors/Light/3 Yellow */
+  --ad-swatch-system-colors-3-yellow: rgb(255 204 0 / 1);
+  /* 41D75B92-9ED2-4C1B-90D0-33CCDC7D93E3 System Colors/Light/4 Green */
+  --ad-swatch-system-colors-4-green: rgb(52 199 89 / 1);
+  /* B2CED119-337F-4F2B-827B-1506B1D5A838 System Colors/Light/5 Mint */
+  --ad-swatch-system-colors-5-mint: rgb(0 200 179 / 1);
+  /* 4214F849-A16F-4EAB-B2CA-E002729FA305 System Colors/Light/6 Teal */
+  --ad-swatch-system-colors-6-teal: rgb(0 195 208 / 1);
+  /* 7C301FBB-9788-40AE-A911-1AE0707D9519 System Colors/Light/7 Cyan */
+  --ad-swatch-system-colors-7-cyan: rgb(0 192 232 / 1);
+  /* 117CF35E-A575-4626-B899-FA9637445FFC System Colors/Light/8 Blue */
+  --ad-swatch-system-colors-8-blue: rgb(0 136 255 / 1);
+  /* 9B9A21CB-4BD4-4C01-B132-9956F8C8453E System Colors/Light/9 Indigo */
+  --ad-swatch-system-colors-9-indigo: rgb(97 85 245 / 1);
+  /* 1C6570CC-AD7E-4309-A166-14C229928F31 x. Kit/Canvas Color */
+  --ad-swatch-x-kit-canvas-color: rgb(191 191 191 / 1);
+  /* 8A99EC46-3950-411A-9734-91C48BBDECE0 x. Kit/Nested Symbol BG Dark */
+  /* base rgb(0 89 179 / 1); alt color-mix(in srgb, rgb(0 89 179 / 1) 60%, transparent) */
+  --ad-swatch-x-kit-nested-symbol-bg-dark: rgb(0 89 179 / 0.6);
+  /* ED7987FA-568A-42E9-85E6-0092654FDD6C x. Kit/Nested Symbol BG Light */
+  /* base rgb(77 166 255 / 1); alt color-mix(in srgb, rgb(77 166 255 / 1) 60%, transparent) */
+  --ad-swatch-x-kit-nested-symbol-bg-light: rgb(77 166 255 / 0.6);
+  /* 1F6FF237-AF3F-4A01-9CBD-A85429855583 x. Kit/Symbol BG Dark */
+  /* base rgb(51 51 51 / 1); alt color-mix(in srgb, rgb(51 51 51 / 1) 60%, transparent) */
+  --ad-swatch-x-kit-symbol-bg-dark: rgb(51 51 51 / 0.6);
+  /* 402903CF-7E9B-4340-B06F-88BF3AA2C51B x. Kit/Symbol BG Light */
+  /* base rgb(204 204 204 / 1); alt color-mix(in srgb, rgb(204 204 204 / 1) 60%, transparent) */
+  --ad-swatch-x-kit-symbol-bg-light: rgb(204 204 204 / 0.6);
+}
+
+[data-ad-appearance="dark"] {
+  /* 4BC65E8A-061D-4E7A-8AA1-B140F931195C Backgrounds Grouped/Dark - Base/Primary */
+  --ad-swatch-backgrounds-grouped-primary: rgb(0 0 0 / 1);
+  /* A20FD4CD-360C-4684-8165-F332BDF8A238 Backgrounds Grouped/Dark - Elevated/Primary */
+  --ad-swatch-backgrounds-grouped-primary-elevated: rgb(28 28 30 / 1);
+  /* 7E7A0B86-00EC-4816-81CA-541B98F3C243 Backgrounds Grouped/Dark - Base/Secondary */
+  --ad-swatch-backgrounds-grouped-secondary: rgb(28 28 30 / 1);
+  /* 240D9E39-2956-4E5C-AC9A-CD7F31233EEB Backgrounds Grouped/Dark - Elevated/Secondary */
+  --ad-swatch-backgrounds-grouped-secondary-elevated: rgb(44 44 46 / 1);
+  /* BDE7EC31-893F-4C2B-B46F-971F35D6BC05 Backgrounds Grouped/Dark - Base/Tertiary */
+  --ad-swatch-backgrounds-grouped-tertiary: rgb(44 44 46 / 1);
+  /* 373A8212-B6D2-4BD9-8149-2D6E815CF1E9 Backgrounds Grouped/Dark - Elevated/Tertiary */
+  --ad-swatch-backgrounds-grouped-tertiary-elevated: rgb(58 58 60 / 1);
+  /* CBE77216-A2D6-403A-994D-0A5C664FCD08 Backgrounds/Dark - Base/Primary */
+  --ad-swatch-backgrounds-primary: rgb(0 0 0 / 1);
+  /* E93517A4-559D-474B-BFF5-082718037892 Backgrounds/Dark - Elevated/Primary */
+  --ad-swatch-backgrounds-primary-elevated: rgb(28 28 30 / 1);
+  /* 6FFB260B-ED98-4E32-B7CA-AE904B1AA885 Backgrounds/Dark - Base/Secondary */
+  --ad-swatch-backgrounds-secondary: rgb(28 28 30 / 1);
+  /* 325676FD-A83C-409B-A668-4EAA15AE19A2 Backgrounds/Dark - Elevated/Secondary */
+  --ad-swatch-backgrounds-secondary-elevated: rgb(44 44 46 / 1);
+  /* F1FAE23D-09CF-483C-9A0C-A8040FA5AEBE Backgrounds/Dark - Base/Tertiary */
+  --ad-swatch-backgrounds-tertiary: rgb(44 44 46 / 1);
+  /* 4FF32B34-A758-49D6-83EF-E31FE9633005 Backgrounds/Dark - Elevated/Tertiary */
+  --ad-swatch-backgrounds-tertiary-elevated: rgb(58 58 60 / 1);
+  /* 66F6B232-E9AF-4A6B-A51E-BCB51BF9E518 Fills/Dark/1 Primary */
+  /* base rgb(120 120 128 / 1); alt color-mix(in srgb, rgb(120 120 128 / 1) 36%, transparent) */
+  --ad-swatch-fills-1-primary: rgb(120 120 128 / 0.36);
+  /* A762767D-F696-4FE4-9556-AA7B5F6101F7 Fills/Dark - Vibrant/1 Primary */
+  --ad-swatch-fills-1-primary-vibrant: rgb(51 51 51 / 1);
+  /* B93DF34C-4AF4-4674-BED5-9CD42D207928 Fills/Dark/2 Secondary */
+  /* base rgb(120 120 128 / 1); alt color-mix(in srgb, rgb(120 120 128 / 1) 32%, transparent) */
+  --ad-swatch-fills-2-secondary: rgb(120 120 128 / 0.32);
+  /* 167F481F-7468-4B6F-9965-8E98A5B1264F Fills/Dark - Vibrant/2 Secondary */
+  --ad-swatch-fills-2-secondary-vibrant: rgb(31 31 31 / 1);
+  /* FA0E4A7D-881D-4E6C-A339-58BA8735F113 Fills/Dark/3 Tertiary */
+  /* base rgb(118 118 128 / 1); alt color-mix(in srgb, rgb(118 118 128 / 1) 24%, transparent) */
+  --ad-swatch-fills-3-tertiary: rgb(118 118 128 / 0.24);
+  /* F5B092A1-C760-426F-8AEE-2B87E976F8C6 Fills/Dark - Vibrant/3 Tertiary */
+  --ad-swatch-fills-3-tertiary-vibrant: rgb(18 18 18 / 1);
+  /* EB16BB90-EE78-444B-AE9B-B73867F0DC43 Fills/Dark/4 Quaternary */
+  /* base rgb(118 118 128 / 1); alt color-mix(in srgb, rgb(118 118 128 / 1) 18%, transparent) */
+  --ad-swatch-fills-4-quaternary: rgb(118 118 128 / 0.18);
+  /* 315A36D6-3DE5-4866-A535-1E2333558F18 Fills/Dark/5 Quinary */
+  /* base rgb(118 118 128 / 1); alt color-mix(in srgb, rgb(118 118 128 / 1) 2%, transparent) */
+  --ad-swatch-fills-5-quinary: rgb(118 118 128 / 0.02);
+  /* 48972144-DE59-47ED-8146-DB3560D79F6D Grays/Dark/Gray */
+  --ad-swatch-grays-gray: rgb(142 142 147 / 1);
+  /* 4D6E9F07-489D-4982-8784-7B882C96CDD8 Grays/Dark/Gray 2 */
+  --ad-swatch-grays-gray-2: rgb(99 99 102 / 1);
+  /* 9F7F8996-4E21-4223-A1F3-F32507836AE4 Grays/Dark/Gray 3 */
+  --ad-swatch-grays-gray-3: rgb(72 72 74 / 1);
+  /* 3168F150-E0B8-45CE-BE92-0CC248310215 Grays/Dark/Gray 4 */
+  --ad-swatch-grays-gray-4: rgb(58 58 60 / 1);
+  /* 58EFA45F-0FFC-4974-8D51-F62E16DDD82E Grays/Dark/Gray 5 */
+  --ad-swatch-grays-gray-5: rgb(44 44 46 / 1);
+  /* 2B7E99FC-2191-4BBF-9603-1F8D79F22614 Grays/Dark/Gray 6 */
+  --ad-swatch-grays-gray-6: rgb(28 28 30 / 1);
+  /* 6BA01314-540A-41EB-96C6-38E13B190312 Labels/Dark/1 Primary */
+  --ad-swatch-labels-1-primary: rgb(255 255 255 / 1);
+  /* 636CB5FB-2375-4C0B-89E1-BF97A8B9C44A Labels/Dark - Vibrant/1 Primary */
+  --ad-swatch-labels-1-primary-vibrant: rgb(255 255 255 / 1);
+  /* 2037FC05-8030-45A5-9CC7-43E456560112 Labels/Dark/2 Secondary */
+  /* base rgb(235 235 245 / 1); alt color-mix(in srgb, rgb(235 235 245 / 1) 60%, transparent) */
+  --ad-swatch-labels-2-secondary: rgb(235 235 245 / 0.6);
+  /* 56BA6F82-2009-4104-8396-0F57A9FE59BF Labels/Dark - Vibrant/2 Secondary */
+  --ad-swatch-labels-2-secondary-vibrant: rgb(153 153 153 / 1);
+  /* C781A204-9A13-4BD5-A9DE-BADDA5752179 Labels/Dark/3 Tertiary */
+  /* base rgb(235 235 245 / 1); alt color-mix(in srgb, rgb(235 235 245 / 1) 30%, transparent) */
+  --ad-swatch-labels-3-tertiary: rgb(235 235 245 / 0.3);
+  /* 9E3CD3EC-E3E8-4B9B-B9D0-C1ED5174630F Labels/Dark - Vibrant/3 Tertiary */
+  --ad-swatch-labels-3-tertiary-vibrant: rgb(64 64 64 / 1);
+  /* 2440297E-1EAE-492F-A0E1-0C95F310594A Labels/Dark/4 Quaternary */
+  /* base rgb(235 235 245 / 1); alt color-mix(in srgb, rgb(235 235 245 / 1) 16%, transparent) */
+  --ad-swatch-labels-4-quaternary: rgb(235 235 245 / 0.16);
+  /* 6A02D104-A13A-4561-A0FC-595365ED101B Labels/Dark - Vibrant/4 Quaternary */
+  --ad-swatch-labels-4-quaternary-vibrant: rgb(38 38 38 / 1);
+  /* 5E6535CE-87DE-444C-A07B-F5BD4D3C60B7 Labels/Dark/5 Quinary */
+  /* base rgb(235 235 245 / 1); alt color-mix(in srgb, rgb(235 235 245 / 1) 9%, transparent) */
+  --ad-swatch-labels-5-quinary: rgb(235 235 245 / 0.09);
+  /* BAE19411-C1F4-4334-B4AB-9C4897D7CE23 Labels - Liquid Glass/Dark/1 Primary */
+  --ad-swatch-labels-liquid-glass-1-primary: rgb(237 237 237 / 1);
+  /* 5F635E24-2792-40C2-9AD5-EF8C301C3D9E Labels - Liquid Glass/Dark/2 Secondary */
+  --ad-swatch-labels-liquid-glass-2-secondary: rgb(138 138 138 / 1);
+  /* 69583144-A303-44A8-A500-640D78440DCA Labels - Liquid Glass/Dark/3 Tertiary */
+  --ad-swatch-labels-liquid-glass-3-tertiary: rgb(64 64 64 / 1);
+  /* D2C32B4D-CC8A-4361-AC18-AB5FBC2D5337 Labels - Liquid Glass/Dark/4 Quaternary */
+  --ad-swatch-labels-liquid-glass-4-quaternary: rgb(38 38 38 / 1);
+  /* A7AB7DA1-B7EA-4CCB-A40A-5DA2A0DBD0B0 Separators/Dark/Non-Opaque */
+  /* base rgb(255 255 255 / 1); alt color-mix(in srgb, rgb(255 255 255 / 1) 12%, transparent) */
+  --ad-swatch-separators-non-opaque: rgb(255 255 255 / 0.12);
+  /* 83C8B745-804B-4470-9386-B10431E24A04 Separators/Dark/Opaque */
+  --ad-swatch-separators-opaque: rgb(56 56 58 / 1);
+  /* 75F76B6F-F9E1-4040-99F5-15415957440C Separators/Dark/Vibrant */
+  --ad-swatch-separators-vibrant: rgb(26 26 26 / 1);
+  /* 98CA0935-12B5-4064-A093-FABD1280B6D2 System Colors/Dark/1 Red */
+  --ad-swatch-system-colors-1-red: rgb(255 66 69 / 1);
+  /* A8FC9FB9-3084-4890-9A4E-E9C17BF2D863 System Colors/Dark/10 Purple */
+  --ad-swatch-system-colors-10-purple: rgb(219 52 242 / 1);
+  /* 389A3FFC-BC69-4735-B048-58A1FF7F4734 System Colors/Dark/11 Pink */
+  --ad-swatch-system-colors-11-pink: rgb(255 55 95 / 1);
+  /* 1A2077EE-C84D-42EC-950B-FB20F3373D6E System Colors/Dark/12 Brown */
+  --ad-swatch-system-colors-12-brown: rgb(183 138 102 / 1);
+  /* 2ED7A1EB-71E5-4A0C-B9FE-93763B253CCF System Colors/Dark/2 Orange */
+  --ad-swatch-system-colors-2-orange: rgb(255 146 48 / 1);
+  /* 80842949-072B-453B-9873-23A16F7ADB3A System Colors/Dark/3 Yellow */
+  --ad-swatch-system-colors-3-yellow: rgb(255 214 0 / 1);
+  /* 63C4A706-674B-4FFE-87F7-D118593625B2 System Colors/Dark/4 Green */
+  --ad-swatch-system-colors-4-green: rgb(48 209 88 / 1);
+  /* 0E6817F6-2AFF-4B37-99A1-D6E9FD04910B System Colors/Dark/5 Mint */
+  --ad-swatch-system-colors-5-mint: rgb(0 218 195 / 1);
+  /* 8DF81EA4-5547-43EA-ACC7-145BEFCDA073 System Colors/Dark/6 Teal */
+  --ad-swatch-system-colors-6-teal: rgb(0 210 224 / 1);
+  /* A0BFBE6B-A05B-4D05-80EF-A94CFD20EB36 System Colors/Dark/7 Cyan */
+  --ad-swatch-system-colors-7-cyan: rgb(60 211 254 / 1);
+  /* 0A6FA887-AE13-41DF-9AA5-07313DCA56DC System Colors/Dark/8 Blue */
+  --ad-swatch-system-colors-8-blue: rgb(0 145 255 / 1);
+  /* B0BEE55A-A859-4133-A511-CF163B9DD459 System Colors/Dark/9 Indigo */
+  --ad-swatch-system-colors-9-indigo: rgb(109 124 255 / 1);
+}

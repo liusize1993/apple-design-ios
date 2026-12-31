@@ -23,7 +23,7 @@ export type { ProgressIndicatorProps } from "./components/ProgressIndicator";
 export { Layout } from "./components/Layout";
 export type { LayoutProps } from "./components/Layout";
 export { List, ListSection, ListRow } from "./components/List";
-export type { ListProps, ListSectionProps, ListRowProps } from "./components/List";
+export type { ListProps, ListSectionProps, ListRowProps, ListRowSwipeAction } from "./components/List";
 export { TextField } from "./components/TextField";
 export type { TextFieldProps } from "./components/TextField";
 export { SearchField } from "./components/SearchField";
@@ -53,6 +53,16 @@ export { Popover } from "./components/Popover";
 export type { PopoverProps } from "./components/Popover";
 export { Notification } from "./components/Notification";
 export type { NotificationProps } from "./components/Notification";
+export { Badge } from "./components/Badge";
+export type { BadgeProps, BadgeVariant } from "./components/Badge";
+export { Checkbox } from "./components/Checkbox";
+export type { CheckboxProps } from "./components/Checkbox";
+export { Radio } from "./components/Radio";
+export type { RadioProps } from "./components/Radio";
+export { Sidebar, SidebarSection, SidebarItem } from "./components/Sidebar";
+export type { SidebarProps, SidebarSectionProps, SidebarItemProps } from "./components/Sidebar";
+export { Toast } from "./components/Toast";
+export type { ToastProps } from "./components/Toast";
 export { EmptyState } from "./components/EmptyState";
 export type { EmptyStateProps } from "./components/EmptyState";
 export { ActivityView } from "./components/ActivityView";
@@ -81,6 +91,7 @@ export {
   notify,
   showMenu,
   showPopover,
+  toast,
 } from "./overlay/show";
 export type {
   CloseablePromise,
@@ -91,5 +102,8 @@ export type {
   NotifyOptions,
   ShowMenuOptions,
   ShowPopoverOptions,
+  ToastOptions,
+  OverlayResult,
+  OverlayCloseReason,
 } from "./overlay/show";
 export type { OverlayHandle } from "./overlay/mount";

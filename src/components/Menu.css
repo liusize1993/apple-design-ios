@@ -50,7 +50,7 @@
   background: transparent;
   font: 400 17px/20px var(--ad-font); /* kit Regular 17/20 */
   color: var(--ad-label);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -70,11 +70,11 @@
 
 .ad-menu-check {
   /* Kit selectable: check 14 wide at x10, symbol x30, label x68.
-     With item padding-left 10 and gap 10: 10+14+10+28+10 = label x72;
+     With item padding-inline-start 10 and gap 10: 10+14+10+28+10 = label x72;
      pull the check slot 4 left via negative margin to land on 68. */
   flex: none;
   width: 14px;
-  margin-right: -4px;
+  margin-inline-end: -4px;
   display: inline-flex;
   justify-content: center;
   color: var(--ad-label);
