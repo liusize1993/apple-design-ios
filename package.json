@@ -58,10 +58,6 @@
       "types": "./dist-lib/types/components/FaceID.d.ts",
       "import": "./dist-lib/face-id.js"
     },
-    "./keyboard": {
-      "types": "./dist-lib/types/components/Keyboard.d.ts",
-      "import": "./dist-lib/keyboard.js"
-    },
     "./layout": {
       "types": "./dist-lib/types/components/Layout.d.ts",
       "import": "./dist-lib/layout.js"

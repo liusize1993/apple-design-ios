@@ -36,8 +36,6 @@ export { DateTimePicker } from "./components/DateTimePicker";
 export type { DateTimePickerProps } from "./components/DateTimePicker";
 export { FaceID } from "./components/FaceID";
 export type { FaceIDProps } from "./components/FaceID";
-export { Keyboard } from "./components/Keyboard";
-export type { KeyboardProps } from "./components/Keyboard";
 export { ProductBezel } from "./components/ProductBezel";
 export type { ProductBezelProps, ProductBezelColor, ProductBezelVariant } from "./components/ProductBezel";
 

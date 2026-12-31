@@ -138,8 +138,6 @@
   --ad-statusbar-height: 62px;
   /* kit iPhone status bar 402x62 */
   --ad-home-indicator-height: 34px;
-  --ad-keyboard-height: 332px;
-  /* kit Keyboard Stack 402x332 */
   --ad-sheet-radius: 38px;
   --ad-alert-width: 300px;
   /* Sketch/Figma Alert 本体均为 300 宽；Figma Dimensions 变量 270 为旧规格，见读数冲突记录 */
@@ -479,8 +477,8 @@
 }
 
 /* Dimensions iPad values (Figma 27 Dimensions, iPad column):
-   Margin 28, Radius XXL 38, Status Bar 24, Home Indicator 20,
-   Keyboard 378. Desktop/macOS sizes pending macOS readings. */
+   Margin 28, Radius XXL 38, Status Bar 24, Home Indicator 20.
+   Desktop/macOS sizes pending macOS readings. */
 @media (min-width: 768px) {
   :root {
     --ad-margin: 28px;
@@ -488,7 +486,6 @@
     --ad-radius-xxl: 38px;
     --ad-statusbar-height: 24px;
     --ad-home-indicator-height: 20px;
-    --ad-keyboard-height: 378px;
   }
 }
 

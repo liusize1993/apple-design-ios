@@ -14,7 +14,6 @@ const componentEntries: Record<string, string> = {
   "date-time-picker": "src/components/DateTimePicker.tsx",
   "empty-state": "src/components/EmptyState.tsx",
   "face-id": "src/components/FaceID.tsx",
-  keyboard: "src/components/Keyboard.tsx",
   layout: "src/components/Layout.tsx",
   list: "src/components/List.tsx",
   menu: "src/components/Menu.tsx",

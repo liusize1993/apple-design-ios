@@ -48,7 +48,7 @@ Promise；`showSheet` / `showActivityView` / `showPopover` / `notify`
 
 ## 组件（28 个）
 
-移动端专有：TabBar、NavigationBar、ActionSheet、Keyboard、FaceID、
+移动端专有：TabBar、NavigationBar、ActionSheet、FaceID、
 PageControl、ActivityView、ProductBezel。
 通用：Alert、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
 List、Menu、Notification、Picker、Popover、ProgressIndicator、

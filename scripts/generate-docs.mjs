@@ -34,7 +34,6 @@ const DEMOS = {
   ActivityView: `<button onClick={() => showActivityView({})}>Play</button>`,
   Layout: `<Layout><p>Label</p></Layout>`,
   FaceID: `<FaceID />`,
-  Keyboard: `<Keyboard />`,
   ProductBezel: `<ProductBezel />`,
 };
 const EXTRA_IMPORTS = {

@@ -33,8 +33,8 @@ const check = (name, cond, extra = "") => {
 const main = bundle("main-button",
   `import { Button } from ${JSON.stringify(path.join(root, "dist-lib/apple-design-ios.js"))};\nconsole.log(Button);\n`);
 check("main entry Button-only bundle small", main.gzip < 15 * 1024, `raw=${main.raw} gzip=${main.gzip}`);
-check("main entry Button-only excludes Sheet/Alert/Keyboard",
-  !main.code.includes("ad-sheet") && !main.code.includes("ad-alert") && !main.code.includes("ad-keyboard"));
+check("main entry Button-only excludes Sheet/Alert",
+  !main.code.includes("ad-sheet") && !main.code.includes("ad-alert"));
 
 // 备注: 2. 组件入口 ./button
 const buttonEntry = path.join(root, "dist-lib/button.js");
