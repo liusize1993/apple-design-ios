@@ -87,4 +87,18 @@ render(<Searchbar placeholder="搜索" disabled />);
 const input = screen.getByPlaceholderText("搜索") as HTMLInputElement;
 expect(input.disabled).toBe(true);
 });
+
+it("Konsta 动画：聚焦才弹 X 取消钮，点 X 清空收起", () => {
+const { container } = render(<Searchbar placeholder="搜索" cancel={{ show: true }} />);
+const input = screen.getByPlaceholderText("搜索") as HTMLInputElement;
+const form = container.querySelector(".ad-searchbar")!;
+expect(form.className).not.toContain("ad-searchbar--enabled");
+fireEvent.focus(input);
+expect(form.className).toContain("ad-searchbar--enabled");
+fireEvent.change(input, { target: { value: "茅台" } });
+const cancelBtn = container.querySelector(".ad-searchbar__cancel") as HTMLButtonElement;
+fireEvent.click(cancelBtn);
+expect(input.value).toBe("");
+expect(form.className).not.toContain("ad-searchbar--enabled");
+});
 });

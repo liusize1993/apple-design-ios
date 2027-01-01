@@ -1,7 +1,7 @@
 /**
- * Searchbar — iOS 27 search field (Sketch Toolbars Search-Bottom).
- * 48pt glass capsule, pad 11, Liquid Glass label colors, magnifier
- * glyph, clear button while editing, optional trailing 取消 button.
+ * Searchbar — 照 Konsta UI（MIT）Searchbar 抄：44pt 玻璃胶囊，
+ * 聚焦时右侧 44 圆形玻璃 X 取消钮 scale 弹入、胶囊同步缩窄，
+ * 失焦为空时收起；点 X 清空、失焦、收起。
  */
 import { useRef, useState } from "react";
 import { t } from "../i18n";
@@ -42,6 +42,8 @@ export function Searchbar({
   className,
 }: SearchbarProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
+  /* Konsta isEnabled：聚焦置 true；失焦且为空才收起取消钮。 */
+  const [enabled, setEnabled] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   /* 键盘避让：visualViewport 缩小后把聚焦输入框滚入可见区（局部更新）。 */
   const keepAboveKeyboard = () => {
@@ -63,6 +65,7 @@ export function Searchbar({
   const classes = [
     "ad-searchbar",
     disabled ? "ad-searchbar--disabled" : null,
+    enabled ? "ad-searchbar--enabled" : null,
     className,
   ]
     .filter(Boolean)
@@ -79,8 +82,8 @@ export function Searchbar({
       <div className="ad-searchbar__capsule">
         <svg
           className="ad-searchbar__icon"
-          width="20"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 16 16"
           fill="none"
         >
@@ -105,7 +108,14 @@ export function Searchbar({
           autoCapitalize="none"
           enterKeyHint="search"
           onChange={(event) => setText(event.target.value)}
-          onFocus={keepAboveKeyboard}
+          onFocus={() => {
+            setEnabled(true);
+            keepAboveKeyboard();
+          }}
+          onBlur={() => {
+            /* Konsta onGlobalBlur：为空才延一帧收起，有值保持。 */
+            if (!text) setTimeout(() => setEnabled(false));
+          }}
         />
         {text.length > 0 && !disabled && (
           <button
@@ -117,7 +127,7 @@ export function Searchbar({
               inputRef.current?.focus();
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
             <path
               d="M7 7l6 6m0-6l-6 6"
@@ -135,8 +145,10 @@ export function Searchbar({
           className="ad-searchbar__cancel"
           disabled={disabled}
           onMouseDown={(event) => event.preventDefault()}
+          tabIndex={enabled ? 0 : -1}
           onClick={() => {
             setText("");
+            setEnabled(false);
             inputRef.current?.blur();
             cancel?.onClick?.();
           }}

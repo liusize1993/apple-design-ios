@@ -3,16 +3,28 @@
 :root {
   /* 6574E07C-F025-4EC2-8929-B9C519DFE246 Backgrounds Grouped/Light/Primary */
   --ad-swatch-backgrounds-grouped-primary: rgb(242 242 247 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-grouped-primary-elevated: rgb(242 242 247 / 1);
   /* 4A1417FB-578D-42BC-B3FC-7FCBB1C6EAAC Backgrounds Grouped/Light/Secondary */
   --ad-swatch-backgrounds-grouped-secondary: rgb(255 255 255 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-grouped-secondary-elevated: rgb(255 255 255 / 1);
   /* E0B5FC6A-E4F4-43E0-A456-ED5C5CFC2B0A Backgrounds Grouped/Light/Tertiary */
   --ad-swatch-backgrounds-grouped-tertiary: rgb(242 242 247 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-grouped-tertiary-elevated: rgb(242 242 247 / 1);
   /* F3A2D3E3-3BA1-426C-9932-CE01DDF2284A Backgrounds/Light/Primary */
   --ad-swatch-backgrounds-primary: rgb(255 255 255 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-primary-elevated: rgb(255 255 255 / 1);
   /* A24BCA84-B102-47AE-AAEC-38E61B6119B6 Backgrounds/Light/Secondary */
   --ad-swatch-backgrounds-secondary: rgb(242 242 247 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-secondary-elevated: rgb(242 242 247 / 1);
   /* 278BB6C1-FF70-42E4-B2A9-7BE4E4FEB043 Backgrounds/Light/Tertiary */
   --ad-swatch-backgrounds-tertiary: rgb(255 255 255 / 1);
+  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */
+  --ad-swatch-backgrounds-tertiary-elevated: rgb(255 255 255 / 1);
   /* FCBAD928-F1D7-4414-B032-65DA451F227A Fills/Light/1 Primary */
   /* base rgb(120 120 120 / 1); alt color-mix(in srgb, rgb(120 120 120 / 1) 20%, transparent) */
   --ad-swatch-fills-1-primary: rgb(120 120 120 / 0.2);

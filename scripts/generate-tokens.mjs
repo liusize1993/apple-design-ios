@@ -193,6 +193,14 @@ function main() {
     if (bucket.light[0]) {
       swatchCommentLines(bucket.light[0]).forEach((l) => lightLines.push(`  ${l}`));
       lightLines.push(`  --ad-swatch-${slug}: ${rgbToCss(bucket.light[0].rgba)};`);
+    } else if (slug.endsWith('-elevated')) {
+      // 备注: Elevated 背景是 iOS 深色独有层级，kit 无浅色 swatch；
+      // 浅色 elevated 与同名 base 同值，补齐定义，否则语义变量在浅色下悬空透明。
+      const baseBucket = bySlug.get(slug.slice(0, -'-elevated'.length));
+      if (baseBucket?.light[0]) {
+        lightLines.push(`  /* 浅色 elevated = base（kit 无浅色 elevated swatch） */`);
+        lightLines.push(`  --ad-swatch-${slug}: ${rgbToCss(baseBucket.light[0].rgba)};`);
+      }
     }
     if (bucket.dark[0]) {
       swatchCommentLines(bucket.dark[0]).forEach((l) => darkLines.push(`  ${l}`));
