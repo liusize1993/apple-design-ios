@@ -2,7 +2,7 @@
    玻璃胶囊高 44 圆角全圆 transition 300ms；放大镜 16、opacity .45、
    距左 16，文本 17、左距 42；清除钮命中 32×32 距右 8、图标 14
    opacity .45；取消钮 44×44 圆形玻璃，默认 scale(0) 且
-   margin-right -64（不占位），聚焦后 scale(1)、margin-left 16，
+   margin-right -44（等于钮宽、不占位），聚焦后 scale(1)、margin-left 16，
    transition-all 300ms，胶囊随之缩窄。玻璃 backdrop-blur-lg。 */
 .ad-searchbar {
   display: flex;
@@ -91,11 +91,13 @@
 }
 
 .ad-searchbar__cancel {
-  /* Konsta 取消钮：44 圆形玻璃，未聚焦 scale(0) + margin-right -64 藏起。 */
+  /* Konsta 取消钮：44 圆形玻璃，未聚焦 scale(0) 藏起。Konsta 胶囊 w-full 收缩、
+     margin-right -64；我们胶囊 flex:1，margin-right 须等于钮宽 -44，
+     否则胶囊被撑宽 20px 溢出。聚焦终态与 Konsta 一致：胶囊缩窄 60、间距 16。 */
   flex: none;
   width: 44px;
   height: 44px;
-  margin: 0 -64px 0 0;
+  margin: 0 -44px 0 0;
   padding: 0;
   border: none;
   border-radius: 50%;

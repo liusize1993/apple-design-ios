@@ -102,3 +102,11 @@ expect(input.value).toBe("");
 expect(form.className).not.toContain("ad-searchbar--enabled");
 });
 });
+
+it("取消钮负边距等于钮宽，未聚焦不撑宽胶囊", async () => {
+// 回归：margin-right -64 而钮宽 44 时 flex:1 胶囊被撑宽 20px 溢出；须为 -44
+const { readFileSync } = await import("node:fs");
+const css = readFileSync("src/components/Searchbar.css", "utf8");
+expect(css).toContain("margin: 0 -44px 0 0;");
+expect(css).not.toContain("margin: 0 -64px 0 0;");
+});
