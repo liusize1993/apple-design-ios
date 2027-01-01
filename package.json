@@ -185,5 +185,13 @@
     "apple",
     "ios",
     "ui"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liusize1993/apple-design-ios"
+  },
+  "homepage": "https://github.com/liusize1993/apple-design-ios#readme",
+  "bugs": {
+    "url": "https://github.com/liusize1993/apple-design-ios/issues"
+  }
 }
